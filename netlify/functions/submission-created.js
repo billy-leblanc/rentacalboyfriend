@@ -29,11 +29,9 @@ exports.handler = async (event) => {
         create: {
           _type: 'review',
           author: authorName,
-          name: authorName,
           rating: Number(payload.data.rating) || 5,
           comment: payload.data.comment || '',
-          approved: false,
-          createdAt: new Date().toISOString()
+          approved: false
         }
       }
     ];
