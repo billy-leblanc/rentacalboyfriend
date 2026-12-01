@@ -15,7 +15,7 @@
   </div>
 
   <div class="seasonal-banner">
-    <p>🎓 Welcome Back, UC Berkeley! Let's make this semester the best one yet.</p>
+    <p>❄️ Happy Holidays, Bay Area Students! 🎁 Need a finals study buddy or a holiday party plus-one?</p>
   </div>
   <header class="main-header sticky">
     <div class="container">
@@ -48,9 +48,10 @@
       </div>
       
       <nav class="main-nav">
-        <a href="#about-me" class="btn">About</a>
+        <a href="#companions" class="btn">Companions</a>
         <a href="#services" class="btn">Services</a>
         <a href="#reviews" class="btn">Reviews</a>
+        <a href="safety.html" class="btn">Safety</a>
       </nav>
     </div>
   </header>
@@ -58,7 +59,10 @@
     <div class="hero-content">
       <h1>Break Out of the Berkeley Bubble.</h1>
       <p>A student-run startup connecting Cal students for fun, platonic hangouts. Step outside your social circle and explore campus with a new friend.</p>
-      <a href="#consultation" class="btn">Plan a Hangout</a>
+      <div class="hero-actions">
+        <a href="#companions" class="btn">Browse Companions</a>
+        <a href="#consultation" class="btn">Plan a Hangout</a>
+      </div>
     </div>
   </section>
   <section class="social-proof-bar">
@@ -71,25 +75,60 @@
       </div>
   </section>
   <main>
-    <section id="about-me">
+    <section id="companions">
         <div class="container">
-            <h2>Meet Your Companion</h2>
-            <div class="profile-viewer">
-                <div class="profile-card">
-                    <img src="Billy.jpg" alt="A photo of Billy" id="profile-image">
-                    <div class="profile-info">
-                        <h3 id="profile-name">Billy</h3>
-                        <p id="profile-bio">Loading...</p>
-                        <ul id="profile-details"></ul>
-                    </div>
+            <h2>Meet the Companions</h2>
+            <p class="section-intro">Every companion is a verified 18+ student who sets their own rate and decides which hangouts they say yes to.</p>
+
+            <div class="filter-bar" role="search" aria-label="Filter companions">
+                <div class="filter-field">
+                    <label for="filter-height">Height</label>
+                    <select id="filter-height">
+                        <option value="">Any height</option>
+                        <option value="short">Under 5'8"</option>
+                        <option value="mid">5'8" – 5'11"</option>
+                        <option value="tall">6'0" and up</option>
+                    </select>
                 </div>
-                <div class="profile-navigation">
-                    <button id="prev-profile" class="btn">‹ Prev</button>
-                    <button id="next-profile" class="btn">Next ›</button>
+                <div class="filter-field">
+                    <label for="filter-hair">Hair color</label>
+                    <select id="filter-hair"><option value="">Any hair color</option></select>
                 </div>
+                <div class="filter-field">
+                    <label for="filter-eyes">Eye color</label>
+                    <select id="filter-eyes"><option value="">Any eye color</option></select>
+                </div>
+                <button type="button" id="filter-clear" class="btn btn-small">Clear</button>
+            </div>
+            <p id="filter-count" class="filter-count" aria-live="polite"></p>
+
+            <div id="companion-grid" class="companion-grid"></div>
+            <div id="companion-empty" class="companion-empty" hidden>
+                <p>No companions match those filters yet.</p>
+                <button type="button" class="btn btn-small" data-clear-filters>Clear filters</button>
             </div>
         </div>
     </section>
+
+    <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="dialog-name">
+        <button type="button" class="dialog-close" aria-label="Close profile">&times;</button>
+        <div class="dialog-body">
+            <div id="dialog-photo" class="dialog-photo"></div>
+            <div class="dialog-info">
+                <p id="dialog-sample" class="sample-badge" hidden>Sample profile, not a real person</p>
+                <h3 id="dialog-name"></h3>
+                <p id="dialog-meta" class="dialog-meta"></p>
+                <ul id="dialog-traits" class="chip-list"></ul>
+                <p id="dialog-bio"></p>
+                <h4>Interests</h4>
+                <ul id="dialog-interests" class="chip-list"></ul>
+                <h4>Up for</h4>
+                <ul id="dialog-activities" class="chip-list"></ul>
+                <p class="dialog-rate"><i class="fas fa-tag"></i> <span id="dialog-rate"></span></p>
+                <button type="button" id="dialog-book" class="btn">Book a Hangout</button>
+            </div>
+        </div>
+    </dialog>
     <section id="friendship-stories" class="friendship-stories-section">
         <div class="container">
             <h2>Friendship Stories</h2>
@@ -119,12 +158,12 @@
                 <div class="process-step">
                     <i class="fas fa-calendar-check"></i>
                     <h3>Plan Your Hangout</h3>
-                    <p>We'll agree on the activity, time, and a public place to meet on or near campus. You cover any activity costs.</p>
+                    <p>Agree on the activity, time, and place with your companion. We recommend meeting somewhere public the first time. You cover any activity costs.</p>
                 </div>
                 <div class="process-step">
                     <i class="fas fa-handshake-slash"></i>
                     <h3>Safety First</h3>
-                    <p>For everyone's comfort, all interactions are non-physical. Our #1 priority is a safe and respectful experience for all Cal students.</p>
+                    <p>Every hangout is 100% platonic, and either person can end it at any time. Read our <a href="safety.html">Safety &amp; Policies</a>.</p>
                 </div>
             </div>
         </div>
@@ -177,29 +216,69 @@
     </section>
     <section class="pilot-program-cta">
         <div class="container">
-            <h2>Pilot Program Special</h2>
-            <p>As a new student-run startup, our companion service is <strong>100% FREE</strong> for the first few clients. You just cover the costs of any activities (like movie tickets, coffee, etc.).</p>
-            <a href="#consultation" class="btn">Claim Your Free Session</a>
+            <h2>Pilot Program</h2>
+            <p>While we're in our pilot, there are <strong>no booking fees</strong>. Each companion sets their own rate, shown on their profile, and you cover activity costs like coffee, food, or tickets. Tips are always appreciated!</p>
+            <a href="#consultation" class="btn">Book a Hangout</a>
         </div>
     </section>
     
     <section id="consultation" class="idea-generator-section">
         <div class="container">
-            <form name="consultation-form" method="POST" data-netlify="true" action="/thank-you.html">
+            <form name="consultation-form" id="booking-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thank-you.html">
                 <input type="hidden" name="form-name" value="consultation-form" />
-                
+                <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
                 <h3>Let's Plan Something Fun!</h3>
-                <p class="form-intro">I'll get back to you within 24 hours to chat and confirm the details. No pressure at all!</p>
-                
+                <p class="form-intro">We'll get back to you within 24 hours to verify your student status and confirm the details. No pressure at all!</p>
+
+                <div class="form-group">
+                    <label for="companion">Who would you like to hang out with?</label>
+                    <select name="companion" id="companion">
+                        <option value="No preference">No preference, match me!</option>
+                    </select>
+                </div>
+
                 <div class="form-group">
                     <label for="name">Your First Name:</label>
-                    <input type="text" name="name" id="name" required />
+                    <input type="text" name="name" id="name" required maxlength="50" autocomplete="given-name" />
                 </div>
-      
+
                 <div class="form-group">
                     <label for="contact">Best Contact Number:</label>
-                    <input type="tel" name="contact" id="contact" required />
+                    <input type="tel" name="contact" id="contact" required autocomplete="tel" />
                 </div>
+
+                <fieldset class="verify-box">
+                    <legend><i class="fas fa-id-card"></i> Student Verification</legend>
+                    <p class="verify-note">We're for 18+ Cal and Stanford students only.</p>
+
+                    <div class="form-group">
+                        <label for="school">Your School:</label>
+                        <select name="school" id="school" required>
+                            <option value="" disabled selected>Select your school...</option>
+                            <option value="UC Berkeley">UC Berkeley</option>
+                            <option value="Stanford">Stanford</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="school-email">School Email:</label>
+                        <input type="email" name="school-email" id="school-email" required
+                               pattern=".+@(.+\.)?(berkeley|stanford)\.edu"
+                               placeholder="you@berkeley.edu or you@stanford.edu" autocomplete="email" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-id">Photo of Your Student ID:</label>
+                        <input type="file" name="student-id" id="student-id" accept="image/*" required />
+                        <small class="field-help">Used only to confirm you're a current student. We delete it once you're verified. Never send a driver's license or passport here.</small>
+                    </div>
+
+                    <label class="check-row">
+                        <input type="checkbox" name="age-confirmed" value="yes" required />
+                        <span>I'm 18 or older and a currently enrolled student. We may ask you to show photo ID on the vibe-check call.</span>
+                    </label>
+                </fieldset>
       
                 <div class="form-group">
                     <label for="occasion">What's the Occasion?</label>
@@ -214,10 +293,16 @@
                 
                 <div class="form-group">
                     <label for="details">Tell me a little more!</label>
-                    <textarea name="details" id="details" rows="4" placeholder="e.g., 'I have a friend's party next Friday night and would love a fun plus-one!'" required></textarea>
+                    <textarea name="details" id="details" rows="4" placeholder="e.g., 'I have a friend's party next Friday night and would love a fun plus-one!'" required maxlength="1000"></textarea>
                 </div>
-                
-                <button type="submit" class="btn">Send My Request!</button>
+
+                <label class="check-row">
+                    <input type="checkbox" name="policy-agreed" value="yes" required />
+                    <span>I've read and agree to the <a href="safety.html" target="_blank">Safety &amp; Policies</a>. Every hangout is platonic.</span>
+                </label>
+
+                <p id="booking-error" class="form-error" role="alert" hidden></p>
+                <button type="submit" class="btn" id="booking-submit">Send My Request!</button>
               </form>
         </div>
     </section>
@@ -226,8 +311,9 @@
       <div class="container">
         <h2>What Other Students Are Saying</h2>
         <div id="reviews-container"><p>Loading reviews...</p></div>
-        <form name="review-form" method="POST" data-netlify="true" action="/thank-you.html">
+        <form name="review-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
             <input type="hidden" name="form-name" value="review-form" />
+            <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
             <h3>Leave a Review</h3>
             <div class="form-group">
                 <label for="author">Your Name:</label>
@@ -246,8 +332,15 @@
       </div>
     </section>
   </main>
-  <footer class="main-footer"><div class="container"><p>&copy; 2026 Cal Companion - A Platonic Service for UC Berkeley Students</p></div></footer>
+  <footer class="main-footer">
+    <div class="container">
+      <p>&copy; 2026 Cal Companion · Platonic hangouts for Bay Area college students</p>
+      <p class="footer-links"><a href="safety.html">Safety &amp; Policies</a></p>
+      <p class="footer-fine">Independent student project. Not affiliated with or endorsed by UC Berkeley or Stanford University.</p>
+    </div>
+  </footer>
 
+  <script src="companions.js"></script>
   <script>
     const SANITY_PROJECT_ID = 'am1rg9uq';
     const SANITY_DATASET = 'production';
@@ -489,59 +582,235 @@
     }
     initializeUser();
 
-    // Profile Viewer Logic
-    document.addEventListener('DOMContentLoaded', () => {
-        const companions = [
-            {
-                image: 'Billy.jpg',
-                name: 'Billy',
-                bio: "Hey! I'm a 24-year-old transfer student from NY, majoring in Math and Classics. I started this project because I know how hard it can be to branch out and meet new people on campus. This is a fun, silly way to break out of our social bubbles!",
-                details: ["<strong>Major:</strong> Math & Classics", "<strong>Age:</strong> 24", "<strong>From:</strong> New York"]
-            },
-            {
-                image: 'alex-proxy.jpg',
-                name: 'Alex (Proxy)',
-                bio: "I'm a third-year Econ major who loves exploring new cafes and finding the best study spots. If you need a friend to grab a coffee with before a big exam, I'm your guy!",
-                details: ["<strong>Major:</strong> Economics", "<strong>Age:</strong> 21", "<strong>From:</strong> San Diego"]
+    // ---------- Companion browser: grid, filters, profile popup ----------
+    (function companionBrowser() {
+        const all = (window.COMPANIONS || []).filter(c => window.SHOW_SAMPLE_PROFILES || !c.sample);
+        const grid = document.getElementById('companion-grid');
+        const empty = document.getElementById('companion-empty');
+        const count = document.getElementById('filter-count');
+        const hairSelect = document.getElementById('filter-hair');
+        const eyesSelect = document.getElementById('filter-eyes');
+        const heightSelect = document.getElementById('filter-height');
+        const dialog = document.getElementById('profile-dialog');
+        const companionSelect = document.getElementById('companion');
+
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text != null) node.textContent = text;
+            return node;
+        }
+        function formatHeight(inches) {
+            return inches ? `${Math.floor(inches / 12)}'${inches % 12}"` : null;
+        }
+        function heightBucket(inches) {
+            if (!inches) return null;
+            if (inches < 68) return 'short';
+            if (inches < 72) return 'mid';
+            return 'tall';
+        }
+        function initials(name) {
+            return name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        }
+        // Photo if we have one, otherwise (or if it fails to load) a colored initials avatar.
+        function avatar(c, className) {
+            const wrap = el('div', className);
+            const fallback = () => {
+                wrap.replaceChildren(el('span', 'avatar-initials', initials(c.name)));
+                wrap.classList.add('avatar-fallback');
+            };
+            if (c.photo) {
+                const img = el('img');
+                img.src = c.photo;
+                img.alt = `Photo of ${c.name}`;
+                img.loading = 'lazy';
+                img.onerror = fallback;
+                wrap.appendChild(img);
+            } else {
+                fallback();
             }
-        ];
-
-        let currentProfileIndex = 0;
-
-        const profileImage = document.getElementById('profile-image');
-        const profileName = document.getElementById('profile-name');
-        const profileBio = document.getElementById('profile-bio');
-        const profileDetails = document.getElementById('profile-details');
-        const prevButton = document.getElementById('prev-profile');
-        const nextButton = document.getElementById('next-profile');
-
-        function displayProfile(index) {
-            const person = companions[index];
-            profileImage.src = person.image;
-            profileImage.alt = `A photo of ${person.name}`;
-            profileName.textContent = person.name;
-            profileBio.textContent = person.bio;
-            
-            profileDetails.innerHTML = '';
-            person.details.forEach(detail => {
-                const li = document.createElement('li');
-                li.innerHTML = `<i class="fas fa-check-circle"></i> ${detail}`;
-                profileDetails.appendChild(li);
-            });
+            return wrap;
+        }
+        function chips(list, items) {
+            list.replaceChildren(...items.filter(Boolean).map(t => el('li', 'chip', t)));
+        }
+        function traits(c) {
+            return [
+                formatHeight(c.heightIn) && `📏 ${formatHeight(c.heightIn)}`,
+                c.hair && `💇 ${c.hair} hair`,
+                c.eyes && `👀 ${c.eyes} eyes`
+            ];
         }
 
-        nextButton.addEventListener('click', () => {
-            currentProfileIndex = (currentProfileIndex + 1) % companions.length;
-            displayProfile(currentProfileIndex);
+        // Build filter options from the values companions actually have.
+        function fillOptions(select, values) {
+            [...new Set(values.filter(Boolean))].sort().forEach(v => {
+                const opt = el('option', null, v);
+                opt.value = v;
+                select.appendChild(opt);
+            });
+        }
+        fillOptions(hairSelect, all.map(c => c.hair));
+        fillOptions(eyesSelect, all.map(c => c.eyes));
+
+        // Booking form: only real companions can be chosen.
+        all.filter(c => !c.sample).forEach(c => {
+            const opt = el('option', null, `${c.name} (${c.school})`);
+            opt.value = c.name;
+            opt.dataset.id = c.id;
+            companionSelect.appendChild(opt);
         });
 
-        prevButton.addEventListener('click', () => {
-            currentProfileIndex = (currentProfileIndex - 1 + companions.length) % companions.length;
-            displayProfile(currentProfileIndex);
-        });
+        function bookCompanion(c) {
+            const opt = [...companionSelect.options].find(o => o.dataset.id === c.id);
+            if (opt) companionSelect.value = opt.value;
+            if (dialog.open) dialog.close();
+            document.getElementById('consultation').scrollIntoView({ behavior: 'smooth' });
+        }
 
-        displayProfile(0);
-    });
+        function openProfile(c) {
+            document.getElementById('dialog-photo').replaceChildren(avatar(c, 'dialog-avatar'));
+            document.getElementById('dialog-sample').hidden = !c.sample;
+            document.getElementById('dialog-name').textContent = c.name;
+            document.getElementById('dialog-meta').textContent =
+                [c.school, c.year, c.major, c.from && `from ${c.from}`].filter(Boolean).join(' · ');
+            chips(document.getElementById('dialog-traits'), traits(c));
+            document.getElementById('dialog-bio').textContent = c.bio;
+            chips(document.getElementById('dialog-interests'), c.interests || []);
+            chips(document.getElementById('dialog-activities'), c.activities || []);
+            document.getElementById('dialog-rate').textContent = c.rate || 'Rate set by companion';
+            const book = document.getElementById('dialog-book');
+            book.disabled = !!c.sample;
+            book.textContent = c.sample ? 'Sample profile, not bookable' : `Book ${c.name}`;
+            book.onclick = c.sample ? null : () => bookCompanion(c);
+            dialog.showModal();
+        }
+
+        function card(c) {
+            const article = el('article', 'companion-card');
+            article.appendChild(avatar(c, 'card-photo'));
+            if (c.sample) article.appendChild(el('span', 'sample-badge card-badge', 'Sample'));
+            const body = el('div', 'card-body');
+            const head = el('div', 'card-head');
+            head.append(el('h3', null, c.name), el('span', 'card-school', c.school));
+            body.appendChild(head);
+            const traitList = el('ul', 'chip-list');
+            chips(traitList, traits(c));
+            body.appendChild(traitList);
+            body.appendChild(el('p', 'card-bio', c.bio));
+            body.appendChild(el('p', 'card-rate', c.rate || 'Rate set by companion'));
+            const actions = el('div', 'card-actions');
+            const view = el('button', 'btn btn-small', 'View Profile');
+            view.type = 'button';
+            view.addEventListener('click', () => openProfile(c));
+            actions.appendChild(view);
+            if (!c.sample) {
+                const book = el('button', 'btn btn-small btn-filled', 'Book');
+                book.type = 'button';
+                book.addEventListener('click', () => bookCompanion(c));
+                actions.appendChild(book);
+            }
+            body.appendChild(actions);
+            article.appendChild(body);
+            return article;
+        }
+
+        function render() {
+            const h = heightSelect.value, hair = hairSelect.value, eyes = eyesSelect.value;
+            const shown = all.filter(c =>
+                (!h || heightBucket(c.heightIn) === h) &&
+                (!hair || c.hair === hair) &&
+                (!eyes || c.eyes === eyes));
+            grid.replaceChildren(...shown.map(card));
+            empty.hidden = shown.length > 0;
+            count.textContent = (h || hair || eyes)
+                ? `Showing ${shown.length} of ${all.length} companions`
+                : `${all.length} companions`;
+        }
+        function clearFilters() {
+            heightSelect.value = hairSelect.value = eyesSelect.value = '';
+            render();
+        }
+
+        [heightSelect, hairSelect, eyesSelect].forEach(s => s.addEventListener('change', render));
+        document.getElementById('filter-clear').addEventListener('click', clearFilters);
+        document.querySelector('[data-clear-filters]').addEventListener('click', clearFilters);
+        dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+        render();
+    })();
+
+    // ---------- Booking form: student verification + upload ----------
+    (function bookingForm() {
+        const form = document.getElementById('booking-form');
+        const school = document.getElementById('school');
+        const email = document.getElementById('school-email');
+        const idInput = document.getElementById('student-id');
+        const errorBox = document.getElementById('booking-error');
+        const submit = document.getElementById('booking-submit');
+        const DOMAINS = { 'UC Berkeley': 'berkeley.edu', 'Stanford': 'stanford.edu' };
+        const MAX_UPLOAD_BYTES = 7 * 1024 * 1024; // Netlify Forms limit is 8 MB per submission
+
+        function checkEmail() {
+            const domain = DOMAINS[school.value];
+            const value = email.value.trim().toLowerCase();
+            const ok = !domain || !value || value.endsWith('@' + domain) || value.endsWith('.' + domain);
+            email.setCustomValidity(ok ? '' : `Please use your ${school.value} email (ending in @${domain}).`);
+        }
+        school.addEventListener('change', checkEmail);
+        email.addEventListener('input', checkEmail);
+
+        // Shrink phone photos so uploads are fast and we keep less data. Falls back to the original file.
+        async function shrinkImage(file) {
+            try {
+                const bitmap = await createImageBitmap(file);
+                const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(bitmap.width * scale);
+                canvas.height = Math.round(bitmap.height * scale);
+                canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.8));
+                return blob ? new File([blob], 'student-id.jpg', { type: 'image/jpeg' }) : file;
+            } catch {
+                return file;
+            }
+        }
+
+        function showError(msg) {
+            errorBox.textContent = msg;
+            errorBox.hidden = false;
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorBox.hidden = true;
+            checkEmail();
+            if (!form.reportValidity()) return;
+
+            const original = idInput.files[0];
+            if (!original || !original.type.startsWith('image/')) {
+                return showError('Please choose a photo of your student ID.');
+            }
+
+            submit.disabled = true;
+            submit.textContent = 'Sending...';
+            try {
+                const file = await shrinkImage(original);
+                if (file.size > MAX_UPLOAD_BYTES) {
+                    throw new Error('That photo is too large. Please try a smaller one or a screenshot.');
+                }
+                const data = new FormData(form);
+                data.set('student-id', file, file.name);
+                const res = await fetch('/', { method: 'POST', body: data });
+                if (!res.ok) throw new Error('Something went wrong sending your request. Please try again.');
+                window.location.href = '/thank-you.html';
+            } catch (err) {
+                showError(err.message);
+                submit.disabled = false;
+                submit.textContent = 'Send My Request!';
+            }
+        });
+    })();
   </script>
 </body>
 </html>
