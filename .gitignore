@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Local secrets
+.env
+.env.local
+.env.*.local
+
+# Netlify CLI local state
+.netlify/
+
+# macOS
+.DS_Store

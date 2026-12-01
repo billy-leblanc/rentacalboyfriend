@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cal Companion - A New Way to Meet Friends at Berkeley</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+  <div id="bee-container"></div>
+  <div id="social-proof-popup" class="social-proof-popup">
+    <p><i class="fas fa-sun"></i> <span id="popup-compliment">Just a little reminder...</span></p>
+  </div>
+
+  <div class="seasonal-banner">
+    <p>🎓 Welcome Back, UC Berkeley! Let's make this semester the best one yet.</p>
+  </div>
+  <header class="main-header sticky">
+    <div class="container">
+      
+      <div class="logo-area">
+        <div class="logo">Cal Companion</div>
+        <div class="social-icons">
+            <a href="tel:914-658-4007" class="btn icon-btn">
+                <i class="fas fa-phone"></i>
+            </a>
+            <a href="https://www.instagram.com/calboyfriend" target="_blank" class="btn icon-btn">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+      </div>
+      
+      <div class="game-counters">
+          <div id="pollen-counter-container" class="pollen-counter">
+            <span id="pollen-count">0</span>
+            <span class="pollen-icon">🌸</span>
+          </div>
+          <div id="bee-counter-container" class="pollen-counter">
+            <span id="bee-count">2</span>
+            <span class="pollen-icon">🐝</span>
+          </div>
+          <div id="crown-inventory" class="pollen-counter">
+            <span id="crown-count">0</span>
+            <span class="pollen-icon">👑</span>
+          </div>
+      </div>
+      
+      <nav class="main-nav">
+        <a href="#about-me" class="btn">About</a>
+        <a href="#services" class="btn">Services</a>
+        <a href="#reviews" class="btn">Reviews</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Break Out of the Berkeley Bubble.</h1>
+      <p>A student-run startup connecting Cal students for fun, platonic hangouts. Step outside your social circle and explore campus with a new friend.</p>
+      <a href="#consultation" class="btn">Plan a Hangout</a>
+    </div>
+  </section>
+  <section class="social-proof-bar">
+      <div class="container">
+          <span>For Cal Students, By Cal Students</span>
+          <i class="fas fa-heart"></i>
+          <span>100% Platonic & Professional</span>
+          <i class="fas fa-heart"></i>
+          <span>A New Way to Meet People</span>
+      </div>
+  </section>
+  <main>
+    <section id="about-me">
+        <div class="container">
+            <h2>Meet Your Companion</h2>
+            <div class="profile-viewer">
+                <div class="profile-card">
+                    <img src="Billy.jpg" alt="A photo of Billy" id="profile-image">
+                    <div class="profile-info">
+                        <h3 id="profile-name">Billy</h3>
+                        <p id="profile-bio">Loading...</p>
+                        <ul id="profile-details"></ul>
+                    </div>
+                </div>
+                <div class="profile-navigation">
+                    <button id="prev-profile" class="btn">‹ Prev</button>
+                    <button id="next-profile" class="btn">Next ›</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="friendship-stories" class="friendship-stories-section">
+        <div class="container">
+            <h2>Friendship Stories</h2>
+            <div class="stories-grid">
+                <div class="story-card">
+                    <blockquote>"I was too nervous to go to a concert by myself, but my companion made it the best night ever! So much fun."</blockquote>
+                </div>
+                <div class="story-card">
+                    <blockquote>"Honestly, it was just nice to walk around and grab boba with someone new. A great way to de-stress from classes."</blockquote>
+                </div>
+                <div class="story-card">
+                    <blockquote>"A simple, safe, and fun way to actually meet someone outside of my major. 10/10 would recommend."</blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="safety-section">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="process-grid">
+                <div class="process-step">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>The Vibe Check</h3>
+                    <p>A quick, friendly call to make sure we're a good fit for a fun, platonic hangout. No pressure, just good vibes!</p>
+                </div>
+                <div class="process-step">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Plan Your Hangout</h3>
+                    <p>We'll agree on the activity, time, and a public place to meet on or near campus. You cover any activity costs.</p>
+                </div>
+                <div class="process-step">
+                    <i class="fas fa-handshake-slash"></i>
+                    <h3>Safety First</h3>
+                    <p>For everyone's comfort, all interactions are non-physical. Our #1 priority is a safe and respectful experience for all Cal students.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="services">
+      <div class="container">
+        <h2>Need a Friend For...</h2>
+        <div class="services-grid">
+          <div class="service-card"><i class="fas fa-user-tie"></i><h3>Formal Events</h3><p>A reliable and fun plus-one for a university gala, wedding, or fancy dinner.</p></div>
+          <div class="service-card"><i class="fas fa-coffee"></i><h3>Casual Hangouts</h3><p>Want to grab a coffee, see a movie, or just explore the city with someone new?</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="idea-generator" class="idea-generator-section">
+        <div class="container">
+            <h2>Need an Idea for Our Hangout?</h2>
+            <p>Click the button for a random, fun, Berkeley-themed idea!</p>
+            <button id="idea-button" class="btn">Generate a Fun Idea!</button>
+            <div id="idea-output" class="idea-output-box">
+                <p>Your next adventure awaits...</p>
+            </div>
+        </div>
+    </section>
+    <section id="quiz-section" class="quiz-section">
+        <div class="container">
+            <h2>What's Your Perfect Berkeley Hangout?</h2>
+            <div id="quiz-container">
+                <div class="quiz-question" id="question1">
+                    <h3>What's your ideal vibe?</h3>
+                    <button class="quiz-option" data-score="A">Chill & Relaxed</button>
+                    <button class="quiz-option" data-score="B">Adventurous & Outdoorsy</button>
+                    <button class="quiz-option" data-score="C">Intellectual & Artsy</button>
+                </div>
+                <div class="quiz-question" id="question2" style="display: none;">
+                    <h3>Pick a snack:</h3>
+                    <button class="quiz-option" data-score="A">Pastries & Coffee</button>
+                    <button class="quiz-option" data-score="B">Something from Berkeley Bowl</button>
+                    <button class="quiz-option" data-score="C">Boba Tea</button>
+                </div>
+                <div class="quiz-question" id="question3" style="display: none;">
+                    <h3>What's your favorite time of day?</h3>
+                    <button class="quiz-option" data-score="C">Morning Light</button>
+                    <button class="quiz-option" data-score="A">Lazy Afternoon</button>
+                    <button class="quiz-option" data-score="B">Golden Hour Sunset</button>
+                </div>
+            </div>
+            <div id="quiz-results" class="quiz-results-box" style="display: none;">
+                </div>
+        </div>
+    </section>
+    <section class="pilot-program-cta">
+        <div class="container">
+            <h2>Pilot Program Special</h2>
+            <p>As a new student-run startup, our companion service is <strong>100% FREE</strong> for the first few clients. You just cover the costs of any activities (like movie tickets, coffee, etc.).</p>
+            <a href="#consultation" class="btn">Claim Your Free Session</a>
+        </div>
+    </section>
+    
+    <section id="consultation" class="idea-generator-section">
+        <div class="container">
+            <form name="consultation-form" method="POST" data-netlify="true" action="/thank-you.html">
+                <input type="hidden" name="form-name" value="consultation-form" />
+                
+                <h3>Let's Plan Something Fun!</h3>
+                <p class="form-intro">I'll get back to you within 24 hours to chat and confirm the details. No pressure at all!</p>
+                
+                <div class="form-group">
+                    <label for="name">Your First Name:</label>
+                    <input type="text" name="name" id="name" required />
+                </div>
+      
+                <div class="form-group">
+                    <label for="contact">Best Contact Number:</label>
+                    <input type="tel" name="contact" id="contact" required />
+                </div>
+      
+                <div class="form-group">
+                    <label for="occasion">What's the Occasion?</label>
+                    <select name="occasion" id="occasion" required>
+                        <option value="" disabled selected>Select an option...</option>
+                        <option value="Casual Hangout">☕ A Casual Hangout</option>
+                        <option value="Social Event">🎉 A Social Event</option>
+                        <option value="Formal Event">🤵 A Formal Event</option>
+                        <option value="Something Else">🤔 Something Else!</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="details">Tell me a little more!</label>
+                    <textarea name="details" id="details" rows="4" placeholder="e.g., 'I have a friend's party next Friday night and would love a fun plus-one!'" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Send My Request!</button>
+              </form>
+        </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <h2>What Other Students Are Saying</h2>
+        <div id="reviews-container"><p>Loading reviews...</p></div>
+        <form name="review-form" method="POST" data-netlify="true" action="/thank-you.html">
+            <input type="hidden" name="form-name" value="review-form" />
+            <h3>Leave a Review</h3>
+            <div class="form-group">
+                <label for="author">Your Name:</label>
+                <input type="text" name="author" id="author" required maxlength="50" />
+            </div>
+            <div class="form-group">
+                <label for="rating">Rating (1-5):</label>
+                <input type="number" name="rating" id="rating" min="1" max="5" required />
+            </div>
+            <div class="form-group">
+                <label for="comment">Your Review:</label>
+                <textarea name="comment" id="comment" required maxlength="300"></textarea>
+            </div>
+            <button type="submit" class="btn">Submit Your Review</button>
+          </form>
+      </div>
+    </section>
+  </main>
+  <footer class="main-footer"><div class="container"><p>&copy; 2026 Cal Companion - A Platonic Service for UC Berkeley Students</p></div></footer>
+
+  <script>
+    const SANITY_PROJECT_ID = 'am1rg9uq';
+    const SANITY_DATASET = 'production';
+    const query = encodeURIComponent('*[_type == "review" && approved == true] | order(_createdAt desc)');
+    const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v2021-10-21/data/query/${SANITY_DATASET}?query=${query}`;
+    const reviewsContainer = document.getElementById('reviews-container');
+    async function fetchReviews() {
+      try {
+        const response = await fetch(url);
+        const { result } = await response.json();
+        if (!result || result.length === 0) {
+          reviewsContainer.innerHTML = '<p style="text-align:center; color:#666;">No approved reviews yet. Be the first to leave one below!</p>';
+          return;
+        }
+        reviewsContainer.innerHTML = '';
+        result.forEach(review => {
+          const reviewCard = document.createElement('div');
+          reviewCard.className = 'review-card';
+          const header = document.createElement('div');
+          header.className = 'review-header';
+          const author = document.createElement('strong');
+          author.textContent = review.author || review.name || 'Anonymous';
+          const ratingSpan = document.createElement('span');
+          const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
+          let heartsHTML = '';
+          for (let i = 0; i < 5; i++) {
+            if (i < rating) {
+              heartsHTML += '<i class="fas fa-heart"></i>';
+            } else {
+              heartsHTML += '<i class="far fa-heart"></i>';
+            }
+          }
+          ratingSpan.innerHTML = heartsHTML;
+          const comment = document.createElement('p');
+          comment.className = 'review-comment';
+          comment.textContent = review.comment;
+          header.appendChild(author);
+          header.appendChild(ratingSpan);
+          reviewCard.appendChild(header);
+          reviewCard.appendChild(comment);
+          reviewsContainer.appendChild(reviewCard);
+        });
+      } catch (error) {
+        console.error("Error fetching reviews:", error);
+        reviewsContainer.innerHTML = '<p style="text-align:center; color:#666;">Unable to load reviews right now.</p>';
+      }
+    }
+    fetchReviews();
+    
+    const ideaButton = document.getElementById('idea-button');
+    const ideaOutput = document.getElementById('idea-output');
+    const dateIdeas = ["Climb to the top of the Campanile for a panoramic view.", "Have a classic picnic on Memorial Glade.", "Hike up to the Big C at sunset.", "Explore all the unique snacks at Berkeley Bowl.", "Catch a show at the Greek Theatre.", "Try bouldering at Mosaic Climbing.", "Go for a scenic walk through the Fire Trails.", "Find a new favorite book at Moe's Books.", "Grab a coffee at Caffe Strada and people-watch."];
+    ideaButton.addEventListener('click', () => {
+        const randomIndex = Math.floor(Math.random() * dateIdeas.length);
+        ideaOutput.innerHTML = `<p>${dateIdeas[randomIndex]}</p>`;
+    });
+
+    const quizContainer = document.getElementById('quiz-container');
+    const quizResults = document.getElementById('quiz-results');
+    const questions = document.querySelectorAll('.quiz-question');
+    let currentQuestion = 0;
+    let scores = { A: 0, B: 0, C: 0 };
+    quizContainer.addEventListener('click', (e) => {
+        if (e.target.classList.contains('quiz-option')) {
+            const score = e.target.dataset.score;
+            scores[score]++;
+            questions[currentQuestion].style.display = 'none';
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                questions[currentQuestion].style.display = 'block';
+            } else {
+                showResults();
+            }
+        }
+    });
+    function showResults() {
+        let resultType = 'A'; 
+        if (scores.B > scores.A && scores.B > scores.C) resultType = 'B';
+        if (scores.C > scores.A && scores.C > scores.B) resultType = 'C';
+        let resultHTML = '';
+        if (resultType === 'A') {
+            resultHTML = `<h3>Your Perfect Hangout: The Professional Chiller</h3><p>Your ideal hangout involves maximum comfort and zero stress. We're talking about finding the perfect pastry at a local cafe and then sitting on a bench for an hour, rating every dog that walks by. It's a tough job, but someone's gotta do it.</p>`;
+        } else if (resultType === 'B') {
+            resultHTML = `<h3>Your Perfect Hangout: The "Did You Bring Snacks?" Adventurer</h3><p>You need to be moving! Your perfect hangout is a hike up the Fire Trails where we can pretend we're training for a marathon, followed by a trip to Berkeley Bowl to undo all our hard work. It's called balance.</p>`;
+        } else {
+            resultHTML = `<h3>Your Perfect Hangout: The "Actually..." Intellectual</h3><p>Your brain is your favorite muscle. The perfect hangout for you is getting lost in Moe's Books, followed by a trip to the art museum where we can thoughtfully stare at a blank canvas and say things like, "fascinating."</p>`;
+        }
+        quizResults.innerHTML = resultHTML;
+        quizResults.style.display = 'block';
+    }
+
+    const logo = document.querySelector('.logo');
+    logo.addEventListener('click', () => {
+        for (let i = 0; i < 30; i++) { createHeart(); }
+    });
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('easter-egg-heart');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }
+    
+    const socialProofPopup = document.getElementById('social-proof-popup');
+    const popupCompliment = document.getElementById('popup-compliment');
+    const compliments = ["You're doing great!", "You have a wonderful smile.", "Hope you're having a lovely day!", "You're awesome!", "Just a reminder that you're amazing."];
+    function showCompliment() {
+        const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+        popupCompliment.textContent = randomCompliment;
+        socialProofPopup.classList.add('show');
+        setTimeout(() => { socialProofPopup.classList.remove('show'); }, 4000);
+    }
+    setInterval(showCompliment, 30000);
+    
+    const beeContainer = document.getElementById('bee-container');
+    const pollenCountElement = document.getElementById('pollen-count');
+    const pollenContainer = document.getElementById('pollen-counter-container');
+    const beeCountElement = document.getElementById('bee-count');
+    const crownCountElement = document.getElementById('crown-count');
+    let user;
+    let bees = [];
+    const STARTING_BEES = 2;
+    const MAX_BEES = 5;
+
+    function initializeUser() {
+        const storedUser = localStorage.getItem('calBoyfriendUserV4');
+        if (storedUser) {
+            user = JSON.parse(storedUser);
+        } else {
+            user = { pollen: 0, bees: STARTING_BEES, crowns: 0 };
+            saveUser();
+        }
+        updateUI();
+        startPollenGeneration();
+        createInitialBees();
+    }
+    function saveUser() {
+        localStorage.setItem('calBoyfriendUserV4', JSON.stringify(user));
+    }
+    function updateUI() {
+        pollenCountElement.textContent = user.pollen;
+        beeCountElement.textContent = user.bees;
+        crownCountElement.textContent = user.crowns;
+    }
+    function startPollenGeneration() {
+        setInterval(() => {
+            user.pollen += user.bees;
+            pollenCountElement.textContent = user.pollen;
+            saveUser();
+        }, 1000);
+    }
+    function createInitialBees() {
+        bees.forEach(b => b.remove());
+        bees = [];
+        for (let i = 0; i < user.bees; i++) {
+            createBeeElement();
+        }
+    }
+    function createBeeElement() {
+        let bee = document.createElement('div');
+        bee.classList.add('bee');
+        bee.innerText = '🐝';
+        beeContainer.appendChild(bee);
+        animateBee(bee);
+        bees.push(bee);
+        bee.addEventListener('click', (e) => {
+            if (user.pollen >= 10 && user.bees < MAX_BEES && bees.length >= 2 && !bee.classList.contains('love-mode')) {
+                user.pollen -= 10;
+                createPollenBurst(e.clientX, e.clientY);
+                let partner = bees.find(b => b !== bee && !b.classList.contains('love-mode'));
+                if (partner) {
+                    bee.classList.add('love-mode');
+                    partner.classList.add('love-mode');
+                    setTimeout(() => {
+                        user.bees++;
+                        createBeeElement();
+                        bee.classList.remove('love-mode');
+                        partner.classList.remove('love-mode');
+                        if (user.bees === MAX_BEES) {
+                            triggerCrownReward();
+                        } else {
+                            saveUser();
+                            updateUI();
+                        }
+                    }, 2000);
+                }
+            } else {
+                pollenContainer.classList.add('shake');
+                setTimeout(() => pollenContainer.classList.remove('shake'), 500);
+            }
+        });
+    }
+    function animateBee(bee) {
+        bee.style.left = Math.random() * 90 + 'vw';
+        bee.style.top = Math.random() * 90 + 'vh';
+        bee.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        bee.style.animationDelay = Math.random() * 2 + 's';
+    }
+    function createPollenBurst(x, y) {
+        for (let i = 0; i < 8; i++) {
+            let particle = document.createElement('div');
+            particle.classList.add('pollen-particle');
+            document.body.appendChild(particle);
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            const angle = Math.random() * 360;
+            const distance = Math.random() * 60 + 30;
+            const endX = Math.cos(angle * (Math.PI / 180)) * distance;
+            const endY = Math.sin(angle * (Math.PI / 180)) * distance;
+            particle.style.setProperty('--x', endX + 'px');
+            particle.style.setProperty('--y', endY + 'px');
+            setTimeout(() => particle.remove(), 800);
+        }
+    }
+    function triggerCrownReward() {
+        user.crowns++;
+        for (let i = 0; i < 50; i++) {
+            let particleType = Math.random() > 0.5 ? 'reward-particle-pollen' : 'reward-particle-heart';
+            let particle = document.createElement('div');
+            particle.classList.add(particleType);
+            particle.innerHTML = particleType === 'reward-particle-heart' ? '❤️' : '🌸';
+            document.body.appendChild(particle);
+            const angle = Math.random() * 360;
+            const distance = Math.random() * 150 + 50;
+            const endX = Math.cos(angle * (Math.PI / 180)) * distance;
+            const endY = Math.sin(angle * (Math.PI / 180)) * distance;
+            particle.style.setProperty('--x', endX + 'px');
+            particle.style.setProperty('--y', endY + 'px');
+            setTimeout(() => particle.remove(), 2000);
+        }
+        if (user.crowns === 5) {
+            setTimeout(() => { alert("Thank you for supporting!"); }, 1000);
+        }
+        user.bees = STARTING_BEES;
+        createInitialBees();
+        saveUser();
+        updateUI();
+    }
+    initializeUser();
+
+    // Profile Viewer Logic
+    document.addEventListener('DOMContentLoaded', () => {
+        const companions = [
+            {
+                image: 'Billy.jpg',
+                name: 'Billy',
+                bio: "Hey! I'm a 24-year-old transfer student from NY, majoring in Math and Classics. I started this project because I know how hard it can be to branch out and meet new people on campus. This is a fun, silly way to break out of our social bubbles!",
+                details: ["<strong>Major:</strong> Math & Classics", "<strong>Age:</strong> 24", "<strong>From:</strong> New York"]
+            },
+            {
+                image: 'alex-proxy.jpg',
+                name: 'Alex (Proxy)',
+                bio: "I'm a third-year Econ major who loves exploring new cafes and finding the best study spots. If you need a friend to grab a coffee with before a big exam, I'm your guy!",
+                details: ["<strong>Major:</strong> Economics", "<strong>Age:</strong> 21", "<strong>From:</strong> San Diego"]
+            }
+        ];
+
+        let currentProfileIndex = 0;
+
+        const profileImage = document.getElementById('profile-image');
+        const profileName = document.getElementById('profile-name');
+        const profileBio = document.getElementById('profile-bio');
+        const profileDetails = document.getElementById('profile-details');
+        const prevButton = document.getElementById('prev-profile');
+        const nextButton = document.getElementById('next-profile');
+
+        function displayProfile(index) {
+            const person = companions[index];
+            profileImage.src = person.image;
+            profileImage.alt = `A photo of ${person.name}`;
+            profileName.textContent = person.name;
+            profileBio.textContent = person.bio;
+            
+            profileDetails.innerHTML = '';
+            person.details.forEach(detail => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="fas fa-check-circle"></i> ${detail}`;
+                profileDetails.appendChild(li);
+            });
+        }
+
+        nextButton.addEventListener('click', () => {
+            currentProfileIndex = (currentProfileIndex + 1) % companions.length;
+            displayProfile(currentProfileIndex);
+        });
+
+        prevButton.addEventListener('click', () => {
+            currentProfileIndex = (currentProfileIndex - 1 + companions.length) % companions.length;
+            displayProfile(currentProfileIndex);
+        });
+
+        displayProfile(0);
+    });
+  </script>
+</body>
+</html>
