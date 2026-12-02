@@ -635,3 +635,4 @@ form button {
     .form-row, .form-row.three { grid-template-columns: 1fr; }
     .join-cta { flex-direction: column; text-align: center; }
 }
+.fee-note { text-align: center; margin: 0.5rem 0 0; }
