@@ -310,7 +310,9 @@
     <section id="reviews">
       <div class="container">
         <h2>What Other Students Are Saying</h2>
-        <div id="reviews-container"><p>Loading reviews...</p></div>
+        <div id="reviews-summary" class="reviews-summary" hidden></div>
+        <div id="reviews-container" class="reviews-grid"><p>Loading reviews...</p></div>
+        <div class="reviews-more"><button type="button" id="reviews-more" class="btn btn-small" hidden>Show more reviews</button></div>
         <form name="review-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
             <input type="hidden" name="form-name" value="review-form" />
             <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
@@ -347,45 +349,94 @@
     const query = encodeURIComponent('*[_type == "review" && approved == true] | order(_createdAt desc)');
     const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v2021-10-21/data/query/${SANITY_DATASET}?query=${query}`;
     const reviewsContainer = document.getElementById('reviews-container');
+    const reviewsSummary = document.getElementById('reviews-summary');
+    const reviewsMoreBtn = document.getElementById('reviews-more');
+    const REVIEWS_PAGE = 6;
+
+    function heartsFor(rating) {
+      const wrap = document.createElement('span');
+      wrap.className = 'review-hearts';
+      wrap.setAttribute('aria-label', `${rating} out of 5`);
+      for (let i = 0; i < 5; i++) {
+        const heart = document.createElement('i');
+        heart.className = i < rating ? 'fas fa-heart' : 'far fa-heart';
+        wrap.appendChild(heart);
+      }
+      return wrap;
+    }
+
+    function reviewCardFor(review) {
+      const name = (review.author || review.name || 'Anonymous').trim();
+      const rating = Math.max(0, Math.min(5, Math.round(Number(review.rating) || 0)));
+      const card = document.createElement('article');
+      card.className = 'review-card';
+
+      const header = document.createElement('div');
+      header.className = 'review-header';
+      const initial = document.createElement('span');
+      initial.className = 'review-avatar';
+      initial.textContent = name.charAt(0).toUpperCase();
+      const who = document.createElement('div');
+      who.className = 'review-who';
+      const author = document.createElement('strong');
+      author.textContent = name;
+      const date = document.createElement('small');
+      if (review._createdAt) {
+        date.textContent = new Date(review._createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+      }
+      who.append(author, date);
+      header.append(initial, who, heartsFor(rating));
+
+      const comment = document.createElement('p');
+      comment.className = 'review-comment';
+      comment.textContent = review.comment || '';
+      card.append(header, comment);
+
+      if ((review.comment || '').length > 160) {
+        comment.classList.add('clamped');
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'review-readmore';
+        more.textContent = 'Read more';
+        more.addEventListener('click', () => {
+          const open = comment.classList.toggle('clamped');
+          more.textContent = open ? 'Read more' : 'Show less';
+        });
+        card.appendChild(more);
+      }
+      return card;
+    }
+
     async function fetchReviews() {
       try {
         const response = await fetch(url);
         const { result } = await response.json();
         if (!result || result.length === 0) {
-          reviewsContainer.innerHTML = '<p style="text-align:center; color:#666;">No approved reviews yet. Be the first to leave one below!</p>';
+          reviewsContainer.innerHTML = '<p class="reviews-empty">No approved reviews yet. Be the first to leave one below!</p>';
           return;
         }
-        reviewsContainer.innerHTML = '';
-        result.forEach(review => {
-          const reviewCard = document.createElement('div');
-          reviewCard.className = 'review-card';
-          const header = document.createElement('div');
-          header.className = 'review-header';
-          const author = document.createElement('strong');
-          author.textContent = review.author || review.name || 'Anonymous';
-          const ratingSpan = document.createElement('span');
-          const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
-          let heartsHTML = '';
-          for (let i = 0; i < 5; i++) {
-            if (i < rating) {
-              heartsHTML += '<i class="fas fa-heart"></i>';
-            } else {
-              heartsHTML += '<i class="far fa-heart"></i>';
-            }
-          }
-          ratingSpan.innerHTML = heartsHTML;
-          const comment = document.createElement('p');
-          comment.className = 'review-comment';
-          comment.textContent = review.comment;
-          header.appendChild(author);
-          header.appendChild(ratingSpan);
-          reviewCard.appendChild(header);
-          reviewCard.appendChild(comment);
-          reviewsContainer.appendChild(reviewCard);
-        });
+        const avg = result.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / result.length;
+        reviewsSummary.replaceChildren();
+        const big = document.createElement('span');
+        big.className = 'reviews-avg';
+        big.textContent = avg.toFixed(1);
+        const label = document.createElement('span');
+        label.textContent = `from ${result.length} review${result.length === 1 ? '' : 's'}`;
+        reviewsSummary.append(big, heartsFor(Math.round(avg)), label);
+        reviewsSummary.hidden = false;
+
+        let shown = 0;
+        reviewsContainer.replaceChildren();
+        function showMore() {
+          result.slice(shown, shown + REVIEWS_PAGE).forEach(r => reviewsContainer.appendChild(reviewCardFor(r)));
+          shown = Math.min(shown + REVIEWS_PAGE, result.length);
+          reviewsMoreBtn.hidden = shown >= result.length;
+        }
+        reviewsMoreBtn.onclick = showMore;
+        showMore();
       } catch (error) {
         console.error("Error fetching reviews:", error);
-        reviewsContainer.innerHTML = '<p style="text-align:center; color:#666;">Unable to load reviews right now.</p>';
+        reviewsContainer.innerHTML = '<p class="reviews-empty">Unable to load reviews right now.</p>';
       }
     }
     fetchReviews();
