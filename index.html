@@ -52,6 +52,7 @@
         <a href="#services" class="btn">Services</a>
         <a href="#reviews" class="btn">Reviews</a>
         <a href="safety.html" class="btn">Safety</a>
+        <a href="apply.html" class="btn">Join Us</a>
       </nav>
     </div>
   </header>
@@ -106,6 +107,14 @@
             <div id="companion-empty" class="companion-empty" hidden>
                 <p>No companions match those filters yet.</p>
                 <button type="button" class="btn btn-small" data-clear-filters>Clear filters</button>
+            </div>
+
+            <div class="join-cta">
+                <div>
+                    <h3>Want to be a companion?</h3>
+                    <p>Set your own rate, pick the hangouts you're into, and meet new people around the Bay.</p>
+                </div>
+                <a href="apply.html" class="btn">Apply Now</a>
             </div>
         </div>
     </section>
@@ -337,12 +346,13 @@
   <footer class="main-footer">
     <div class="container">
       <p>&copy; 2026 Cal Companion · Platonic hangouts for Bay Area college students</p>
-      <p class="footer-links"><a href="safety.html">Safety &amp; Policies</a></p>
+      <p class="footer-links"><a href="safety.html">Safety &amp; Policies</a> · <a href="apply.html">Become a Companion</a></p>
       <p class="footer-fine">Independent student project. Not affiliated with or endorsed by UC Berkeley or Stanford University.</p>
     </div>
   </footer>
 
   <script src="companions.js"></script>
+  <script src="form-utils.js"></script>
   <script>
     const SANITY_PROJECT_ID = 'am1rg9uq';
     const SANITY_DATASET = 'production';
@@ -793,73 +803,15 @@
 
     // ---------- Booking form: student verification + upload ----------
     (function bookingForm() {
-        const form = document.getElementById('booking-form');
-        const school = document.getElementById('school');
-        const email = document.getElementById('school-email');
-        const idInput = document.getElementById('student-id');
-        const errorBox = document.getElementById('booking-error');
-        const submit = document.getElementById('booking-submit');
-        const DOMAINS = { 'UC Berkeley': 'berkeley.edu', 'Stanford': 'stanford.edu' };
-        const MAX_UPLOAD_BYTES = 7 * 1024 * 1024; // Netlify Forms limit is 8 MB per submission
-
-        function checkEmail() {
-            const domain = DOMAINS[school.value];
-            const value = email.value.trim().toLowerCase();
-            const ok = !domain || !value || value.endsWith('@' + domain) || value.endsWith('.' + domain);
-            email.setCustomValidity(ok ? '' : `Please use your ${school.value} email (ending in @${domain}).`);
-        }
-        school.addEventListener('change', checkEmail);
-        email.addEventListener('input', checkEmail);
-
-        // Shrink phone photos so uploads are fast and we keep less data. Falls back to the original file.
-        async function shrinkImage(file) {
-            try {
-                const bitmap = await createImageBitmap(file);
-                const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
-                const canvas = document.createElement('canvas');
-                canvas.width = Math.round(bitmap.width * scale);
-                canvas.height = Math.round(bitmap.height * scale);
-                canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-                const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.8));
-                return blob ? new File([blob], 'student-id.jpg', { type: 'image/jpeg' }) : file;
-            } catch {
-                return file;
-            }
-        }
-
-        function showError(msg) {
-            errorBox.textContent = msg;
-            errorBox.hidden = false;
-        }
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            errorBox.hidden = true;
-            checkEmail();
-            if (!form.reportValidity()) return;
-
-            const original = idInput.files[0];
-            if (!original || !original.type.startsWith('image/')) {
-                return showError('Please choose a photo of your student ID.');
-            }
-
-            submit.disabled = true;
-            submit.textContent = 'Sending...';
-            try {
-                const file = await shrinkImage(original);
-                if (file.size > MAX_UPLOAD_BYTES) {
-                    throw new Error('That photo is too large. Please try a smaller one or a screenshot.');
-                }
-                const data = new FormData(form);
-                data.set('student-id', file, file.name);
-                const res = await fetch('/', { method: 'POST', body: data });
-                if (!res.ok) throw new Error('Something went wrong sending your request. Please try again.');
-                window.location.href = '/thank-you.html';
-            } catch (err) {
-                showError(err.message);
-                submit.disabled = false;
-                submit.textContent = 'Send My Request!';
-            }
+        const checkEmail = FormUtils.linkSchoolEmail(
+            document.getElementById('school'), document.getElementById('school-email'));
+        FormUtils.handleSubmit({
+            form: document.getElementById('booking-form'),
+            fileInputs: [document.getElementById('student-id')],
+            submitButton: document.getElementById('booking-submit'),
+            errorBox: document.getElementById('booking-error'),
+            redirect: '/thank-you.html',
+            beforeValidate: checkEmail
         });
     })();
   </script>

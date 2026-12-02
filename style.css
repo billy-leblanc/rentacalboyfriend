@@ -598,3 +598,40 @@ form button {
 .report-card { background: var(--sky); }
 .report-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 .policy-updated { text-align: center; color: #888; font-size: 0.9rem; }
+
+/* ---------- Become a Companion ---------- */
+.join-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 2.5rem; padding: 1.5rem 2rem; border-radius: 20px;
+    background: linear-gradient(135deg, var(--cotton-candy-pink) 0%, var(--cotton-candy-blue) 100%);
+}
+.join-cta h3 { margin: 0 0 0.25rem; font-size: 1.6rem; }
+.join-cta p { margin: 0; color: #555; }
+
+.apply-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.apply-step { background: var(--sky); border-radius: 15px; padding: 1.25rem; text-align: center; }
+.apply-step span {
+    display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%;
+    background: var(--girly-pink); color: var(--white); font-family: var(--heading-font); margin-bottom: 0.5rem;
+}
+.apply-step h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+.apply-step p { font-size: 0.95rem; color: #555; margin: 0; }
+.apply-subhead { font-size: 1.3rem; margin: 0.5rem 0; }
+
+.apply-form { max-width: none; margin: 0; padding: 0; text-align: left; }
+.apply-group { border: none; border-top: 2px dashed var(--cotton-candy-pink); padding: 1.25rem 0 0.25rem; margin-bottom: 0.5rem; }
+.apply-group legend { font-family: var(--heading-font); color: var(--berkeley-blue); font-size: 1.3rem; padding-right: 0.75rem; }
+.apply-group legend small, .form-group label small { font-family: var(--body-font); font-size: 0.85rem; color: #888; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.form-row.three { grid-template-columns: repeat(3, 1fr); }
+.checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.4rem 1rem; }
+.form-group .checkbox-grid label {
+    display: flex; align-items: center; gap: 0.5rem; font-family: var(--body-font); margin: 0; cursor: pointer;
+}
+.form-group .checkbox-grid input { width: 18px; height: 18px; accent-color: var(--girly-pink); }
+.apply-form > .btn { display: block; margin: 1.5rem auto 0; }
+
+@media (max-width: 640px) {
+    .form-row, .form-row.three { grid-template-columns: 1fr; }
+    .join-cta { flex-direction: column; text-align: center; }
+}

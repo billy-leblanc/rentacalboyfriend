@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Become a Companion - Cal Companion</title>
+  <meta name="description" content="Apply to be a Cal Companion: set your own rate, choose your hangouts, and meet new people around the Bay.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="policy-page">
+  <header class="main-header">
+    <div class="container">
+      <div class="logo-area"><a href="/" class="logo">Cal Companion</a></div>
+      <nav class="main-nav">
+        <a href="/#companions" class="btn">Companions</a>
+        <a href="safety.html" class="btn">Safety</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero policy-hero">
+    <div class="hero-content">
+      <h1>Become a Companion</h1>
+      <p>Get paid to hang out. Set your own rate, say yes only to the hangouts you're into, and meet new people around the Bay.</p>
+      <a href="#application" class="btn">Start Your Application</a>
+    </div>
+  </section>
+
+  <main class="container policy-body">
+    <section class="policy-card">
+      <h2><i class="fas fa-star"></i> How It Works</h2>
+      <div class="apply-steps">
+        <div class="apply-step"><span>1</span><h3>Apply</h3><p>Fill out the form below. It takes about 5 minutes.</p></div>
+        <div class="apply-step"><span>2</span><h3>Quick Meetup</h3><p>We meet in person to check your photo ID (18+) and student status, and say hi.</p></div>
+        <div class="apply-step"><span>3</span><h3>Go Live</h3><p>Your profile goes up on the site and booking requests start coming in.</p></div>
+      </div>
+      <h3 class="apply-subhead">Who we're looking for</h3>
+      <ul class="policy-list">
+        <li>18 or older and currently enrolled at UC Berkeley or Stanford</li>
+        <li>Friendly, reliable, and genuinely good company</li>
+        <li>Comfortable with a 100% platonic, respectful hangout every time</li>
+      </ul>
+    </section>
+
+    <section id="conduct" class="policy-card">
+      <h2><i class="fas fa-handshake"></i> Companion Code of Conduct</h2>
+      <p>You decide what you offer, where you're comfortable, and how long a hangout lasts. These rules are the condition for being listed on Cal Companion:</p>
+      <ul class="policy-list rules">
+        <li><strong>Always platonic.</strong> No sexual or romantic physical contact, no nudity, no sexual photos or messages, and no overnight stays.</li>
+        <li><strong>Nothing illegal.</strong> No illegal drugs, and no alcohol if you or the customer is under 21.</li>
+        <li><strong>Check in and out.</strong> Text Cal Companion the customer's first name, the location, and your start time before every hangout, and text again when it's over.</li>
+        <li><strong>Be honest.</strong> Your photos must be recent and actually you, and your profile details must be true.</li>
+        <li><strong>Respect privacy.</strong> Never share a customer's personal info, and never record anyone without their permission.</li>
+        <li><strong>Leave if it feels wrong.</strong> You can decline any request or end any hangout at any time. If someone breaks these rules, leave and report it to us within 24 hours.</li>
+        <li><strong>Be reliable.</strong> Show up when you say you will, or cancel as early as you can.</li>
+      </ul>
+      <p>Breaking these rules means permanent removal from Cal Companion. Read the full <a href="safety.html">Safety &amp; Policies</a> too; they apply to companions and customers.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2><i class="fas fa-briefcase"></i> You're Independent</h2>
+      <ul class="policy-list">
+        <li>You're an independent contractor, <strong>not an employee</strong> of Cal Companion.</li>
+        <li><strong>You set your own rate</strong>, availability, and the activities you offer.</li>
+        <li><strong>You can say no</strong> to any booking request, for any reason, with no penalty.</li>
+        <li>You're free to do other work, including on other platforms.</li>
+        <li>During our pilot, customers pay you directly and Cal Companion takes no cut. You're responsible for reporting your own income for taxes.</li>
+      </ul>
+    </section>
+
+    <section id="application" class="policy-card">
+      <h2><i class="fas fa-pen"></i> Application</h2>
+      <form name="companion-application" id="apply-form" class="apply-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/apply-thanks.html">
+        <input type="hidden" name="form-name" value="companion-application" />
+        <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+        <fieldset class="apply-group">
+          <legend>About You <small>(private, only seen by us)</small></legend>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="legal-name">Full Legal Name:</label>
+              <input type="text" name="legal-name" id="legal-name" required maxlength="80" autocomplete="name" />
+              <small class="field-help">Must match your photo ID. Never shown on the site.</small>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number:</label>
+              <input type="tel" name="phone" id="phone" required autocomplete="tel" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="school">School:</label>
+              <select name="school" id="school" required>
+                <option value="" disabled selected>Select your school...</option>
+                <option value="UC Berkeley">UC Berkeley</option>
+                <option value="Stanford">Stanford</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="school-email">School Email:</label>
+              <input type="email" name="school-email" id="school-email" required
+                     pattern=".+@(.+\.)?(berkeley|stanford)\.edu" placeholder="you@berkeley.edu" autocomplete="email" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="apply-group">
+          <legend>Your Profile <small>(shown on the site)</small></legend>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="display-name">Display Name:</label>
+              <input type="text" name="display-name" id="display-name" required maxlength="30" placeholder="First name or nickname" />
+            </div>
+            <div class="form-group">
+              <label for="year">Year:</label>
+              <select name="year" id="year" required>
+                <option value="" disabled selected>Select...</option>
+                <option>1st year</option><option>2nd year</option><option>3rd year</option>
+                <option>4th year</option><option>Transfer student</option><option>Grad student</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="major">Major:</label>
+              <input type="text" name="major" id="major" maxlength="60" />
+            </div>
+            <div class="form-group">
+              <label for="hometown">Hometown:</label>
+              <input type="text" name="hometown" id="hometown" maxlength="60" />
+            </div>
+          </div>
+          <div class="form-row three">
+            <div class="form-group">
+              <label for="height">Height:</label>
+              <select name="height" id="height" required><option value="" disabled selected>Select...</option></select>
+            </div>
+            <div class="form-group">
+              <label for="hair">Hair Color:</label>
+              <select name="hair" id="hair" required>
+                <option value="" disabled selected>Select...</option>
+                <option>Black</option><option>Brown</option><option>Blonde</option><option>Red</option><option>Gray</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="eyes">Eye Color:</label>
+              <select name="eyes" id="eyes" required>
+                <option value="" disabled selected>Select...</option>
+                <option>Brown</option><option>Blue</option><option>Green</option><option>Hazel</option><option>Gray</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bio">Short Bio:</label>
+            <textarea name="bio" id="bio" rows="4" required maxlength="400" placeholder="A few friendly sentences about you and what makes you fun to hang out with."></textarea>
+            <small class="field-help"><span id="bio-count">0</span>/400</small>
+          </div>
+          <div class="form-group">
+            <label for="interests">Interests:</label>
+            <input type="text" name="interests" id="interests" maxlength="150" placeholder="e.g. hiking, live music, cooking" />
+          </div>
+          <div class="form-group">
+            <label>Hangouts You're Up For:</label>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" name="activities[]" value="Coffee & boba"> Coffee &amp; boba</label>
+              <label><input type="checkbox" name="activities[]" value="Dinner"> Dinner</label>
+              <label><input type="checkbox" name="activities[]" value="Study buddy"> Study buddy</label>
+              <label><input type="checkbox" name="activities[]" value="Events & parties"> Events &amp; parties</label>
+              <label><input type="checkbox" name="activities[]" value="Formal events"> Formal events</label>
+              <label><input type="checkbox" name="activities[]" value="Concerts"> Concerts</label>
+              <label><input type="checkbox" name="activities[]" value="Museums"> Museums</label>
+              <label><input type="checkbox" name="activities[]" value="Movies"> Movies</label>
+              <label><input type="checkbox" name="activities[]" value="Outdoors"> Outdoors</label>
+              <label><input type="checkbox" name="activities[]" value="Walks"> Walks</label>
+              <label><input type="checkbox" name="activities[]" value="Exploring the city"> Exploring the city</label>
+              <label><input type="checkbox" name="activities[]" value="Help with tasks"> Help with tasks</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rate">Your Rate:</label>
+              <input type="text" name="rate" id="rate" required maxlength="40" placeholder="e.g. $20/hr, or Tips only" />
+            </div>
+            <div class="form-group">
+              <label for="availability">When Are You Usually Free?</label>
+              <input type="text" name="availability" id="availability" maxlength="100" placeholder="e.g. weekday evenings, weekends" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="apply-group">
+          <legend>Photos</legend>
+          <p class="verify-note">Recent, clear photos of just you, with your face visible. No sunglasses or heavy filters.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="photo-1">Main Photo:</label>
+              <input type="file" name="photo-1" id="photo-1" accept="image/*" required />
+            </div>
+            <div class="form-group">
+              <label for="photo-2">Second Photo <small>(optional)</small>:</label>
+              <input type="file" name="photo-2" id="photo-2" accept="image/*" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="apply-group">
+          <legend>Agreements</legend>
+          <label class="check-row"><input type="checkbox" name="confirm-18" value="yes" required /><span>I'm 18 or older and currently enrolled at UC Berkeley or Stanford.</span></label>
+          <label class="check-row"><input type="checkbox" name="confirm-id-check" value="yes" required /><span>I agree to show a government photo ID in person before my profile goes live.</span></label>
+          <label class="check-row"><input type="checkbox" name="confirm-conduct" value="yes" required /><span>I've read and agree to the <a href="#conduct">Companion Code of Conduct</a> and the <a href="safety.html" target="_blank">Safety &amp; Policies</a>.</span></label>
+          <label class="check-row"><input type="checkbox" name="confirm-independent" value="yes" required /><span>I understand I'm an independent contractor, not an employee, and I'm responsible for my own taxes.</span></label>
+          <label class="check-row"><input type="checkbox" name="confirm-photos" value="yes" required /><span>My photos and profile are really me, and I allow Cal Companion to show them on the site. I can ask to be removed at any time.</span></label>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="referral">How did you hear about us? <small>(optional)</small></label>
+          <input type="text" name="referral" id="referral" maxlength="100" />
+        </div>
+
+        <p id="apply-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn" id="apply-submit">Submit My Application</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <p>&copy; 2026 Cal Companion · Platonic hangouts for Bay Area college students</p>
+      <p class="footer-links"><a href="safety.html">Safety &amp; Policies</a></p>
+      <p class="footer-fine">Independent student project. Not affiliated with or endorsed by UC Berkeley or Stanford University.</p>
+    </div>
+  </footer>
+
+  <script src="form-utils.js"></script>
+  <script>
+    (function applyForm() {
+      // Height options 5'0" to 6'8", stored in inches to match companions.js (heightIn).
+      const height = document.getElementById('height');
+      for (let inches = 60; inches <= 80; inches++) {
+        const opt = document.createElement('option');
+        opt.value = inches;
+        opt.textContent = `${Math.floor(inches / 12)}'${inches % 12}"`;
+        height.appendChild(opt);
+      }
+
+      const bio = document.getElementById('bio');
+      const bioCount = document.getElementById('bio-count');
+      bio.addEventListener('input', () => { bioCount.textContent = bio.value.length; });
+
+      const checkEmail = FormUtils.linkSchoolEmail(
+        document.getElementById('school'), document.getElementById('school-email'));
+      FormUtils.handleSubmit({
+        form: document.getElementById('apply-form'),
+        fileInputs: [document.getElementById('photo-1'), document.getElementById('photo-2')],
+        submitButton: document.getElementById('apply-submit'),
+        errorBox: document.getElementById('apply-error'),
+        redirect: '/apply-thanks.html',
+        beforeValidate: checkEmail
+      });
+    })();
+  </script>
+</body>
+</html>
