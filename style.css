@@ -1,5 +1,5 @@
 /* ---
-Cal Companion Stylesheet
+Cal Boy Friend Stylesheet
 --- */
 
 @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&family=Patrick+Hand&display=swap');
@@ -636,3 +636,21 @@ form button {
     .join-cta { flex-direction: column; text-align: center; }
 }
 .fee-note { text-align: center; margin: 0.5rem 0 0; }
+
+/* ---------- Brand: "Cal Boy Friend" (the space matters) ---------- */
+.logo { display: inline-flex; flex-direction: column; line-height: 1.1; text-decoration: none; white-space: nowrap; }
+.brand-cal, .brand-boy { color: var(--berkeley-blue); }
+.brand-friend { color: var(--girly-pink-darker); }
+.brand-space {
+    display: inline-block; white-space: pre; width: 0.75em; margin: 0 0.08em;
+    border-bottom: 3px dotted var(--girly-pink); transform: translateY(-0.12em);
+}
+.logo-tagline {
+    font-family: var(--button-font); font-size: 0.85rem; color: #888; letter-spacing: 0.5px; margin-top: 2px;
+}
+.hero-eyebrow {
+    display: inline-block; font-family: var(--button-font); font-size: 1.3rem !important;
+    background: var(--white); color: var(--girly-pink-darker); border-radius: 999px;
+    padding: 2px 18px; margin: 0 auto 1rem !important; box-shadow: 0 4px 10px rgba(230, 90, 150, 0.12);
+}
+.eyebrow-space { display: inline-block; white-space: pre; width: 0.6em; margin: 0 0.1em; border-bottom: 2px dotted var(--girly-pink); }
