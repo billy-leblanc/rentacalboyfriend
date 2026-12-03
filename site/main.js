@@ -132,9 +132,35 @@ function renderWave(container, text) {
     container.replaceChildren(p);
 }
 
+renderWave(ideaOutput, 'Your next adventure awaits...');
+
+// Easter egg: click fast and the button starts playing "Twinkle Twinkle Little Star",
+// one note per click. Finish the whole song for a surprise.
+const SONG_START_GAP = 450;  // ms between clicks that counts as spam-clicking
+const SONG_KEEP_GAP = 1500;  // once playing, pauses shorter than this keep the song going
 let lastIdea = -1;
+let lastClickAt = 0;
+let songMode = false;
 ideaButton.addEventListener('click', () => {
-    Sounds.play('twinkle');
+    const now = performance.now();
+    const gap = now - lastClickAt;
+    lastClickAt = now;
+    if (gap > SONG_KEEP_GAP) { songMode = false; Sounds.resetSong(); }
+    if (gap < SONG_START_GAP) songMode = true;
+
+    if (songMode) {
+        const finished = Sounds.songStep();
+        if (finished) {
+            songMode = false;
+            Sounds.play('finale');
+            for (let i = 0; i < 40; i++) setTimeout(createHeart, i * 40);
+            renderWave(ideaOutput, '🎵 You played Twinkle Twinkle Little Star! 🎵');
+            return;
+        }
+    } else {
+        Sounds.play('twinkle');
+    }
+
     let next;
     do { next = Math.floor(Math.random() * dateIdeas.length); } while (next === lastIdea && dateIdeas.length > 1);
     lastIdea = next;

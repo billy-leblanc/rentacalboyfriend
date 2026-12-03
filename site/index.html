@@ -191,8 +191,14 @@
             <h2>Need an Idea for Our Hangout?</h2>
             <p>Click the button for a random, fun, Berkeley-themed idea!</p>
             <button id="idea-button" class="btn">Generate a Fun Idea!</button>
-            <div id="idea-output" class="idea-output-box">
-                <p>Your next adventure awaits...</p>
+            <div class="idea-scene">
+                <div class="scene-decor" aria-hidden="true">
+                    <span class="cloud cloud-1"></span><span class="cloud cloud-2"></span><span class="cloud cloud-3"></span>
+                    <span class="bird bird-1"></span><span class="bird bird-2"></span><span class="bird bird-3"></span>
+                </div>
+                <div id="idea-output" class="idea-output-box" aria-live="polite">
+                    <p>Your next adventure awaits...</p>
+                </div>
             </div>
         </div>
     </section>

@@ -62,6 +62,26 @@ window.Sounds = (function () {
     }
   };
 
+  // Song easter egg: "Twinkle Twinkle Little Star" (public domain), one note per click.
+  // Semitones from C. Phrase-ending notes ring longer.
+  const SONG = [0, 0, 7, 7, 9, 9, 7, 5, 5, 4, 4, 2, 2, 0, 7, 7, 5, 5, 4, 4, 2,
+                7, 7, 5, 5, 4, 4, 2, 0, 0, 7, 7, 9, 9, 7, 5, 5, 4, 4, 2, 2, 0];
+  const PHRASE_ENDS = new Set([6, 13, 20, 27, 34, 41]);
+  let songIndex = 0;
+
+  function songNote(ac, st, long) {
+    const t = ac.currentTime + 0.005;
+    bell(ac, note(st), t, long ? 0.9 : 0.45, 0.85);
+    bell(ac, note(st - 12), t, long ? 0.9 : 0.4, 0.22); // soft octave below for warmth
+  }
+
+  // Ta-da: a quick sparkly run up two octaves and a final shimmer.
+  SOUNDS.finale = function (ac) {
+    const t = ac.currentTime + 0.05;
+    [0, 4, 7, 12, 16, 19, 24].forEach((st, i) => bell(ac, note(st), t + i * 0.055, 0.5, 0.6));
+    [24, 28, 31].forEach(st => bell(ac, note(st), t + 0.45, 1.2, 0.35));
+  };
+
   function isMuted() {
     try { return localStorage.getItem(MUTE_KEY) === '1'; } catch { return false; }
   }
@@ -74,6 +94,19 @@ window.Sounds = (function () {
         if (ac) SOUNDS[name](ac);
       } catch { /* sound is a nice-to-have; never break a click over it */ }
     },
+    // Plays the next song note. Returns true when that note finished the song.
+    songStep() {
+      const i = songIndex;
+      songIndex = (songIndex + 1) % SONG.length;
+      if (!isMuted()) {
+        try {
+          const ac = audio();
+          if (ac) songNote(ac, SONG[i], PHRASE_ENDS.has(i));
+        } catch { /* ignore */ }
+      }
+      return i === SONG.length - 1;
+    },
+    resetSong() { songIndex = 0; },
     setMuted(muted) {
       try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch { /* ignore */ }
     },
