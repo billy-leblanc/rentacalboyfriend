@@ -99,10 +99,46 @@ fetchReviews();
 const ideaButton = document.getElementById('idea-button');
 const ideaOutput = document.getElementById('idea-output');
 const dateIdeas = ["Climb to the top of the Campanile for a panoramic view.", "Have a classic picnic on Memorial Glade.", "Hike up to the Big C at sunset.", "Explore all the unique snacks at Berkeley Bowl.", "Catch a show at the Greek Theatre.", "Try bouldering at Mosaic Climbing.", "Go for a scenic walk through the Fire Trails.", "Find a new favorite book at Moe's Books.", "Grab a coffee at Caffe Strada and people-watch."];
+// Renders text as letters that ripple like a traveling sine wave.
+// Screen readers get the plain sentence; the animated letters are hidden from them.
+const WAVE_STEP = 0.06; // seconds of phase offset between neighboring letters
+function renderWave(container, text) {
+    const p = document.createElement('p');
+    p.className = 'wave-text';
+    const readable = document.createElement('span');
+    readable.className = 'sr-only';
+    readable.textContent = text;
+    const visual = document.createElement('span');
+    visual.setAttribute('aria-hidden', 'true');
+    const total = text.length;
+    let i = 0;
+    text.split(' ').forEach((word, w) => {
+        if (w > 0) visual.appendChild(document.createTextNode(' '));
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'wave-word'; // keeps words from breaking mid-word
+        [...word].forEach(ch => {
+            const letter = document.createElement('span');
+            letter.className = 'wave-letter';
+            letter.textContent = ch;
+            // Negative delays start every letter mid-wave, so the motion is smooth from the first frame
+            letter.style.animationDelay = `${(i - total) * WAVE_STEP}s`;
+            wordSpan.appendChild(letter);
+            i++;
+        });
+        i++; // account for the space
+        visual.appendChild(wordSpan);
+    });
+    p.append(readable, visual);
+    container.replaceChildren(p);
+}
+
+let lastIdea = -1;
 ideaButton.addEventListener('click', () => {
     Sounds.play('twinkle');
-    const randomIndex = Math.floor(Math.random() * dateIdeas.length);
-    ideaOutput.innerHTML = `<p>${dateIdeas[randomIndex]}</p>`;
+    let next;
+    do { next = Math.floor(Math.random() * dateIdeas.length); } while (next === lastIdea && dateIdeas.length > 1);
+    lastIdea = next;
+    renderWave(ideaOutput, dateIdeas[next]);
 });
 
 const quizContainer = document.getElementById('quiz-container');

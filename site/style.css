@@ -663,3 +663,20 @@ form button {
 .chip-option input:checked + span { background: var(--girly-pink); color: var(--white); border-color: var(--girly-pink-darker); }
 .chip-option input:focus-visible + span { outline: 3px solid var(--berkeley-blue); outline-offset: 2px; }
 #rate-options .chip-option span { min-width: 84px; text-align: center; font-family: var(--heading-font); }
+
+/* ---------- Idea generator: wave text ---------- */
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.idea-output-box .wave-text { margin: 0; line-height: 2; text-align: center; }
+.wave-word { display: inline-block; white-space: nowrap; }
+.wave-letter { display: inline-block; animation: wave-bob 1.8s ease-in-out infinite; will-change: transform; }
+@keyframes wave-bob {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-5px); }
+    75% { transform: translateY(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wave-letter { animation: none; }
+}
