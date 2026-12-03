@@ -33,3 +33,5 @@ platonic Boy Friend rental, with the least possible friction and Steve Jobs-leve
       read every review via Sanity's API, including unapproved ones).
 - [ ] Swap the personal phone number on the site for a Google Voice number.
 - [ ] Drop the `node-fetch` dependency (Netlify's Node runtime has `fetch` built in).
+
+Company-building plan (vision, market analysis, pitch deck, etc.): see `COMPANY_PLAN.md`.
