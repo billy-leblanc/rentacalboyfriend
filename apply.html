@@ -170,6 +170,7 @@
           <div class="form-group">
             <label>Hangouts You're Up For:</label>
             <div class="checkbox-grid">
+              <label class="check-all"><input type="checkbox" id="activities-all"> <strong>I'm down for all of them!</strong></label>
               <label><input type="checkbox" name="activities[]" value="Coffee & boba"> Coffee &amp; boba</label>
               <label><input type="checkbox" name="activities[]" value="Dinner"> Dinner</label>
               <label><input type="checkbox" name="activities[]" value="Study buddy"> Study buddy</label>
@@ -255,6 +256,20 @@
       const bioCount = document.getElementById('bio-count');
       bio.addEventListener('input', () => { bioCount.textContent = bio.value.length; });
 
+      // "Check all" for hangouts. It has no name, so it's never submitted, only the real choices are.
+      const checkAll = document.getElementById('activities-all');
+      const hangoutBoxes = [...document.querySelectorAll('input[name="activities[]"]')];
+      function syncCheckAll() {
+        const count = hangoutBoxes.filter(b => b.checked).length;
+        checkAll.checked = count === hangoutBoxes.length;
+        checkAll.indeterminate = count > 0 && count < hangoutBoxes.length;
+      }
+      checkAll.addEventListener('change', () => {
+        hangoutBoxes.forEach(b => { b.checked = checkAll.checked; });
+        syncCheckAll();
+      });
+      hangoutBoxes.forEach(b => b.addEventListener('change', syncCheckAll));
+
       // Personality presets: tap one to fill in a ready-made bio (and suggested hangouts).
       const VIBES = [
         { id: 'chill', label: '☕ The Chill One', activities: ['Coffee & boba', 'Walks', 'Movies'],
@@ -299,6 +314,7 @@
           // Suggest hangouts only if they haven't picked any yet.
           if (!activityBoxes.some(b => b.checked)) {
             activityBoxes.forEach(b => { if (vibe.activities.includes(b.value)) b.checked = true; });
+            syncCheckAll();
           }
         });
         picker.appendChild(chip);
