@@ -11,7 +11,7 @@
 <body class="policy-page">
   <header class="main-header">
     <div class="container">
-      <div class="logo-area"><a href="/" class="logo"><span class="brand-cal">Cal</span> <span class="brand-boy">Boy</span><span class="brand-space"> </span><span class="brand-friend">Friend</span></a></div>
+      <div class="logo-area"><a href="/" class="logo">Cal Boy Friend</a></div>
       <nav class="main-nav">
         <a href="/#companions" class="btn">Companions</a>
         <a href="safety.html" class="btn">Safety</a>
@@ -153,8 +153,14 @@
             </div>
           </div>
           <div class="form-group">
+            <label>What's Your Vibe?</label>
+            <p class="field-help vibe-help">Tap the one that fits you best and we'll write your bio for you. You can edit it after.</p>
+            <div id="vibe-picker" class="vibe-picker" role="group" aria-label="Personality type"></div>
+            <input type="hidden" name="personality" id="personality" />
+          </div>
+          <div class="form-group">
             <label for="bio">Short Bio:</label>
-            <textarea name="bio" id="bio" rows="4" required maxlength="400" placeholder="A few friendly sentences about you and what makes you fun to hang out with."></textarea>
+            <textarea name="bio" id="bio" rows="4" required maxlength="400" placeholder="Pick a vibe above, or write a few friendly sentences about yourself."></textarea>
             <small class="field-help"><span id="bio-count">0</span>/400</small>
           </div>
           <div class="form-group">
@@ -248,6 +254,55 @@
       const bio = document.getElementById('bio');
       const bioCount = document.getElementById('bio-count');
       bio.addEventListener('input', () => { bioCount.textContent = bio.value.length; });
+
+      // Personality presets: tap one to fill in a ready-made bio (and suggested hangouts).
+      const VIBES = [
+        { id: 'chill', label: '☕ The Chill One', activities: ['Coffee & boba', 'Walks', 'Movies'],
+          bio: "Easygoing and low-key, I'm the friend who makes any plan feel relaxed. Coffee, a slow walk, people-watching on campus, or just good conversation. No pressure, no awkward silences, just good vibes." },
+        { id: 'party', label: '🎉 The Life of the Party', activities: ['Events & parties', 'Concerts'],
+          bio: "I'm outgoing, I'll talk to anyone, and I love a good event. If you need a fun plus-one for a party, a game, or a concert who'll keep the energy up and make sure you have a great time, I'm your guy." },
+        { id: 'adventurer', label: '🥾 The Adventurer', activities: ['Outdoors', 'Exploring the city', 'Walks'],
+          bio: "Always down to explore. Hikes, sunset spots, new neighborhoods, or a spontaneous trip into the city. If you've been wanting to get off campus and see more of the Bay, let's go find something new." },
+        { id: 'study', label: '📚 The Study Buddy', activities: ['Study buddy', 'Coffee & boba'],
+          bio: "Focused but friendly. I'm great company for a study session, a library grind, or a coffee break before a big exam. I'll keep you on track and make studying a lot less lonely." },
+        { id: 'plus-one', label: '🎩 The Plus-One Pro', activities: ['Formal events', 'Dinner', 'Events & parties'],
+          bio: "Polished, reliable, and great at small talk. I clean up well for formals, galas, weddings, and fancy dinners, and I'll make sure you're comfortable and having a good time the whole night." },
+        { id: 'creative', label: '🎨 The Creative', activities: ['Museums', 'Concerts', 'Movies'],
+          bio: "Into art, music, film, and anything a little offbeat. Let's hit a museum, a gallery, a bookstore, or a live show, then talk about it over coffee after." },
+        { id: 'foodie', label: '🍜 The Foodie', activities: ['Dinner', 'Coffee & boba', 'Exploring the city'],
+          bio: "Ask me for a food recommendation and I'll give you ten. Ramen, boba, dessert spots, farmers markets. I'm always hunting for the next great bite and I love company on the hunt." },
+        { id: 'comedian', label: '😂 The Comedian', activities: ['Events & parties', 'Coffee & boba', 'Walks'],
+          bio: "I don't take myself too seriously, and I'll probably make you laugh within five minutes. Perfect for when you need to de-stress, try something new, or just have an easy, fun hangout." },
+        { id: 'helper', label: '🛠️ The Helper', activities: ['Help with tasks'],
+          bio: "Handy and happy to help. Moving boxes, building furniture, running errands, or tackling a project together. Tasks go faster and are way more fun with someone to talk to." }
+      ];
+      const picker = document.getElementById('vibe-picker');
+      const personality = document.getElementById('personality');
+      const activityBoxes = [...document.querySelectorAll('input[name="activities[]"]')];
+      let lastPreset = '';
+
+      VIBES.forEach(vibe => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'vibe-chip';
+        chip.textContent = vibe.label;
+        chip.setAttribute('aria-pressed', 'false');
+        chip.addEventListener('click', () => {
+          const current = bio.value.trim();
+          if (current && current !== lastPreset &&
+              !confirm('Replace what you wrote with the "' + vibe.label.replace(/^\S+\s/, '') + '" bio?')) return;
+          bio.value = vibe.bio;
+          lastPreset = vibe.bio;
+          bioCount.textContent = bio.value.length;
+          personality.value = vibe.label.replace(/^\S+\s/, '');
+          picker.querySelectorAll('.vibe-chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+          // Suggest hangouts only if they haven't picked any yet.
+          if (!activityBoxes.some(b => b.checked)) {
+            activityBoxes.forEach(b => { if (vibe.activities.includes(b.value)) b.checked = true; });
+          }
+        });
+        picker.appendChild(chip);
+      });
 
       const checkEmail = FormUtils.linkSchoolEmail(
         document.getElementById('school'), document.getElementById('school-email'));
