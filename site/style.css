@@ -650,3 +650,16 @@ form button {
 .form-group .checkbox-grid .check-all {
     grid-column: 1 / -1; background: var(--cotton-candy-pink); border-radius: 10px; padding: 6px 10px; color: var(--berkeley-blue);
 }
+
+/* ---------- Tap-to-select chips (rate, interests, availability) ---------- */
+.chip-options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.form-group .chip-option { display: inline-block; position: relative; margin: 0; font-family: var(--body-font); cursor: pointer; }
+.form-group .chip-option input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; padding: 0; pointer-events: none; }
+.chip-option span {
+    display: inline-block; padding: 7px 16px; border-radius: 999px; border: 2px solid transparent;
+    background: var(--sky); color: var(--berkeley-blue); font-size: 0.95rem; transition: all 0.15s ease; user-select: none;
+}
+.chip-option:hover span { border-color: var(--girly-pink); }
+.chip-option input:checked + span { background: var(--girly-pink); color: var(--white); border-color: var(--girly-pink-darker); }
+.chip-option input:focus-visible + span { outline: 3px solid var(--berkeley-blue); outline-offset: 2px; }
+#rate-options .chip-option span { min-width: 84px; text-align: center; font-family: var(--heading-font); }

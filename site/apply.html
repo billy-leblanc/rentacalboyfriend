@@ -164,8 +164,25 @@
             <small class="field-help"><span id="bio-count">0</span>/400</small>
           </div>
           <div class="form-group">
-            <label for="interests">Interests:</label>
-            <input type="text" name="interests" id="interests" maxlength="150" placeholder="e.g. hiking, live music, cooking" />
+            <label>Interests <small>(tap all that fit)</small>:</label>
+            <div class="chip-options" id="interest-options">
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Sports"><span>Sports</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Fitness"><span>Fitness</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Hiking"><span>Hiking</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Music"><span>Music</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Movies &amp; TV"><span>Movies &amp; TV</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Gaming"><span>Gaming</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Cooking"><span>Cooking</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Food spots"><span>Food spots</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Reading"><span>Reading</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Art"><span>Art</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Photography"><span>Photography</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Fashion"><span>Fashion</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Travel"><span>Travel</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Tech"><span>Tech</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Dancing"><span>Dancing</span></label>
+              <label class="chip-option"><input type="checkbox" name="interests[]" value="Comedy"><span>Comedy</span></label>
+            </div>
           </div>
           <div class="form-group">
             <label>Hangouts You're Up For:</label>
@@ -185,14 +202,28 @@
               <label><input type="checkbox" name="activities[]" value="Help with tasks"> Help with tasks</label>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="rate">Your Rate:</label>
-              <input type="text" name="rate" id="rate" required maxlength="40" placeholder="e.g. $20/hr, or Tips only" />
+          <div class="form-group">
+            <label>Your Rate <small>(per hour, you keep 100%)</small>:</label>
+            <div class="chip-options" id="rate-options">
+              <label class="chip-option"><input type="radio" name="rate" value="$5/hr" required><span>$5/hr</span></label>
+              <label class="chip-option"><input type="radio" name="rate" value="$10/hr" required><span>$10/hr</span></label>
+              <label class="chip-option"><input type="radio" name="rate" value="$15/hr" required><span>$15/hr</span></label>
+              <label class="chip-option"><input type="radio" name="rate" value="$20/hr" required><span>$20/hr</span></label>
+              <label class="chip-option"><input type="radio" name="rate" value="$25/hr" required><span>$25/hr</span></label>
+              <label class="chip-option"><input type="radio" name="rate" value="$30/hr" required><span>$30/hr</span></label>
+              <label class="chip-option"><input type="radio" name="rate" value="$35/hr" required><span>$35/hr</span></label>
+              <label class="chip-option"><input type="radio" name="rate" value="$40/hr" required><span>$40/hr</span></label>
+              <label class="chip-option"><input type="radio" name="rate" value="Tips only" required><span>Tips only</span></label>
             </div>
-            <div class="form-group">
-              <label for="availability">When Are You Usually Free?</label>
-              <input type="text" name="availability" id="availability" maxlength="100" placeholder="e.g. weekday evenings, weekends" />
+          </div>
+          <div class="form-group">
+            <label>When Are You Usually Free?</label>
+            <div class="chip-options" id="availability-options">
+              <label class="chip-option"><input type="checkbox" name="availability[]" value="Weekday mornings"><span>Weekday mornings</span></label>
+              <label class="chip-option"><input type="checkbox" name="availability[]" value="Weekday afternoons"><span>Weekday afternoons</span></label>
+              <label class="chip-option"><input type="checkbox" name="availability[]" value="Weekday evenings"><span>Weekday evenings</span></label>
+              <label class="chip-option"><input type="checkbox" name="availability[]" value="Weekends"><span>Weekends</span></label>
+              <label class="chip-option"><input type="checkbox" name="availability[]" value="Flexible"><span>Flexible</span></label>
             </div>
           </div>
         </fieldset>

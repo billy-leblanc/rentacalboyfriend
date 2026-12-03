@@ -28,23 +28,23 @@
 
   // Personality presets: tap one to fill in a ready-made bio (and suggested hangouts).
   const VIBES = [
-    { id: 'chill', label: '☕ The Chill One', activities: ['Coffee & boba', 'Walks', 'Movies'],
+    { id: 'chill', label: '☕ The Chill One', activities: ['Coffee & boba', 'Walks', 'Movies'], interests: ['Movies & TV', 'Music', 'Food spots'],
       bio: "Easygoing and low-key, I'm the friend who makes any plan feel relaxed. Coffee, a slow walk, people-watching on campus, or just good conversation. No pressure, no awkward silences, just good vibes." },
-    { id: 'party', label: '🎉 The Life of the Party', activities: ['Events & parties', 'Concerts'],
+    { id: 'party', label: '🎉 The Life of the Party', activities: ['Events & parties', 'Concerts'], interests: ['Music', 'Dancing', 'Sports'],
       bio: "I'm outgoing, I'll talk to anyone, and I love a good event. If you need a fun plus-one for a party, a game, or a concert who'll keep the energy up and make sure you have a great time, I'm your guy." },
-    { id: 'adventurer', label: '🥾 The Adventurer', activities: ['Outdoors', 'Exploring the city', 'Walks'],
+    { id: 'adventurer', label: '🥾 The Adventurer', activities: ['Outdoors', 'Exploring the city', 'Walks'], interests: ['Hiking', 'Travel', 'Photography'],
       bio: "Always down to explore. Hikes, sunset spots, new neighborhoods, or a spontaneous trip into the city. If you've been wanting to get off campus and see more of the Bay, let's go find something new." },
-    { id: 'study', label: '📚 The Study Buddy', activities: ['Study buddy', 'Coffee & boba'],
+    { id: 'study', label: '📚 The Study Buddy', activities: ['Study buddy', 'Coffee & boba'], interests: ['Reading', 'Tech'],
       bio: "Focused but friendly. I'm great company for a study session, a library grind, or a coffee break before a big exam. I'll keep you on track and make studying a lot less lonely." },
-    { id: 'plus-one', label: '🎩 The Plus-One Pro', activities: ['Formal events', 'Dinner', 'Events & parties'],
+    { id: 'plus-one', label: '🎩 The Plus-One Pro', activities: ['Formal events', 'Dinner', 'Events & parties'], interests: ['Fashion', 'Dancing', 'Food spots'],
       bio: "Polished, reliable, and great at small talk. I clean up well for formals, galas, weddings, and fancy dinners, and I'll make sure you're comfortable and having a good time the whole night." },
-    { id: 'creative', label: '🎨 The Creative', activities: ['Museums', 'Concerts', 'Movies'],
+    { id: 'creative', label: '🎨 The Creative', activities: ['Museums', 'Concerts', 'Movies'], interests: ['Art', 'Photography', 'Music'],
       bio: "Into art, music, film, and anything a little offbeat. Let's hit a museum, a gallery, a bookstore, or a live show, then talk about it over coffee after." },
-    { id: 'foodie', label: '🍜 The Foodie', activities: ['Dinner', 'Coffee & boba', 'Exploring the city'],
+    { id: 'foodie', label: '🍜 The Foodie', activities: ['Dinner', 'Coffee & boba', 'Exploring the city'], interests: ['Food spots', 'Cooking', 'Travel'],
       bio: "Ask me for a food recommendation and I'll give you ten. Ramen, boba, dessert spots, farmers markets. I'm always hunting for the next great bite and I love company on the hunt." },
-    { id: 'comedian', label: '😂 The Comedian', activities: ['Events & parties', 'Coffee & boba', 'Walks'],
+    { id: 'comedian', label: '😂 The Comedian', activities: ['Events & parties', 'Coffee & boba', 'Walks'], interests: ['Comedy', 'Movies & TV', 'Gaming'],
       bio: "I don't take myself too seriously, and I'll probably make you laugh within five minutes. Perfect for when you need to de-stress, try something new, or just have an easy, fun hangout." },
-    { id: 'helper', label: '🛠️ The Helper', activities: ['Help with tasks'],
+    { id: 'helper', label: '🛠️ The Helper', activities: ['Help with tasks'], interests: ['Fitness', 'Tech', 'Sports'],
       bio: "Handy and happy to help. Moving boxes, building furniture, running errands, or tackling a project together. Tasks go faster and are way more fun with someone to talk to." }
   ];
   const picker = document.getElementById('vibe-picker');
@@ -71,6 +71,11 @@
       if (!activityBoxes.some(b => b.checked)) {
         activityBoxes.forEach(b => { if (vibe.activities.includes(b.value)) b.checked = true; });
         syncCheckAll();
+      }
+      // Same for interests: only suggest if none are picked yet.
+      const interestBoxes = [...document.querySelectorAll('input[name="interests[]"]')];
+      if (!interestBoxes.some(b => b.checked)) {
+        interestBoxes.forEach(b => { if (vibe.interests.includes(b.value)) b.checked = true; });
       }
     });
     picker.appendChild(chip);
