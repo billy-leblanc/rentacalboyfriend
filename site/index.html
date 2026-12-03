@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cal Boy Friend - Platonic Hangouts in the Bay</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+  <div id="bee-container"></div>
+  <div id="social-proof-popup" class="social-proof-popup">
+    <p><i class="fas fa-sun"></i> <span id="popup-compliment">Just a little reminder...</span></p>
+  </div>
+
+  <div class="seasonal-banner">
+    <p>❄️ Happy Holidays, Bay Area Students! 🎁 Need a finals study buddy or a holiday party plus-one?</p>
+  </div>
+  <header class="main-header sticky">
+    <div class="container">
+      
+      <div class="logo-area">
+        <div class="logo">Cal Boy Friend</div>
+        <div class="social-icons">
+            <a href="tel:914-658-4007" class="btn icon-btn">
+                <i class="fas fa-phone"></i>
+            </a>
+            <a href="https://www.instagram.com/calboyfriend" target="_blank" class="btn icon-btn">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+      </div>
+      
+      <div class="game-counters">
+          <div id="pollen-counter-container" class="pollen-counter">
+            <span id="pollen-count">0</span>
+            <span class="pollen-icon">🌸</span>
+          </div>
+          <div id="bee-counter-container" class="pollen-counter">
+            <span id="bee-count">2</span>
+            <span class="pollen-icon">🐝</span>
+          </div>
+          <div id="crown-inventory" class="pollen-counter">
+            <span id="crown-count">0</span>
+            <span class="pollen-icon">👑</span>
+          </div>
+      </div>
+      
+      <nav class="main-nav">
+        <a href="#companions" class="btn">Companions</a>
+        <a href="#services" class="btn">Services</a>
+        <a href="#reviews" class="btn">Reviews</a>
+        <a href="safety.html" class="btn">Safety</a>
+        <a href="apply.html" class="btn">Join Us</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Break Out of the Berkeley Bubble.</h1>
+      <p>A student-run startup connecting Cal students for fun, platonic hangouts. Step outside your social circle and explore campus with a new friend.</p>
+      <div class="hero-actions">
+        <a href="#companions" class="btn">Browse Companions</a>
+        <a href="#consultation" class="btn">Plan a Hangout</a>
+      </div>
+    </div>
+  </section>
+  <section class="social-proof-bar">
+      <div class="container">
+          <span>For Cal Students, By Cal Students</span>
+          <i class="fas fa-heart"></i>
+          <span>100% Platonic & Professional</span>
+          <i class="fas fa-heart"></i>
+          <span>A New Way to Meet People</span>
+      </div>
+  </section>
+  <main>
+    <section id="companions">
+        <div class="container">
+            <h2>Meet the Companions</h2>
+            <p class="section-intro">Every companion is a verified 18+ student who sets their own rate and decides which hangouts they say yes to.</p>
+
+            <div class="filter-bar" role="search" aria-label="Filter companions">
+                <div class="filter-field">
+                    <label for="filter-height">Height</label>
+                    <select id="filter-height">
+                        <option value="">Any height</option>
+                        <option value="short">Under 5'8"</option>
+                        <option value="mid">5'8" – 5'11"</option>
+                        <option value="tall">6'0" and up</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label for="filter-hair">Hair color</label>
+                    <select id="filter-hair"><option value="">Any hair color</option></select>
+                </div>
+                <div class="filter-field">
+                    <label for="filter-eyes">Eye color</label>
+                    <select id="filter-eyes"><option value="">Any eye color</option></select>
+                </div>
+                <button type="button" id="filter-clear" class="btn btn-small">Clear</button>
+            </div>
+            <p id="filter-count" class="filter-count" aria-live="polite"></p>
+
+            <div id="companion-grid" class="companion-grid"></div>
+            <div id="companion-empty" class="companion-empty" hidden>
+                <p>No companions match those filters yet.</p>
+                <button type="button" class="btn btn-small" data-clear-filters>Clear filters</button>
+            </div>
+
+            <div class="join-cta">
+                <div>
+                    <h3>Want to be a companion?</h3>
+                    <p>Set your own rate, keep 100% of it plus tips, and pick only the hangouts you're into.</p>
+                </div>
+                <a href="apply.html" class="btn">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="dialog-name">
+        <button type="button" class="dialog-close" aria-label="Close profile">&times;</button>
+        <div class="dialog-body">
+            <div id="dialog-photo" class="dialog-photo"></div>
+            <div class="dialog-info">
+                <p id="dialog-sample" class="sample-badge" hidden>Sample profile, not a real person</p>
+                <h3 id="dialog-name"></h3>
+                <p id="dialog-meta" class="dialog-meta"></p>
+                <ul id="dialog-traits" class="chip-list"></ul>
+                <p id="dialog-bio"></p>
+                <h4>Interests</h4>
+                <ul id="dialog-interests" class="chip-list"></ul>
+                <h4>Up for</h4>
+                <ul id="dialog-activities" class="chip-list"></ul>
+                <p class="dialog-rate"><i class="fas fa-tag"></i> <span id="dialog-rate"></span></p>
+                <button type="button" id="dialog-book" class="btn">Book a Hangout</button>
+            </div>
+        </div>
+    </dialog>
+    <section id="friendship-stories" class="friendship-stories-section">
+        <div class="container">
+            <h2>Friendship Stories</h2>
+            <div class="stories-grid">
+                <div class="story-card">
+                    <blockquote>"I was too nervous to go to a concert by myself, but my companion made it the best night ever! So much fun."</blockquote>
+                </div>
+                <div class="story-card">
+                    <blockquote>"Honestly, it was just nice to walk around and grab boba with someone new. A great way to de-stress from classes."</blockquote>
+                </div>
+                <div class="story-card">
+                    <blockquote>"A simple, safe, and fun way to actually meet someone outside of my major. 10/10 would recommend."</blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="safety-section">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="process-grid">
+                <div class="process-step">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>The Vibe Check</h3>
+                    <p>A quick, friendly call to make sure we're a good fit for a fun, platonic hangout. No pressure, just good vibes!</p>
+                </div>
+                <div class="process-step">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Plan Your Hangout</h3>
+                    <p>Agree on the activity, time, and place with your companion. We recommend meeting somewhere public the first time. You cover any activity costs.</p>
+                </div>
+                <div class="process-step">
+                    <i class="fas fa-handshake-slash"></i>
+                    <h3>Safety First</h3>
+                    <p>Every hangout is 100% platonic, and either person can end it at any time. Read our <a href="safety.html">Safety &amp; Policies</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="services">
+      <div class="container">
+        <h2>Need a Friend For...</h2>
+        <div class="services-grid">
+          <div class="service-card"><i class="fas fa-user-tie"></i><h3>Formal Events</h3><p>A reliable and fun plus-one for a university gala, wedding, or fancy dinner.</p></div>
+          <div class="service-card"><i class="fas fa-coffee"></i><h3>Casual Hangouts</h3><p>Want to grab a coffee, see a movie, or just explore the city with someone new?</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="idea-generator" class="idea-generator-section">
+        <div class="container">
+            <h2>Need an Idea for Our Hangout?</h2>
+            <p>Click the button for a random, fun, Berkeley-themed idea!</p>
+            <button id="idea-button" class="btn">Generate a Fun Idea!</button>
+            <div id="idea-output" class="idea-output-box">
+                <p>Your next adventure awaits...</p>
+            </div>
+        </div>
+    </section>
+    <section id="quiz-section" class="quiz-section">
+        <div class="container">
+            <h2>What's Your Perfect Berkeley Hangout?</h2>
+            <div id="quiz-container">
+                <div class="quiz-question" id="question1">
+                    <h3>What's your ideal vibe?</h3>
+                    <button class="quiz-option" data-score="A">Chill & Relaxed</button>
+                    <button class="quiz-option" data-score="B">Adventurous & Outdoorsy</button>
+                    <button class="quiz-option" data-score="C">Intellectual & Artsy</button>
+                </div>
+                <div class="quiz-question" id="question2" style="display: none;">
+                    <h3>Pick a snack:</h3>
+                    <button class="quiz-option" data-score="A">Pastries & Coffee</button>
+                    <button class="quiz-option" data-score="B">Something from Berkeley Bowl</button>
+                    <button class="quiz-option" data-score="C">Boba Tea</button>
+                </div>
+                <div class="quiz-question" id="question3" style="display: none;">
+                    <h3>What's your favorite time of day?</h3>
+                    <button class="quiz-option" data-score="C">Morning Light</button>
+                    <button class="quiz-option" data-score="A">Lazy Afternoon</button>
+                    <button class="quiz-option" data-score="B">Golden Hour Sunset</button>
+                </div>
+            </div>
+            <div id="quiz-results" class="quiz-results-box" style="display: none;">
+                </div>
+        </div>
+    </section>
+    <section class="pilot-program-cta">
+        <div class="container">
+            <h2>Pilot Program</h2>
+            <p>A flat <strong>$5 booking fee</strong> locks in your hangout once your companion confirms. Companions keep <strong>100% of their rate and tips</strong>, which you pay them directly. You also cover activity costs like coffee, food, or tickets.</p>
+            <a href="#consultation" class="btn">Book a Hangout</a>
+        </div>
+    </section>
+    
+    <section id="consultation" class="idea-generator-section">
+        <div class="container">
+            <form name="consultation-form" id="booking-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thank-you.html">
+                <input type="hidden" name="form-name" value="consultation-form" />
+                <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+                <h3>Let's Plan Something Fun!</h3>
+                <p class="form-intro">We'll get back to you within 24 hours to verify your student status and confirm the details. No pressure at all!</p>
+
+                <div class="form-group">
+                    <label for="companion">Who would you like to hang out with?</label>
+                    <select name="companion" id="companion">
+                        <option value="No preference">No preference, match me!</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Your First Name:</label>
+                    <input type="text" name="name" id="name" required maxlength="50" autocomplete="given-name" />
+                </div>
+
+                <div class="form-group">
+                    <label for="contact">Best Contact Number:</label>
+                    <input type="tel" name="contact" id="contact" required autocomplete="tel" />
+                </div>
+
+                <fieldset class="verify-box">
+                    <legend><i class="fas fa-id-card"></i> Student Verification</legend>
+                    <p class="verify-note">We're for 18+ Cal and Stanford students only.</p>
+
+                    <div class="form-group">
+                        <label for="school">Your School:</label>
+                        <select name="school" id="school" required>
+                            <option value="" disabled selected>Select your school...</option>
+                            <option value="UC Berkeley">UC Berkeley</option>
+                            <option value="Stanford">Stanford</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="school-email">School Email:</label>
+                        <input type="email" name="school-email" id="school-email" required
+                               pattern=".+@(.+\.)?(berkeley|stanford)\.edu"
+                               placeholder="you@berkeley.edu or you@stanford.edu" autocomplete="email" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-id">Photo of Your Student ID:</label>
+                        <input type="file" name="student-id" id="student-id" accept="image/*" required />
+                        <small class="field-help">Used only to confirm you're a current student. We delete it once you're verified. Never send a driver's license or passport here.</small>
+                    </div>
+
+                    <label class="check-row">
+                        <input type="checkbox" name="age-confirmed" value="yes" required />
+                        <span>I'm 18 or older and a currently enrolled student. We may ask you to show photo ID on the vibe-check call.</span>
+                    </label>
+                </fieldset>
+      
+                <div class="form-group">
+                    <label for="occasion">What's the Occasion?</label>
+                    <select name="occasion" id="occasion" required>
+                        <option value="" disabled selected>Select an option...</option>
+                        <option value="Casual Hangout">☕ A Casual Hangout</option>
+                        <option value="Social Event">🎉 A Social Event</option>
+                        <option value="Formal Event">🤵 A Formal Event</option>
+                        <option value="Something Else">🤔 Something Else!</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="details">Tell me a little more!</label>
+                    <textarea name="details" id="details" rows="4" placeholder="e.g., 'I have a friend's party next Friday night and would love a fun plus-one!'" required maxlength="1000"></textarea>
+                </div>
+
+                <label class="check-row">
+                    <input type="checkbox" name="policy-agreed" value="yes" required />
+                    <span>I've read and agree to the <a href="safety.html" target="_blank">Safety &amp; Policies</a>. Every hangout is platonic.</span>
+                </label>
+
+                <p class="field-help fee-note"><i class="fas fa-tag"></i> Nothing to pay now. Once your companion confirms, we'll text you a link to pay the $5 booking fee.</p>
+                <p id="booking-error" class="form-error" role="alert" hidden></p>
+                <button type="submit" class="btn" id="booking-submit">Send My Request!</button>
+              </form>
+        </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <h2>What Other Students Are Saying</h2>
+        <div id="reviews-summary" class="reviews-summary" hidden></div>
+        <div id="reviews-container" class="reviews-grid"><p>Loading reviews...</p></div>
+        <div class="reviews-more"><button type="button" id="reviews-more" class="btn btn-small" hidden>Show more reviews</button></div>
+        <form name="review-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
+            <input type="hidden" name="form-name" value="review-form" />
+            <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+            <h3>Leave a Review</h3>
+            <div class="form-group">
+                <label for="author">Your Name:</label>
+                <input type="text" name="author" id="author" required maxlength="50" />
+            </div>
+            <div class="form-group">
+                <label for="rating">Rating (1-5):</label>
+                <input type="number" name="rating" id="rating" min="1" max="5" required />
+            </div>
+            <div class="form-group">
+                <label for="comment">Your Review:</label>
+                <textarea name="comment" id="comment" required maxlength="300"></textarea>
+            </div>
+            <button type="submit" class="btn">Submit Your Review</button>
+          </form>
+      </div>
+    </section>
+  </main>
+  <footer class="main-footer">
+    <div class="container">
+      <p>&copy; 2026 Cal Boy Friend · Platonic hangouts for Bay Area college students</p>
+      <p class="footer-links"><a href="safety.html">Safety &amp; Policies</a> · <a href="apply.html">Become a Companion</a></p>
+      <p class="footer-fine">Independent student project. Not affiliated with or endorsed by UC Berkeley or Stanford University.</p>
+    </div>
+  </footer>
+
+  <script src="companions.js"></script>
+  <script src="form-utils.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

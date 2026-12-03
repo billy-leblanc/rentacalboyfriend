@@ -1,12 +1,38 @@
 const fetch = require('node-fetch');
 
+// Limits match the review form's maxlength attributes. The browser enforces them too,
+// but anyone can bypass the browser, so the server enforces them again here.
+const MAX_AUTHOR = 50;
+const MAX_COMMENT = 300;
+
+// Invisible/control characters (zero-width spaces, text-direction overrides, tabs, etc.).
+// Line breaks (\n, \r) are kept and normalized below.
+const CONTROL_CHARS = new RegExp('[\\u0000-\\u0009\\u000B\\u000C\\u000E-\\u001F\\u007F\\u200B-\\u200F\\u2028-\\u202E\\u2060-\\u206F\\uFEFF]', 'g');
+
+// Trim, drop invisible control characters (keeps normal line breaks), collapse runs of
+// blank lines, and cap the length.
+function cleanText(value, maxLength) {
+  return String(value ?? '')
+    .replace(CONTROL_CHARS, '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, maxLength);
+}
+
+// Whole number from 1 to 5, whatever was submitted.
+function cleanRating(value) {
+  const n = Math.round(Number(value));
+  if (!Number.isFinite(n)) return 5;
+  return Math.min(5, Math.max(1, n));
+}
+
 exports.handler = async (event) => {
   try {
-    const body = JSON.parse(event.body);
-    const { payload } = body;
+    const { payload } = JSON.parse(event.body);
 
-    // Only process submissions from the review-form (skip consultation-form)
-    if (payload.form_name !== 'review-form') {
+    // Only process submissions from the review-form (skip booking and application forms)
+    if (!payload || payload.form_name !== 'review-form') {
       return {
         statusCode: 200,
         body: JSON.stringify({ message: 'Not a review submission, skipping Sanity.' })
@@ -14,7 +40,6 @@ exports.handler = async (event) => {
     }
 
     const { SANITY_PROJECT_ID, SANITY_DATASET, SANITY_API_TOKEN } = process.env;
-
     const missing = ['SANITY_PROJECT_ID', 'SANITY_DATASET', 'SANITY_API_TOKEN'].filter(
       (key) => !process.env[key]
     );
@@ -22,16 +47,26 @@ exports.handler = async (event) => {
       throw new Error(`Missing environment variable(s) in Netlify: ${missing.join(', ')}`);
     }
 
-    const authorName = payload.data.author || payload.data.name || 'Anonymous';
+    const data = payload.data || {};
+    // A filled-in honeypot means a bot. Netlify usually filters these first; this is a backstop.
+    if (cleanText(data['bot-field'], 200)) {
+      return { statusCode: 200, body: JSON.stringify({ message: 'Ignored.' }) };
+    }
+
+    const author = cleanText(data.author || data.name, MAX_AUTHOR) || 'Anonymous';
+    const comment = cleanText(data.comment, MAX_COMMENT);
+    if (!comment) {
+      return { statusCode: 200, body: JSON.stringify({ message: 'Empty review, skipped.' }) };
+    }
 
     const mutations = [
       {
         create: {
           _type: 'review',
-          author: authorName,
-          rating: Number(payload.data.rating) || 5,
-          comment: payload.data.comment || '',
-          approved: false
+          author,
+          rating: cleanRating(data.rating),
+          comment,
+          approved: false // never trust the form for this; only you approve in Sanity Studio
         }
       }
     ];
@@ -49,20 +84,19 @@ exports.handler = async (event) => {
     );
 
     const result = await response.json();
-
     if (!response.ok) {
       throw new Error(JSON.stringify(result));
     }
 
     return {
       statusCode: 200,
-      body: JSON.stringify({ message: 'Review saved to Sanity!', result })
+      body: JSON.stringify({ message: 'Review saved to Sanity!' })
     };
   } catch (error) {
     console.error('Error submitting review to Sanity:', error);
     return {
       statusCode: 500,
-      body: JSON.stringify({ error: error.message })
+      body: JSON.stringify({ error: 'Review could not be saved.' })
     };
   }
 };

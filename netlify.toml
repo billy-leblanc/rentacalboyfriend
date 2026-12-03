@@ -1,2 +1,15 @@
 [build]
+  # Only the site/ folder is public. Functions, tools, and docs are never served.
+  publish = "site"
   functions = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Only run scripts from this site; only load styles/fonts from the CDNs we use;
+    # only talk to our Sanity project; never allow the site to be framed.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self' https://am1rg9uq.api.sanity.io https://am1rg9uq.apicdn.sanity.io; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"

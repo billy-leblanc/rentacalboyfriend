@@ -1,5 +1,5 @@
 // Generates the pixel-art avatars for sample profiles.
-// Run: node tools/pixel-avatars.js   (writes images/samples/*.svg)
+// Run: node tools/pixel-avatars.js   (writes site/images/samples/*.svg)
 const fs = require('fs');
 const path = require('path');
 
@@ -72,9 +72,9 @@ const SAMPLES = {
   tyler:  { skin: '#f5d0b0', hair: 'Blonde', eyes: 'Green', style: 'swoop', shirt: '#FDB515', bg: '#D4F1F9' },
 };
 
-const outDir = path.join(__dirname, '..', 'images', 'samples');
+const outDir = path.join(__dirname, '..', 'site', 'images', 'samples');
 fs.mkdirSync(outDir, { recursive: true });
 for (const [name, opts] of Object.entries(SAMPLES)) {
   fs.writeFileSync(path.join(outDir, `${name}.svg`), avatar(opts));
-  console.log(`wrote images/samples/${name}.svg`);
+  console.log(`wrote site/images/samples/${name}.svg`);
 }

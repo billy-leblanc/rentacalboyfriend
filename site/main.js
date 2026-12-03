@@ -1,0 +1,461 @@
+const SANITY_PROJECT_ID = 'am1rg9uq';
+const SANITY_DATASET = 'production';
+const query = encodeURIComponent('*[_type == "review" && approved == true] | order(_createdAt desc)');
+const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v2021-10-21/data/query/${SANITY_DATASET}?query=${query}`;
+const reviewsContainer = document.getElementById('reviews-container');
+const reviewsSummary = document.getElementById('reviews-summary');
+const reviewsMoreBtn = document.getElementById('reviews-more');
+const REVIEWS_PAGE = 6;
+
+function heartsFor(rating) {
+  const wrap = document.createElement('span');
+  wrap.className = 'review-hearts';
+  wrap.setAttribute('aria-label', `${rating} out of 5`);
+  for (let i = 0; i < 5; i++) {
+    const heart = document.createElement('i');
+    heart.className = i < rating ? 'fas fa-heart' : 'far fa-heart';
+    wrap.appendChild(heart);
+  }
+  return wrap;
+}
+
+function reviewCardFor(review) {
+  const name = (review.author || review.name || 'Anonymous').trim();
+  const rating = Math.max(0, Math.min(5, Math.round(Number(review.rating) || 0)));
+  const card = document.createElement('article');
+  card.className = 'review-card';
+
+  const header = document.createElement('div');
+  header.className = 'review-header';
+  const initial = document.createElement('span');
+  initial.className = 'review-avatar';
+  initial.textContent = name.charAt(0).toUpperCase();
+  const who = document.createElement('div');
+  who.className = 'review-who';
+  const author = document.createElement('strong');
+  author.textContent = name;
+  const date = document.createElement('small');
+  if (review._createdAt) {
+    date.textContent = new Date(review._createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  }
+  who.append(author, date);
+  header.append(initial, who, heartsFor(rating));
+
+  const comment = document.createElement('p');
+  comment.className = 'review-comment';
+  comment.textContent = review.comment || '';
+  card.append(header, comment);
+
+  if ((review.comment || '').length > 160) {
+    comment.classList.add('clamped');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'review-readmore';
+    more.textContent = 'Read more';
+    more.addEventListener('click', () => {
+      const open = comment.classList.toggle('clamped');
+      more.textContent = open ? 'Read more' : 'Show less';
+    });
+    card.appendChild(more);
+  }
+  return card;
+}
+
+async function fetchReviews() {
+  try {
+    const response = await fetch(url);
+    const { result } = await response.json();
+    if (!result || result.length === 0) {
+      reviewsContainer.innerHTML = '<p class="reviews-empty">No approved reviews yet. Be the first to leave one below!</p>';
+      return;
+    }
+    const clampRating = r => Math.max(1, Math.min(5, Math.round(Number(r.rating)) || 1));
+    const avg = result.reduce((sum, r) => sum + clampRating(r), 0) / result.length;
+    reviewsSummary.replaceChildren();
+    const big = document.createElement('span');
+    big.className = 'reviews-avg';
+    big.textContent = avg.toFixed(1);
+    const label = document.createElement('span');
+    label.textContent = `from ${result.length} review${result.length === 1 ? '' : 's'}`;
+    reviewsSummary.append(big, heartsFor(Math.round(avg)), label);
+    reviewsSummary.hidden = false;
+
+    let shown = 0;
+    reviewsContainer.replaceChildren();
+    function showMore() {
+      result.slice(shown, shown + REVIEWS_PAGE).forEach(r => reviewsContainer.appendChild(reviewCardFor(r)));
+      shown = Math.min(shown + REVIEWS_PAGE, result.length);
+      reviewsMoreBtn.hidden = shown >= result.length;
+    }
+    reviewsMoreBtn.onclick = showMore;
+    showMore();
+  } catch (error) {
+    console.error("Error fetching reviews:", error);
+    reviewsContainer.innerHTML = '<p class="reviews-empty">Unable to load reviews right now.</p>';
+  }
+}
+fetchReviews();
+
+const ideaButton = document.getElementById('idea-button');
+const ideaOutput = document.getElementById('idea-output');
+const dateIdeas = ["Climb to the top of the Campanile for a panoramic view.", "Have a classic picnic on Memorial Glade.", "Hike up to the Big C at sunset.", "Explore all the unique snacks at Berkeley Bowl.", "Catch a show at the Greek Theatre.", "Try bouldering at Mosaic Climbing.", "Go for a scenic walk through the Fire Trails.", "Find a new favorite book at Moe's Books.", "Grab a coffee at Caffe Strada and people-watch."];
+ideaButton.addEventListener('click', () => {
+    const randomIndex = Math.floor(Math.random() * dateIdeas.length);
+    ideaOutput.innerHTML = `<p>${dateIdeas[randomIndex]}</p>`;
+});
+
+const quizContainer = document.getElementById('quiz-container');
+const quizResults = document.getElementById('quiz-results');
+const questions = document.querySelectorAll('.quiz-question');
+let currentQuestion = 0;
+let scores = { A: 0, B: 0, C: 0 };
+quizContainer.addEventListener('click', (e) => {
+    if (e.target.classList.contains('quiz-option')) {
+        const score = e.target.dataset.score;
+        scores[score]++;
+        questions[currentQuestion].style.display = 'none';
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+            questions[currentQuestion].style.display = 'block';
+        } else {
+            showResults();
+        }
+    }
+});
+function showResults() {
+    let resultType = 'A'; 
+    if (scores.B > scores.A && scores.B > scores.C) resultType = 'B';
+    if (scores.C > scores.A && scores.C > scores.B) resultType = 'C';
+    let resultHTML = '';
+    if (resultType === 'A') {
+        resultHTML = `<h3>Your Perfect Hangout: The Professional Chiller</h3><p>Your ideal hangout involves maximum comfort and zero stress. We're talking about finding the perfect pastry at a local cafe and then sitting on a bench for an hour, rating every dog that walks by. It's a tough job, but someone's gotta do it.</p>`;
+    } else if (resultType === 'B') {
+        resultHTML = `<h3>Your Perfect Hangout: The "Did You Bring Snacks?" Adventurer</h3><p>You need to be moving! Your perfect hangout is a hike up the Fire Trails where we can pretend we're training for a marathon, followed by a trip to Berkeley Bowl to undo all our hard work. It's called balance.</p>`;
+    } else {
+        resultHTML = `<h3>Your Perfect Hangout: The "Actually..." Intellectual</h3><p>Your brain is your favorite muscle. The perfect hangout for you is getting lost in Moe's Books, followed by a trip to the art museum where we can thoughtfully stare at a blank canvas and say things like, "fascinating."</p>`;
+    }
+    quizResults.innerHTML = resultHTML;
+    quizResults.style.display = 'block';
+}
+
+const logo = document.querySelector('.logo');
+logo.addEventListener('click', () => {
+    for (let i = 0; i < 30; i++) { createHeart(); }
+});
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('easter-egg-heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 5000);
+}
+
+const socialProofPopup = document.getElementById('social-proof-popup');
+const popupCompliment = document.getElementById('popup-compliment');
+const compliments = ["You're doing great!", "You have a wonderful smile.", "Hope you're having a lovely day!", "You're awesome!", "Just a reminder that you're amazing."];
+function showCompliment() {
+    const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+    popupCompliment.textContent = randomCompliment;
+    socialProofPopup.classList.add('show');
+    setTimeout(() => { socialProofPopup.classList.remove('show'); }, 4000);
+}
+setInterval(showCompliment, 30000);
+
+const beeContainer = document.getElementById('bee-container');
+const pollenCountElement = document.getElementById('pollen-count');
+const pollenContainer = document.getElementById('pollen-counter-container');
+const beeCountElement = document.getElementById('bee-count');
+const crownCountElement = document.getElementById('crown-count');
+let user;
+let bees = [];
+const STARTING_BEES = 2;
+const MAX_BEES = 5;
+
+function initializeUser() {
+    const storedUser = localStorage.getItem('calBoyfriendUserV4');
+    if (storedUser) {
+        user = JSON.parse(storedUser);
+    } else {
+        user = { pollen: 0, bees: STARTING_BEES, crowns: 0 };
+        saveUser();
+    }
+    updateUI();
+    startPollenGeneration();
+    createInitialBees();
+}
+function saveUser() {
+    localStorage.setItem('calBoyfriendUserV4', JSON.stringify(user));
+}
+function updateUI() {
+    pollenCountElement.textContent = user.pollen;
+    beeCountElement.textContent = user.bees;
+    crownCountElement.textContent = user.crowns;
+}
+function startPollenGeneration() {
+    setInterval(() => {
+        user.pollen += user.bees;
+        pollenCountElement.textContent = user.pollen;
+        saveUser();
+    }, 1000);
+}
+function createInitialBees() {
+    bees.forEach(b => b.remove());
+    bees = [];
+    for (let i = 0; i < user.bees; i++) {
+        createBeeElement();
+    }
+}
+function createBeeElement() {
+    let bee = document.createElement('div');
+    bee.classList.add('bee');
+    bee.innerText = '🐝';
+    beeContainer.appendChild(bee);
+    animateBee(bee);
+    bees.push(bee);
+    bee.addEventListener('click', (e) => {
+        if (user.pollen >= 10 && user.bees < MAX_BEES && bees.length >= 2 && !bee.classList.contains('love-mode')) {
+            user.pollen -= 10;
+            createPollenBurst(e.clientX, e.clientY);
+            let partner = bees.find(b => b !== bee && !b.classList.contains('love-mode'));
+            if (partner) {
+                bee.classList.add('love-mode');
+                partner.classList.add('love-mode');
+                setTimeout(() => {
+                    user.bees++;
+                    createBeeElement();
+                    bee.classList.remove('love-mode');
+                    partner.classList.remove('love-mode');
+                    if (user.bees === MAX_BEES) {
+                        triggerCrownReward();
+                    } else {
+                        saveUser();
+                        updateUI();
+                    }
+                }, 2000);
+            }
+        } else {
+            pollenContainer.classList.add('shake');
+            setTimeout(() => pollenContainer.classList.remove('shake'), 500);
+        }
+    });
+}
+function animateBee(bee) {
+    bee.style.left = Math.random() * 90 + 'vw';
+    bee.style.top = Math.random() * 90 + 'vh';
+    bee.style.animationDuration = (Math.random() * 10 + 10) + 's';
+    bee.style.animationDelay = Math.random() * 2 + 's';
+}
+function createPollenBurst(x, y) {
+    for (let i = 0; i < 8; i++) {
+        let particle = document.createElement('div');
+        particle.classList.add('pollen-particle');
+        document.body.appendChild(particle);
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+        const angle = Math.random() * 360;
+        const distance = Math.random() * 60 + 30;
+        const endX = Math.cos(angle * (Math.PI / 180)) * distance;
+        const endY = Math.sin(angle * (Math.PI / 180)) * distance;
+        particle.style.setProperty('--x', endX + 'px');
+        particle.style.setProperty('--y', endY + 'px');
+        setTimeout(() => particle.remove(), 800);
+    }
+}
+function triggerCrownReward() {
+    user.crowns++;
+    for (let i = 0; i < 50; i++) {
+        let particleType = Math.random() > 0.5 ? 'reward-particle-pollen' : 'reward-particle-heart';
+        let particle = document.createElement('div');
+        particle.classList.add(particleType);
+        particle.innerHTML = particleType === 'reward-particle-heart' ? '❤️' : '🌸';
+        document.body.appendChild(particle);
+        const angle = Math.random() * 360;
+        const distance = Math.random() * 150 + 50;
+        const endX = Math.cos(angle * (Math.PI / 180)) * distance;
+        const endY = Math.sin(angle * (Math.PI / 180)) * distance;
+        particle.style.setProperty('--x', endX + 'px');
+        particle.style.setProperty('--y', endY + 'px');
+        setTimeout(() => particle.remove(), 2000);
+    }
+    if (user.crowns === 5) {
+        setTimeout(() => { alert("Thank you for supporting!"); }, 1000);
+    }
+    user.bees = STARTING_BEES;
+    createInitialBees();
+    saveUser();
+    updateUI();
+}
+initializeUser();
+
+// ---------- Companion browser: grid, filters, profile popup ----------
+(function companionBrowser() {
+    const all = (window.COMPANIONS || []).filter(c => window.SHOW_SAMPLE_PROFILES || !c.sample);
+    const grid = document.getElementById('companion-grid');
+    const empty = document.getElementById('companion-empty');
+    const count = document.getElementById('filter-count');
+    const hairSelect = document.getElementById('filter-hair');
+    const eyesSelect = document.getElementById('filter-eyes');
+    const heightSelect = document.getElementById('filter-height');
+    const dialog = document.getElementById('profile-dialog');
+    const companionSelect = document.getElementById('companion');
+
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+    }
+    function formatHeight(inches) {
+        return inches ? `${Math.floor(inches / 12)}'${inches % 12}"` : null;
+    }
+    function heightBucket(inches) {
+        if (!inches) return null;
+        if (inches < 68) return 'short';
+        if (inches < 72) return 'mid';
+        return 'tall';
+    }
+    function initials(name) {
+        return name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    }
+    // Photo if we have one, otherwise (or if it fails to load) a colored initials avatar.
+    function avatar(c, className) {
+        const wrap = el('div', className);
+        const fallback = () => {
+            wrap.replaceChildren(el('span', 'avatar-initials', initials(c.name)));
+            wrap.classList.add('avatar-fallback');
+        };
+        if (c.photo) {
+            const img = el('img');
+            img.src = c.photo;
+            img.alt = `Photo of ${c.name}`;
+            img.loading = 'lazy';
+            img.onerror = fallback;
+            wrap.appendChild(img);
+        } else {
+            fallback();
+        }
+        return wrap;
+    }
+    function chips(list, items) {
+        list.replaceChildren(...items.filter(Boolean).map(t => el('li', 'chip', t)));
+    }
+    function traits(c) {
+        return [
+            formatHeight(c.heightIn) && `📏 ${formatHeight(c.heightIn)}`,
+            c.hair && `💇 ${c.hair} hair`,
+            c.eyes && `👀 ${c.eyes} eyes`
+        ];
+    }
+
+    // Build filter options from the values companions actually have.
+    function fillOptions(select, values) {
+        [...new Set(values.filter(Boolean))].sort().forEach(v => {
+            const opt = el('option', null, v);
+            opt.value = v;
+            select.appendChild(opt);
+        });
+    }
+    fillOptions(hairSelect, all.map(c => c.hair));
+    fillOptions(eyesSelect, all.map(c => c.eyes));
+
+    // Booking form: only real companions can be chosen.
+    all.filter(c => !c.sample).forEach(c => {
+        const opt = el('option', null, `${c.name} (${c.school})`);
+        opt.value = c.name;
+        opt.dataset.id = c.id;
+        companionSelect.appendChild(opt);
+    });
+
+    function bookCompanion(c) {
+        const opt = [...companionSelect.options].find(o => o.dataset.id === c.id);
+        if (opt) companionSelect.value = opt.value;
+        if (dialog.open) dialog.close();
+        document.getElementById('consultation').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openProfile(c) {
+        document.getElementById('dialog-photo').replaceChildren(avatar(c, 'dialog-avatar'));
+        document.getElementById('dialog-sample').hidden = !c.sample;
+        document.getElementById('dialog-name').textContent = c.name;
+        document.getElementById('dialog-meta').textContent =
+            [c.school, c.year, c.major, c.from && `from ${c.from}`].filter(Boolean).join(' · ');
+        chips(document.getElementById('dialog-traits'), traits(c));
+        document.getElementById('dialog-bio').textContent = c.bio;
+        chips(document.getElementById('dialog-interests'), c.interests || []);
+        chips(document.getElementById('dialog-activities'), c.activities || []);
+        document.getElementById('dialog-rate').textContent = c.rate || 'Rate set by companion';
+        const book = document.getElementById('dialog-book');
+        book.disabled = !!c.sample;
+        book.textContent = c.sample ? 'Sample profile, not bookable' : `Book ${c.name}`;
+        book.onclick = c.sample ? null : () => bookCompanion(c);
+        dialog.showModal();
+    }
+
+    function card(c) {
+        const article = el('article', 'companion-card');
+        article.appendChild(avatar(c, 'card-photo'));
+        if (c.sample) article.appendChild(el('span', 'sample-badge card-badge', 'Sample'));
+        const body = el('div', 'card-body');
+        const head = el('div', 'card-head');
+        head.append(el('h3', null, c.name), el('span', 'card-school', c.school));
+        body.appendChild(head);
+        const traitList = el('ul', 'chip-list');
+        chips(traitList, traits(c));
+        body.appendChild(traitList);
+        body.appendChild(el('p', 'card-bio', c.bio));
+        body.appendChild(el('p', 'card-rate', c.rate || 'Rate set by companion'));
+        const actions = el('div', 'card-actions');
+        const view = el('button', 'btn btn-small', 'View Profile');
+        view.type = 'button';
+        view.addEventListener('click', () => openProfile(c));
+        actions.appendChild(view);
+        if (!c.sample) {
+            const book = el('button', 'btn btn-small btn-filled', 'Book');
+            book.type = 'button';
+            book.addEventListener('click', () => bookCompanion(c));
+            actions.appendChild(book);
+        }
+        body.appendChild(actions);
+        article.appendChild(body);
+        return article;
+    }
+
+    function render() {
+        const h = heightSelect.value, hair = hairSelect.value, eyes = eyesSelect.value;
+        const shown = all.filter(c =>
+            (!h || heightBucket(c.heightIn) === h) &&
+            (!hair || c.hair === hair) &&
+            (!eyes || c.eyes === eyes));
+        grid.replaceChildren(...shown.map(card));
+        empty.hidden = shown.length > 0;
+        count.textContent = (h || hair || eyes)
+            ? `Showing ${shown.length} of ${all.length} companions`
+            : `${all.length} companions`;
+    }
+    function clearFilters() {
+        heightSelect.value = hairSelect.value = eyesSelect.value = '';
+        render();
+    }
+
+    [heightSelect, hairSelect, eyesSelect].forEach(s => s.addEventListener('change', render));
+    document.getElementById('filter-clear').addEventListener('click', clearFilters);
+    document.querySelector('[data-clear-filters]').addEventListener('click', clearFilters);
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    render();
+})();
+
+// ---------- Booking form: student verification + upload ----------
+(function bookingForm() {
+    const checkEmail = FormUtils.linkSchoolEmail(
+        document.getElementById('school'), document.getElementById('school-email'));
+    FormUtils.handleSubmit({
+        form: document.getElementById('booking-form'),
+        fileInputs: [document.getElementById('student-id')],
+        submitButton: document.getElementById('booking-submit'),
+        errorBox: document.getElementById('booking-error'),
+        redirect: '/thank-you.html',
+        beforeValidate: checkEmail
+    });
+})();
