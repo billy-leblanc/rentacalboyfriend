@@ -100,6 +100,7 @@ const ideaButton = document.getElementById('idea-button');
 const ideaOutput = document.getElementById('idea-output');
 const dateIdeas = ["Climb to the top of the Campanile for a panoramic view.", "Have a classic picnic on Memorial Glade.", "Hike up to the Big C at sunset.", "Explore all the unique snacks at Berkeley Bowl.", "Catch a show at the Greek Theatre.", "Try bouldering at Mosaic Climbing.", "Go for a scenic walk through the Fire Trails.", "Find a new favorite book at Moe's Books.", "Grab a coffee at Caffe Strada and people-watch."];
 ideaButton.addEventListener('click', () => {
+    Sounds.play('twinkle');
     const randomIndex = Math.floor(Math.random() * dateIdeas.length);
     ideaOutput.innerHTML = `<p>${dateIdeas[randomIndex]}</p>`;
 });
