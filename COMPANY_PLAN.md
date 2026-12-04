@@ -9,9 +9,9 @@ when Billy has reviewed and approved the result.
 ## Step 1: Vision conversation (founder deep-dive)
 A long, probing conversation about what Cal Boy Friend is *for*, before anything gets written.
 Claude asks questions in small groups; Billy answers in his own words (typing or voice notes).
-- [ ] Session 1: why entertainment, what customers should feel, what it must never become
-- [ ] Session 2: the Boy Friends: who they are, how they're treated, what they get out of it
-- [ ] Session 3: the 5-year picture: scale, cities, culture, what success and failure look like
+- [x] Session 1: why entertainment, what customers should feel, what it must never become
+- [x] Session 2: the Boy Friends: who they are, how they're treated, what they get out of it
+- [x] Session 3: the 5-year picture: scale, cities, culture, what success and failure look like
 - [ ] Claude writes a **Vision & Values** summary; Billy edits until it sounds like him
 
 ## Step 2: Market analysis

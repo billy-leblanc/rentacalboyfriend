@@ -7,6 +7,9 @@ The entertainment is renting a Boy Friend: a fun, verified, always-platonic comp
 a party, a formal, or an afternoon around the Bay. People book us the way they'd book a concert or an
 escape room: because it's fun and it makes a great story.
 
+It's a fun Berkeley project: do things that don't scale while we're small, and never let it get
+corporate or boring. Kindness is the first thing we look for in a Boy Friend.
+
 Note the space: it's **Cal Boy Friend**, never "Cal Boyfriend", in all text.
 
 ## Principles (in priority order)
