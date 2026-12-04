@@ -11,3 +11,7 @@ node_modules/
 
 # macOS
 .DS_Store
+
+# Interview recordings and transcripts (other people's words: never commit)
+research/interviews/
+research/flyers/
