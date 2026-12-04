@@ -59,6 +59,15 @@ apparatus for those people.
 - **"Cal" stays everywhere.** It's an homage to where it started.
 - **Girl Friends eventually.** Part of the long-term picture.
 
+## The real origin story (Billy's correction, Dec 3, 2026)
+
+The cheating-ex call is where the *revenge booking* idea came from, not the company. The company
+started at Sather Gate: swarms of people and attention, and Billy needed a startup idea fast, so he
+sold the only product he had, himself. A hand-drawn marker-and-crayon flyer on white paper, pinned
+to the ad boards by the gate, stood out in a sea of printed stock images. Lots of calls. Guys rented
+him because it was funny and were surprised how chill he was. Hiking, dinners, tips, food. One girl
+cooked him dinner at her place because she was curious and wanted to talk.
+
 **Threads to pull (Claude)**
 - Candidate core line: *a dare that pays off.*
 - Who is the star of the story: the renter's courage or the Boy Friend's charisma?

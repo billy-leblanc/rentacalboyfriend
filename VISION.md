@@ -57,6 +57,15 @@ hangouts, some Boy Friends make it a career, and a few people even find love (of
 
 ## Where it started
 
-A girl asked Billy to call her cheating ex. He did, and told the guy cheating was bad. A friend
-said, "Why not just date her in front of him?" Billy tried being the Boy Friend himself, people had
-a great time, and here we are.
+Swarms of people walk through Sather Gate at UC Berkeley every day. Billy saw all those eyes and
+all that attention, and he needed a startup idea fast. So he sold the only product he had:
+himself.
+
+He hand-drew a flyer in marker and crayon on plain white paper and pinned it to the boards by the
+gate where everyone posts ads. In a sea of printed stock photos, it stood out. The calls came in.
+
+Guys rented him because they thought it was funny, and they were surprised by how chill he was.
+He went hiking with some and to dinner with others. People tipped him and brought him food. One
+girl invited him over and cooked him dinner because she was curious and just wanted to talk.
+
+There's definitely a market for this.
