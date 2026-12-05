@@ -381,25 +381,47 @@ function createHeart() {
     setTimeout(() => { show(); setInterval(show, 3 * 60 * 1000); }, 90 * 1000);
 })();
 
-// ---------- Bees: they wander, hover, and keep drifting back to the Boys ----------
-// Tap one and it buzzes (and on phones that allow it, vibrates) and leads you to the Boy Friends.
+// ---------- Bees: they wander the whole screen like real bees ----------
+// Quiet nudge: when a bee picks where to fly next, it's a bit more likely to pick somewhere near
+// the Boys button (or the Companions link on a computer) and to linger there a bit longer.
+// Never on it, never circling it: just enough that eyes drift there. Tap a bee and it buzzes off.
 (function bees() {
     const box = document.getElementById('bee-container');
     if (!box) return;
     const COUNT = 2;
+    const NEAR_CHANCE = 0.25; // how often the next stop is near the button
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const W = () => window.innerWidth;
     const H = () => window.innerHeight;
     const rand = (a, b) => a + Math.random() * (b - a);
+    const onBoysAlready = () => document.body.dataset.tab === 'boys';
 
-    // The Boys tab on phones; the Companions link on bigger screens.
-    function home() {
+    function button() {
         const el = document.body.classList.contains('app-mode')
-            ? document.querySelector('[data-tab-link="boys"] .tab-icon')
+            ? document.querySelector('[data-tab-link="boys"]')
             : document.querySelector('.main-nav a[href="#companions"]');
         const r = el && el.getBoundingClientRect();
-        if (!r || !r.width) return { x: W() * 0.5, y: H() * 0.4 };
-        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        return r && r.width ? r : null;
+    }
+
+    function nextStop(bee) {
+        const r = button();
+        const near = r && !onBoysAlready() && Math.random() < NEAR_CHANCE;
+        if (near) {
+            // Somewhere in a loose ring around the button, off to the side or above it.
+            const angle = rand(Math.PI * 0.95, Math.PI * 2.05); // the upper half, mostly
+            const dist = rand(55, 120);
+            bee.spot = {
+                x: r.left + r.width / 2 + Math.cos(angle) * dist * 1.3,
+                y: r.top + r.height / 2 + Math.sin(angle) * dist
+            };
+            bee.until = performance.now() + rand(3000, 5200); // lingers a little
+        } else {
+            bee.spot = { x: rand(0.06, 0.94) * W(), y: rand(0.1, 0.8) * H() };
+            bee.until = performance.now() + rand(2200, 4500);
+        }
+        bee.spot.x = Math.max(10, Math.min(W() - 34, bee.spot.x));
+        bee.spot.y = Math.max(10, Math.min(H() - 34, bee.spot.y));
     }
 
     const swarm = [];
@@ -408,76 +430,50 @@ function createHeart() {
         el.type = 'button';
         el.className = 'bee';
         el.textContent = '🐝';
-        el.setAttribute('aria-label', 'A bee. Tap it to meet the Boy Friends');
+        el.setAttribute('aria-label', 'A bee');
         box.appendChild(el);
-        const bee = {
-            el, x: rand(0.1, 0.9) * W(), y: rand(0.15, 0.7) * H(), vx: 0, vy: 0,
-            heading: rand(0, Math.PI * 2), orbit: rand(0, Math.PI * 2),
-            exploring: true, until: performance.now() + rand(2500, 6000), dash: 0,
-            spot: { x: rand(0.1, 0.9) * W(), y: rand(0.15, 0.7) * H() }
-        };
+        const bee = { el, x: rand(0.1, 0.9) * W(), y: rand(0.15, 0.7) * H(), vx: 0, vy: 0, heading: rand(0, 6.3), startle: 0 };
+        nextStop(bee);
         el.addEventListener('click', () => tap(bee));
         swarm.push(bee);
     }
 
+    // Tap: a buzz (and on phones that allow it, a low fluttery vibration), and it zips away.
     function tap(bee) {
         if (window.Sounds) window.Sounds.play('buzz');
-        // A low, fluttery buzz: short pulses, like wings. (iPhones don't let websites vibrate.)
-        if (navigator.vibrate) navigator.vibrate([18, 22, 18, 22, 18, 22, 30]);
-        bee.dash = performance.now() + 700;
-        bee.exploring = false;
-        setTimeout(() => {
-            if (window.CBFApp && window.CBFApp.isOn()) window.CBFApp.show('boys', { push: true });
-            else document.getElementById('companions')?.scrollIntoView({ behavior: 'smooth' });
-        }, 650);
+        if (navigator.vibrate) navigator.vibrate([18, 22, 18, 22, 18, 22, 30]); // iPhones don't allow this
+        const a = rand(0, Math.PI * 2);
+        bee.vx += Math.cos(a) * 9;
+        bee.vy += Math.sin(a) * 9;
+        bee.startle = performance.now() + 600;
+        bee.spot = { x: rand(0.06, 0.94) * W(), y: rand(0.1, 0.8) * H() };
+        bee.until = performance.now() + rand(2500, 4000);
     }
 
     function step(bee, now, dt) {
-        const target = home();
-        if (now > bee.until && !bee.dash) {
-            // Mostly hang around the Boys; now and then wander off to explore.
-            bee.exploring = !bee.exploring && Math.random() < 0.6;
-            bee.until = now + (bee.exploring ? rand(2500, 5000) : rand(4000, 9000));
-            bee.spot = { x: rand(0.08, 0.92) * W(), y: rand(0.12, 0.75) * H() };
-        }
-        let gx, gy, pull;
-        if (bee.dash > now) {
-            gx = target.x; gy = target.y; pull = 0.012;
-        } else {
-            if (bee.dash) bee.dash = 0;
-            bee.orbit += dt * 0.0017;
-            const r = 34 + 10 * Math.sin(now / 900 + bee.heading);
-            gx = bee.exploring ? bee.spot.x : target.x + Math.cos(bee.orbit) * r;
-            gy = bee.exploring ? bee.spot.y : target.y - 26 + Math.sin(bee.orbit) * r * 0.6;
-            pull = bee.exploring ? 0.0016 : 0.0028;
-        }
-        // Wander: the heading drifts randomly, which gives the loopy bee flight.
+        const dx = bee.spot.x - bee.x;
+        const dy = bee.spot.y - bee.y;
+        const dist = Math.hypot(dx, dy);
+        if (now > bee.until) nextStop(bee);
+        // Fly toward the stop; close to it, ease off and just hover around.
+        const pull = bee.startle > now ? 0 : dist > 60 ? 0.0022 : 0.0008;
         bee.heading += rand(-0.5, 0.5);
-        const wander = bee.dash > now ? 0 : 0.045;
-        bee.vx += ((gx - bee.x) * pull + Math.cos(bee.heading) * wander) * dt * 0.06;
-        bee.vy += ((gy - bee.y) * pull + Math.sin(bee.heading) * wander) * dt * 0.06;
-        const drag = bee.dash > now ? 0.86 : 0.93;
+        const wander = dist > 60 ? 0.04 : 0.07;
+        const k = dt * 0.06;
+        bee.vx += (dx * pull + Math.cos(bee.heading) * wander) * k;
+        bee.vy += (dy * pull + Math.sin(bee.heading) * wander) * k;
+        const drag = 0.93;
         bee.vx *= drag; bee.vy *= drag;
-        bee.x += bee.vx * dt * 0.06;
-        bee.y += bee.vy * dt * 0.06;
-        bee.x = Math.max(4, Math.min(W() - 28, bee.x));
-        bee.y = Math.max(4, Math.min(H() - 28, bee.y));
-        // Tiny fast jitter on top: wings.
-        const jx = rand(-0.7, 0.7), jy = rand(-0.9, 0.9);
-        // The bee emoji faces left; flip it when flying right.
-        const face = bee.vx > 0.15 ? -1 : 1;
+        bee.x = Math.max(4, Math.min(W() - 28, bee.x + bee.vx * k));
+        bee.y = Math.max(4, Math.min(H() - 28, bee.y + bee.vy * k));
+        const jx = rand(-0.7, 0.7), jy = rand(-0.9, 0.9); // wings
+        const face = bee.vx > 0.15 ? -1 : 1; // the emoji faces left; flip when flying right
         bee.el.style.transform = `translate(${(bee.x + jx).toFixed(1)}px, ${(bee.y + jy).toFixed(1)}px) scaleX(${face})`;
     }
 
     if (still) {
-        // Reduced motion: the bees just sit by the Boys, no flying.
-        const place = () => swarm.forEach((b, i) => {
-            const t = home();
-            b.el.style.transform = `translate(${t.x - 40 + i * 30}px, ${t.y - 44}px)`;
-        });
-        place();
-        window.addEventListener('resize', place);
-        document.addEventListener('tab:shown', place);
+        // Reduced motion: the bees rest in place.
+        swarm.forEach((b) => { b.el.style.transform = `translate(${b.x}px, ${b.y}px)`; });
         return;
     }
 

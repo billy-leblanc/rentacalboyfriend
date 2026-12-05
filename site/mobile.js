@@ -219,7 +219,9 @@
 
     function render() {
       const shown = onlySaved ? list.filter((c) => saved.has(c.id)) : list;
-      board.replaceChildren(...shown.map(pinFor));
+      const cols = [el('div', 'pin-col'), el('div', 'pin-col')];
+      shown.forEach((c, i) => cols[i % 2].appendChild(pinFor(c, i)));
+      board.replaceChildren(...cols);
       empty.hidden = shown.length > 0;
       if (!shown.length) {
         empty.replaceChildren(el('p', null, onlySaved

@@ -1112,9 +1112,12 @@ body.app-mode #filter-clear.poofing { animation: poof 0.55s ease; }
 }
 .cloud-label { display: none; }
 
-.pin-board { columns: 2; column-gap: 0.75rem; }
+/* Two real columns (not CSS columns: iPhone Safari drops tilted, animated pins at the top of
+   the second column). mobile.js deals the pins left, right, left, right. */
+body.app-mode .pin-board { display: flex; gap: 0.75rem; align-items: flex-start; }
+.pin-col { flex: 1 1 0; min-width: 0; }
 .pin {
-    position: relative; break-inside: avoid; margin: 0 0 0.85rem; transform: rotate(var(--tilt, 0deg));
+    position: relative; margin: 0 0 0.85rem; transform: rotate(var(--tilt, 0deg));
     background: #fff; border-radius: 16px; box-shadow: 0 8px 18px rgba(80, 50, 20, 0.25);
     animation: pin-drop 0.45s cubic-bezier(.2, 1.4, .4, 1) both;
 }

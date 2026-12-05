@@ -16,8 +16,9 @@ Decisions for Billy (see the experience audit in chat, Dec 5):
 - [x] Cloud buttons: Billy's own cloud style (bumps all around, inward hooks), golden-ratio
       shapes. Boys tab filters are a row of five clouds: Saved · Height · Hair · Eyes · Poof.
 - [ ] Hero headline and first line (say "rent a Boy Friend", platonic, students-only in 5 seconds).
-- [x] Bees: counters (🔥 🌸 🐝 👑) removed; bees kept. They fly like bees, hang around the Boys
-      tab, buzz when tapped (sound everywhere, vibration on Android) and lead to the Boy Friends.
+- [x] Bees: counters (🔥 🌸 🐝 👑) removed; bees kept. They wander like bees and, without making
+      it obvious, end up near the Boys button about twice as often as chance (a quiet eye-draw).
+      Tap one: it buzzes (sound everywhere, vibration on Android) and zips off. No navigation.
 - [x] Nice-message popups slowed down (first after 90s, then every 3 min).
 - [ ] Cut or fold in: "Need a Friend For..." cards, Pilot Program block, social-proof strip.
 - [ ] Booking flow: occasion chips, school from email, student ID only the first time.
