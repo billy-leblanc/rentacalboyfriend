@@ -75,7 +75,7 @@ const svg = ({ W, fill, line }, paper, ink) =>
 
 const outDir = path.join(__dirname, '..', 'site', 'images', 'art');
 for (const [name, c] of Object.entries(CLOUDS)) {
-  fs.writeFileSync(path.join(outDir, `cloud-${name}.svg`), svg(c, '#FFFFFF', '#E0558F'));
-  fs.writeFileSync(path.join(outDir, `cloud-${name}-pink.svg`), svg(c, '#F7A0C1', '#C93D7A'));
+  fs.writeFileSync(path.join(outDir, `cloud-${name}.svg`), svg(c, '#FFFFFF', '#DD5A9C'));
+  fs.writeFileSync(path.join(outDir, `cloud-${name}-pink.svg`), svg(c, '#F7B9DA', '#B83A7C'));
 }
 console.log('wrote site/images/art/cloud-{s,m,l}[-pink].svg');

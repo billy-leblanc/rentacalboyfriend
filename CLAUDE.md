@@ -35,6 +35,15 @@ Note the space: it's **Cal Boy Friend**, never "Cal Boyfriend", in all text.
 - `tools/cloud-buttons.js`: draws the hand-drawn cloud buttons (`site/images/art/cloud-*.svg`).
 - `ROADMAP.md`: what's next and the backlog.
 
+## Look and feel
+
+- **Colors:** the "Pink Sky" palette in `:root` at the top of `site/style.css` (pink family, lavender
+  neighbor, soft gold accent, midnight-plum ink, plum-tinted grays). Use the variables; don't add
+  new hex colors. Art generators in `tools/` use the same palette.
+- **Golden ratio:** type scale in √φ steps (body 1rem, h3 1.618rem, h2 2.618rem), body line height
+  1.618, spacing in Fibonacci steps (`--s-1`…`--s-7`: 5, 8, 13, 21, 34, 55, 89px), cloud buttons
+  φ:1, golden-rectangle pins, chat bubbles ≤ 61.8% wide, phone hero card 61.8% of the screen.
+
 ## Rules for code changes
 
 - Never hardcode secrets; Sanity values come from Netlify environment variables.

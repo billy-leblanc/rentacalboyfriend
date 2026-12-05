@@ -64,12 +64,12 @@ function avatar({ skin, hair, eyes, style, shirt, bg, glasses }) {
 }
 
 const SAMPLES = {
-  jordan: { skin: '#e0ac7e', hair: 'Brown',  eyes: 'Brown', style: 'short', shirt: '#003262', bg: '#D4F1F9' },
-  marcus: { skin: '#8d5524', hair: 'Black',  eyes: 'Brown', style: 'buzz',  shirt: '#2f2f3a', bg: '#FFDDF4' },
-  ethan:  { skin: '#f1c9a5', hair: 'Blonde', eyes: 'Blue',  style: 'swoop', shirt: '#3fa37a', bg: '#E5F3FF' },
-  leo:    { skin: '#c68642', hair: 'Brown',  eyes: 'Green', style: 'curly', shirt: '#f28bab', bg: '#FFF4D6', glasses: true },
-  sam:    { skin: '#ffdbb4', hair: 'Red',    eyes: 'Hazel', style: 'long',  shirt: '#7a5cc2', bg: '#FFDDF4' },
-  tyler:  { skin: '#f5d0b0', hair: 'Blonde', eyes: 'Green', style: 'swoop', shirt: '#FDB515', bg: '#D4F1F9' },
+  jordan: { skin: '#e0ac7e', hair: 'Brown',  eyes: 'Brown', style: 'short', shirt: '#2F2459', bg: '#EBE0FB' },
+  marcus: { skin: '#8d5524', hair: 'Black',  eyes: 'Brown', style: 'buzz',  shirt: '#2f2f3a', bg: '#FDE6F2' },
+  ethan:  { skin: '#f1c9a5', hair: 'Blonde', eyes: 'Blue',  style: 'swoop', shirt: '#6CC7A8', bg: '#E6E9FD' },
+  leo:    { skin: '#c68642', hair: 'Brown',  eyes: 'Green', style: 'curly', shirt: '#EE7DB7', bg: '#FFEDDA', glasses: true },
+  sam:    { skin: '#ffdbb4', hair: 'Red',    eyes: 'Hazel', style: 'long',  shirt: '#A47EE0', bg: '#DFF4EC' },
+  tyler:  { skin: '#f5d0b0', hair: 'Blonde', eyes: 'Green', style: 'swoop', shirt: '#F2B45A', bg: '#FDE6F2' },
 };
 
 const outDir = path.join(__dirname, '..', 'site', 'images', 'samples');
