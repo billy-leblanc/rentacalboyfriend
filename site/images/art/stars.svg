@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs><path id="s" d="M0,-7 L2.1,-2.2 7,-2.2 3,1.1 4.5,6.5 0,3.3 -4.5,6.5 -3,1.1 -7,-2.2 -2.1,-2.2Z" stroke-linejoin="round" stroke-width="1.2"/></defs>
+  <g opacity="0.55">
+    <use href="#s" x="24" y="30" fill="#F27BB0" stroke="#F27BB0" transform="rotate(-12 24 30)"/>
+    <use href="#s" x="118" y="18" fill="#2F7BD0" stroke="#2F7BD0" transform="rotate(15 118 18)"/>
+    <use href="#s" x="190" y="76" fill="#3BAA4A" stroke="#3BAA4A" transform="rotate(-20 190 76)"/>
+    <use href="#s" x="70" y="104" fill="#8E4FB8" stroke="#8E4FB8" transform="rotate(8 70 104)"/>
+    <use href="#s" x="150" y="150" fill="#F7941D" stroke="#F7941D" transform="rotate(-6 150 150)"/>
+    <use href="#s" x="30" y="186" fill="#2F7BD0" stroke="#2F7BD0" transform="rotate(22 30 186)"/>
+    <use href="#s" x="204" y="200" fill="#F27BB0" stroke="#F27BB0" transform="rotate(-15 204 200)"/>
+  </g>
+</svg>

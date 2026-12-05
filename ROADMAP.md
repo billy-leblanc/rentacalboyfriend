@@ -26,6 +26,29 @@ platonic Boy Friend rental, with the least possible friction and Steve Jobs-leve
 - [ ] Tap-to-add interest chips on the companion application (less typing).
 - [ ] Full detail pass on every page and on mobile: copy, spacing, empty, loading, and error states.
 
+## Friction ideas (pick, then build)
+
+Renters:
+- [ ] **Text to book:** a "Text to book" button on each profile opens Messages with a prefilled
+      note ("Hi! I'd like to book Tyler for coffee this Saturday"). Zero forms on a phone.
+- [ ] **Verify once:** after a renter's first verified booking, skip the student-ID upload next time
+      (remember name/phone/email on the device; Billy keeps a verified list).
+- [ ] **Shorter booking form:** detect school from the email domain (drop the school dropdown),
+      tap-chips for occasion, make "tell me more" optional.
+- [ ] **Show the full price on every card:** "$20/hr + $5 booking fee". No surprises.
+- [ ] **Sticky "Book" button on mobile** that follows you down the page.
+- [ ] **Tap stars to rate** instead of typing a number; a one-tap review link texted after each hangout.
+- [ ] **Swap the three "Friendship Stories" for real quotes** from the interviews (with permission).
+- [ ] Homepage says "platonic, fun, students only" within five seconds (interviews: people hear "dating").
+
+Boy Friends:
+- [ ] **Save the application as you go** on the device, so leaving halfway loses nothing.
+- [ ] **"Coffee with Billy" sign-up:** apply = pick a time to meet Billy; the form shrinks to name,
+      phone, school email, and photos. Everything else gets filled in after the meet.
+- [ ] **Yes/No by text:** booking requests arrive as a text; reply YES or NO. No app, no login.
+- [ ] **Tip handles on the profile** (Venmo/Cash App) so tips don't need a conversation.
+- [ ] **Edit your profile by texting Billy** until there's a dashboard.
+
 ## Later
 
 - [ ] Stripe Connect: all payments through the site with an automatic split.

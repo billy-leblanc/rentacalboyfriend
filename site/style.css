@@ -11,7 +11,7 @@ Cal Boy Friend Stylesheet
     --sunshine-gold: #FDB515;
     --cotton-candy-blue: #D4F1F9;
     --cotton-candy-pink: #FFDDF4;
-    --stone: #F0F0F0;
+    --stone: #FBF6EE; /* warm paper */
     --sky: #E5F3FF;
     --white: #FFFFFF;
     --text-color: #333;
@@ -714,4 +714,142 @@ form button {
 }
 @media (prefers-reduced-motion: reduce) {
     .wave-letter { animation: none; }
+}
+
+/* =====================================================================
+   Crayon & cardboard theme, from Billy's original hand-drawn flyers.
+   Kraft paper, Crayola colors, marker waves, doodle stars, the sailboat.
+   ===================================================================== */
+:root {
+    --kraft: #D9BC92;
+    --crayon-red: #E8423B;
+    --crayon-orange: #F7941D;
+    --crayon-blue: #2F7BD0;
+    --crayon-green: #3BAA4A;
+    --crayon-purple: #8E4FB8;
+    --crayon-pink: #F27BB0;
+    --tape: rgba(255, 238, 170, 0.75);
+    --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px;
+}
+
+/* Logo: the sailboat from the original flyer */
+.logo { display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; }
+.logo-mark { width: 40px; height: auto; transition: transform 0.4s ease; }
+.logo:hover .logo-mark { transform: rotate(-8deg) translateY(-2px); }
+
+/* Buttons look hand-drawn, like a marker outline */
+.btn, .quiz-option { border-radius: var(--wobble); }
+.icon-btn { border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%; }
+
+/* Hero: the cardboard ad board at Sather Gate */
+.hero {
+    position: relative;
+    background-color: var(--kraft);
+    background-image: url('images/art/stars.svg');
+    background-size: 220px 220px;
+    padding-bottom: 6.5rem;
+}
+.hero::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26px;
+    background: url('images/art/waves.svg') 0 0 / 384px 26px repeat-x;
+    animation: waves-roll 24s linear infinite;
+    pointer-events: none;
+}
+@keyframes waves-roll { to { background-position: 384px 0; } }
+
+/* The hero text sits on a taped-up sheet of white paper */
+.hero-content {
+    position: relative; z-index: 1;
+    max-width: 720px; margin: 0 auto; padding: 2.5rem 2rem 2rem;
+    background: #FFFDF8;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.04), 0 12px 28px rgba(80, 50, 20, 0.22);
+    transform: rotate(-0.6deg);
+}
+.hero-content::before, .polaroid::before {
+    content: ''; position: absolute; top: -13px; left: 50%; width: 110px; height: 26px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: var(--tape); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+@media (max-width: 600px) {
+    .hero { padding: 3rem 1rem 6rem; }
+    .hero-content { padding: 2rem 1.25rem 1.5rem; }
+}
+
+/* Real flyer photos pinned on either side of the hero (wide screens) */
+.hero-board { display: flex; align-items: center; justify-content: center; gap: 2.5rem; }
+.pinned {
+    position: relative; flex: 0 0 230px; padding: 8px 8px 22px; background: #fff;
+    box-shadow: 0 10px 24px rgba(80, 50, 20, 0.28);
+}
+.pinned img { display: block; width: 100%; height: auto; }
+.pinned::before {
+    content: ''; position: absolute; top: -7px; left: 50%; width: 16px; height: 16px; margin-left: -8px;
+    border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a80, var(--crayon-red) 60%, #a52a24);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+.pinned-left { transform: rotate(-5deg); order: -1; }
+.pinned-right { transform: rotate(4deg); order: 2; }
+@media (max-width: 1080px) { .pinned { display: none; } }
+
+/* The water under the boat: the bar below the hero */
+.social-proof-bar { background: #CFE6FA; }
+
+/* Section titles get a pink marker squiggle */
+h2::after {
+    content: ''; display: block; width: 140px; height: 12px; margin: 0.35rem auto 0;
+    background: url('images/art/squiggle.svg') center / contain no-repeat;
+}
+.policy-card h2::after { display: none; }
+
+/* Friendship stories: notes taped to the board */
+.story-card { position: relative; border-radius: 4px; box-shadow: 0 8px 20px rgba(80, 50, 20, 0.12); }
+.story-card::before {
+    content: ''; position: absolute; top: -12px; left: 50%; width: 90px; height: 24px;
+    transform: translateX(-50%) rotate(2deg); background: var(--tape); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.story-card:nth-child(odd) { transform: rotate(-1deg); }
+.story-card:nth-child(even) { transform: rotate(1.2deg); }
+.story-card blockquote { border-left-color: var(--crayon-pink); }
+
+/* Where It Started */
+.story-section { background: var(--white); }
+.story-layout { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 3.5rem; align-items: center; }
+.polaroid {
+    position: relative; margin: 0; padding: 12px 12px 0; background: #fff; transform: rotate(-2.5deg);
+    box-shadow: 0 14px 30px rgba(80, 50, 20, 0.22);
+}
+.polaroid img { display: block; width: 100%; height: auto; }
+.polaroid figcaption {
+    font-family: var(--button-font); font-size: 1.25rem; color: var(--berkeley-blue);
+    text-align: center; padding: 0.6rem 0 0.8rem;
+}
+.story-text h2 { text-align: left; margin-bottom: 1.5rem; }
+.story-text h2::after { margin-left: 0; }
+.story-text p { font-size: 1.1rem; margin-bottom: 1rem; }
+.signature { font-family: var(--button-font); font-size: 1.6rem; color: var(--crayon-pink); }
+.signature::before { content: '\2014\00a0'; }
+@media (max-width: 768px) {
+    .story-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .polaroid { max-width: 380px; margin: 0 auto; }
+}
+
+/* Companion cards tilt a hair when you hover, like picking one off the board */
+.companion-card:hover { transform: translateY(-5px) rotate(-0.6deg); }
+
+/* Footer: back on the cardboard, with the sailboat */
+.main-footer {
+    position: relative;
+    background: var(--kraft);
+    padding-top: 3.5rem;
+}
+.main-footer::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 26px;
+    background: url('images/art/waves.svg') 0 0 / 384px 26px repeat-x;
+}
+.footer-mark { display: block; width: 56px; height: auto; margin: 0 auto 0.5rem; }
+.thanks-mark { display: block; width: 96px; height: auto; margin: 0 auto 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::after { animation: none; }
+    .logo:hover .logo-mark { transform: none; }
 }

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cal Boy Friend - Platonic Hangouts in the Bay</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
@@ -21,7 +22,7 @@
     <div class="container">
       
       <div class="logo-area">
-        <div class="logo">Cal Boy Friend</div>
+        <div class="logo"><img src="images/art/sailboat.svg" alt="" class="logo-mark" width="40" height="39"><span>Cal Boy Friend</span></div>
         <div class="social-icons">
             <a href="tel:914-658-4007" class="btn icon-btn">
                 <i class="fas fa-phone"></i>
@@ -56,7 +57,13 @@
       </nav>
     </div>
   </header>
-  <section class="hero">
+  <section class="hero hero-board">
+    <figure class="pinned pinned-left" aria-hidden="true">
+      <img src="images/art/rainbow-flyer.jpg" alt="" width="900" height="796">
+    </figure>
+    <figure class="pinned pinned-right" aria-hidden="true">
+      <img src="images/art/sailboat-flyer.jpg" alt="" width="900" height="721">
+    </figure>
     <div class="hero-content">
       <h1>Break Out of the Berkeley Bubble.</h1>
       <p>A student-run startup connecting Cal students for fun, platonic hangouts. Step outside your social circle and explore campus with a new friend.</p>
@@ -177,6 +184,22 @@
             </div>
         </div>
     </section>
+    <section id="our-story" class="story-section">
+        <div class="container story-layout">
+            <figure class="polaroid">
+                <img src="images/art/flyers-table.jpg" width="900" height="892" loading="lazy"
+                     alt="The original hand-drawn Rent a Cal Boy Friend signs on cardboard and paper bags, with Crayola markers scattered on the table">
+                <figcaption>The original signs. Yes, those are Crayola.</figcaption>
+            </figure>
+            <div class="story-text">
+                <h2>Where It Started</h2>
+                <p>Swarms of people walk through Sather Gate every day. So I grabbed some markers, drew a few signs on cardboard and printer paper, and pinned them to the ad boards by the gate. In a sea of printed flyers, mine stood out.</p>
+                <p>The calls started coming in, and I just rolled with it. We went hiking, grabbed dinner, walked around and talked. Every single person said it was the highlight of their night.</p>
+                <p class="signature">Billy, founder</p>
+            </div>
+        </div>
+    </section>
+
     <section id="services">
       <div class="container">
         <h2>Need a Friend For...</h2>
@@ -351,6 +374,7 @@
     </section>
   </main>
   <footer class="main-footer">
+    <img src="images/art/sailboat.svg" alt="" class="footer-mark" width="56" height="54">
     <div class="container">
       <p>&copy; 2026 Cal Boy Friend · Platonic hangouts for Bay Area college students</p>
       <p class="footer-links"><a href="safety.html">Safety &amp; Policies</a> · <a href="apply.html">Become a Companion</a></p>
