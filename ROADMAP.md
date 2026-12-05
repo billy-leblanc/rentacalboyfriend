@@ -45,6 +45,15 @@ Boy Friends:
 - [ ] **Tip handles on the profile** (Venmo/Cash App) so tips don't need a conversation.
 - [ ] **Edit your profile by texting Billy** until there's a dashboard.
 
+## Phone app (almost every visitor is on a phone)
+
+- [x] **App mode on phones** (Dec 4): bottom tab bar (Home, Boys, Chat, Play, Book), one short
+      screen per tab, Tinder-style swipe deck, chat unread badge, daily streak, tap sounds/haptics.
+- [x] **Installable:** "Add to Home Screen" opens full-screen with the sailboat icon.
+- [ ] Show an "Add Cal Boy Friend to your Home Screen" tip to iPhone visitors on their 2nd visit.
+- [ ] Real App Store / Play Store app: wrap this site with Capacitor (fastest) or rebuild in
+      React Native/Expo once there are real users. Push notifications for chat replies and bookings.
+
 ## Later
 
 - [ ] Stripe Connect: all payments through the site with an automatic split.

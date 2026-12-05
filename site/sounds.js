@@ -76,6 +76,11 @@ window.Sounds = (function () {
   }
 
   // Ta-da: a quick sparkly run up two octaves and a final shimmer.
+  // Tick: a tiny soft pop for tab taps and passing on a card.
+  SOUNDS.tick = function (ac) {
+    bell(ac, note(19), ac.currentTime + 0.005, 0.12, 0.35);
+  };
+
   // Bonk: a sad little slide down, for "nice try bozo".
   SOUNDS.bonk = function (ac) {
     const t = ac.currentTime + 0.01;

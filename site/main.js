@@ -116,6 +116,7 @@ async function fetchReviews() {
     }
     reviewsContainer.replaceChildren(...chatMessages.map(r => messageFor(r, false)));
     scrollChatToBottom();
+    document.dispatchEvent(new CustomEvent('chat:loaded', { detail: chatMessages }));
   } catch (error) {
     console.error('Error loading the chat:', error);
     setStatus("Couldn't load the chat right now. Try refreshing in a minute.");
@@ -581,7 +582,9 @@ initializeUser();
         const opt = [...companionSelect.options].find(o => o.dataset.id === c.id);
         if (opt) companionSelect.value = opt.value;
         if (dialog.open) dialog.close();
-        document.getElementById('consultation').scrollIntoView({ behavior: 'smooth' });
+        // On phones the site is a tabbed app (mobile.js): jump to the Book tab instead of scrolling.
+        if (window.CBFApp && window.CBFApp.isOn()) window.CBFApp.show('book', { push: true });
+        else document.getElementById('consultation').scrollIntoView({ behavior: 'smooth' });
     }
 
     function openProfile(c) {
@@ -639,6 +642,8 @@ initializeUser();
             (!eyes || c.eyes === eyes));
         grid.replaceChildren(...shown.map(card));
         empty.hidden = shown.length > 0;
+        current = shown;
+        document.dispatchEvent(new CustomEvent('companions:update', { detail: shown }));
         count.textContent = (h || hair || eyes)
             ? `Showing ${shown.length} of ${all.length} companions`
             : `${all.length} companions`;
@@ -647,6 +652,10 @@ initializeUser();
         heightSelect.value = hairSelect.value = eyesSelect.value = '';
         render();
     }
+
+    let current = all;
+    // Used by the mobile swipe deck (mobile.js).
+    window.CBFCompanions = { list: () => current, openProfile, book: bookCompanion, avatar, traits, formatHeight };
 
     [heightSelect, hairSelect, eyesSelect].forEach(s => s.addEventListener('change', render));
     document.getElementById('filter-clear').addEventListener('click', clearFilters);

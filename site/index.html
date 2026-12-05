@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#D9BC92">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cal Boy Friend">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/art/app-icon-180.png">
   <title>Cal Boy Friend - Platonic Hangouts in the Bay</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -34,6 +41,10 @@
       </div>
       
       <div class="game-counters">
+          <div id="streak-chip" class="pollen-counter streak-chip" title="Day streak: come back tomorrow to keep it going" hidden>
+            <span id="streak-count">1</span>
+            <span class="pollen-icon" aria-hidden="true">🔥</span>
+          </div>
           <div id="pollen-counter-container" class="pollen-counter">
             <span id="pollen-count">0</span>
             <span class="pollen-icon">🌸</span>
@@ -57,7 +68,7 @@
       </nav>
     </div>
   </header>
-  <section class="hero hero-board">
+  <section class="hero hero-board" data-tab="home">
     <figure class="pinned pinned-left" aria-hidden="true">
       <img src="images/art/rainbow-flyer.jpg" alt="" width="900" height="796">
     </figure>
@@ -73,7 +84,7 @@
       </div>
     </div>
   </section>
-  <section class="social-proof-bar">
+  <section class="social-proof-bar" data-tab="home">
       <div class="container">
           <span>For Cal Students, By Cal Students</span>
           <i class="fas fa-heart"></i>
@@ -83,7 +94,7 @@
       </div>
   </section>
   <main>
-    <section id="companions">
+    <section id="companions" data-tab="boys">
         <div class="container">
             <h2>Meet the Companions</h2>
             <p class="section-intro">Every companion is a verified 18+ student who sets their own rate and decides which hangouts they say yes to.</p>
@@ -111,6 +122,16 @@
             <p id="filter-count" class="filter-count" aria-live="polite"></p>
 
             <div id="companion-grid" class="companion-grid"></div>
+
+            <div class="swipe-area app-only">
+                <div id="swipe-deck" class="swipe-deck" aria-live="polite"></div>
+                <div class="swipe-actions">
+                    <button type="button" class="swipe-btn swipe-pass" id="swipe-pass" aria-label="Pass"><span aria-hidden="true">✕</span></button>
+                    <button type="button" class="swipe-btn swipe-info" id="swipe-info" aria-label="See full profile"><span aria-hidden="true">i</span></button>
+                    <button type="button" class="swipe-btn swipe-like" id="swipe-like" aria-label="Book this Boy Friend"><span aria-hidden="true">♥</span></button>
+                </div>
+                <p class="swipe-hint">Swipe right to book · left to pass · tap for more</p>
+            </div>
             <div id="companion-empty" class="companion-empty" hidden>
                 <p>No companions match those filters yet.</p>
                 <button type="button" class="btn btn-small" data-clear-filters>Clear filters</button>
@@ -145,7 +166,7 @@
             </div>
         </div>
     </dialog>
-    <section id="friendship-stories" class="friendship-stories-section">
+    <section id="friendship-stories" class="friendship-stories-section" data-tab="home">
         <div class="container">
             <h2>Heard on Campus</h2>
             <div class="stories-grid">
@@ -165,7 +186,7 @@
         </div>
     </section>
 
-    <section id="how-it-works" class="safety-section">
+    <section id="how-it-works" class="safety-section" data-tab="home">
         <div class="container">
             <h2>How It Works</h2>
             <div class="process-grid">
@@ -187,7 +208,7 @@
             </div>
         </div>
     </section>
-    <section id="our-story" class="story-section">
+    <section id="our-story" class="story-section" data-tab="home">
         <div class="container story-layout">
             <figure class="polaroid">
                 <img src="images/art/flyers-table.jpg" width="900" height="892" loading="lazy"
@@ -203,7 +224,7 @@
         </div>
     </section>
 
-    <section id="services">
+    <section id="services" data-tab="play">
       <div class="container">
         <h2>Need a Friend For...</h2>
         <div class="services-grid">
@@ -212,7 +233,7 @@
         </div>
       </div>
     </section>
-    <section id="idea-generator" class="idea-generator-section">
+    <section id="idea-generator" class="idea-generator-section" data-tab="play">
         <div class="container">
             <h2>Need an Idea for Our Hangout?</h2>
             <p>Click the button for a random, fun, Berkeley-themed idea!</p>
@@ -228,7 +249,7 @@
             </div>
         </div>
     </section>
-    <section id="quiz-section" class="quiz-section">
+    <section id="quiz-section" class="quiz-section" data-tab="play">
         <div class="container">
             <h2>What's Your Perfect Berkeley Hangout?</h2>
             <div id="quiz-container">
@@ -255,7 +276,7 @@
                 </div>
         </div>
     </section>
-    <section class="pilot-program-cta">
+    <section class="pilot-program-cta" data-tab="book">
         <div class="container">
             <h2>Pilot Program</h2>
             <p>A flat <strong>$5 booking fee</strong> locks in your hangout once your companion confirms. Companions keep <strong>100% of their rate and tips</strong>, which you pay them directly. You also cover activity costs like coffee, food, or tickets.</p>
@@ -263,7 +284,7 @@
         </div>
     </section>
     
-    <section id="consultation" class="idea-generator-section">
+    <section id="consultation" class="idea-generator-section" data-tab="book">
         <div class="container">
             <form name="consultation-form" id="booking-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thank-you.html">
                 <input type="hidden" name="form-name" value="consultation-form" />
@@ -349,7 +370,7 @@
         </div>
     </section>
 
-    <section id="reviews">
+    <section id="reviews" data-tab="chat">
       <div class="container">
         <h2>The Group Chat</h2>
         <p class="section-intro">Rate your hangout, say hi, or say something nice. It posts right away.</p>
@@ -396,7 +417,7 @@
       </div>
     </section>
   </main>
-  <footer class="main-footer">
+  <footer class="main-footer" data-tab="home">
     <img src="images/art/sailboat.svg" alt="" class="footer-mark" width="56" height="54">
     <div class="container">
       <p>&copy; 2026 Cal Boy Friend · Platonic hangouts for Bay Area college students</p>
@@ -405,9 +426,19 @@
     </div>
   </footer>
 
+  <nav class="tabbar" aria-label="Sections">
+    <a href="#home" class="tab" data-tab-link="home"><img src="images/art/sailboat.svg" alt="" class="tab-icon tab-icon-img" width="28" height="27"><span>Home</span></a>
+    <a href="#boys" class="tab" data-tab-link="boys"><span class="tab-icon" aria-hidden="true">💘</span><span>Boys</span></a>
+    <a href="#chat" class="tab" data-tab-link="chat"><span class="tab-icon" aria-hidden="true">💬</span><span>Chat</span><span id="chat-badge" class="tab-badge" hidden></span></a>
+    <a href="#play" class="tab" data-tab-link="play"><span class="tab-icon" aria-hidden="true">🎲</span><span>Play</span></a>
+    <a href="#book" class="tab" data-tab-link="book"><span class="tab-icon" aria-hidden="true">📅</span><span>Book</span></a>
+  </nav>
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" hidden></div>
+
   <script src="companions.js"></script>
   <script src="form-utils.js"></script>
   <script src="sounds.js"></script>
   <script src="main.js"></script>
+  <script src="mobile.js"></script>
 </body>
 </html>
