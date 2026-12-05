@@ -789,7 +789,13 @@ form button {
 }
 .pinned-left { transform: rotate(-5deg); order: -1; }
 .pinned-right { transform: rotate(4deg); order: 2; }
-@media (max-width: 1080px) { .pinned { display: none; } }
+@media (max-width: 1080px) {
+    .hero-board { flex-wrap: wrap; gap: 1.5rem 1rem; }
+    .hero-board .hero-content { flex: 1 1 100%; order: 0; }
+    .pinned { order: 1; flex: 0 1 42%; max-width: 240px; padding: 6px 6px 16px; }
+    .pinned-left { transform: rotate(-4deg); }
+    .pinned-right { transform: rotate(3.5deg); margin-top: 10px; }
+}
 
 /* The water under the boat: the bar below the hero */
 .social-proof-bar { background: #CFE6FA; }
@@ -1092,20 +1098,23 @@ body.app-mode .hero-actions { gap: 0.5rem; }
 body.app-mode .hero-actions .btn { font-size: 1.25rem; padding: 6px 18px; }
 body.app-mode .social-proof-bar { padding: 0.6rem 0; }
 body.app-mode .social-proof-bar .container {
-    flex-direction: row; justify-content: flex-start; gap: 0.75rem;
-    overflow-x: auto; white-space: nowrap; font-size: 0.85rem; scrollbar-width: none;
+    flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.2rem 0.6rem;
+    font-size: 0.85rem; line-height: 1.4; text-align: center;
 }
-body.app-mode .social-proof-bar .container::-webkit-scrollbar { display: none; }
 body.app-mode .stories-grid, body.app-mode .process-grid, body.app-mode .services-grid {
-    display: grid; grid-auto-flow: column; grid-auto-columns: 82%; grid-template-columns: none;
-    gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; max-width: none;
-    padding: 14px 1rem 10px; margin: 0 -1rem; scrollbar-width: none;
+    grid-template-columns: 1fr; gap: 0.9rem; max-width: none;
 }
-body.app-mode .stories-grid::-webkit-scrollbar, body.app-mode .process-grid::-webkit-scrollbar,
-body.app-mode .services-grid::-webkit-scrollbar { display: none; }
-body.app-mode .story-card, body.app-mode .process-step, body.app-mode .service-card { scroll-snap-align: center; padding: 1.25rem; }
-body.app-mode .process-step i, body.app-mode .service-card i { font-size: 1.8rem; margin-bottom: 0.4rem; }
-body.app-mode .process-step h3, body.app-mode .service-card h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+body.app-mode .story-card { padding: 1rem 1.1rem; }
+body.app-mode .story-card blockquote { font-size: 1.02rem; }
+body.app-mode .story-card figcaption { margin-top: 0.4rem; font-size: 1.05rem; }
+/* How it works: icon on the left, text on the right, so each step is one short row */
+body.app-mode .process-step, body.app-mode .service-card {
+    display: grid; grid-template-columns: 2.4rem 1fr; column-gap: 0.75rem; align-items: start;
+    text-align: left; padding: 1rem;
+}
+body.app-mode .process-step i, body.app-mode .service-card i { grid-row: span 2; font-size: 1.7rem; margin: 0.2rem 0 0; text-align: center; }
+body.app-mode .process-step h3, body.app-mode .service-card h3 { font-size: 1.3rem; margin: 0 0 0.15rem; }
+body.app-mode .process-step p, body.app-mode .service-card p { font-size: 0.95rem; margin: 0; }
 body.app-mode .story-layout { gap: 1.5rem; }
 body.app-mode .polaroid { max-width: 300px; }
 body.app-mode .story-text p { font-size: 1rem; }
