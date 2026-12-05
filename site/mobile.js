@@ -1,14 +1,14 @@
 /*
  * Phone app mode. Most visitors are on a phone, so on small screens the homepage becomes a
- * tabbed app: Home, Boys (vision board), Chat, Play, Book. Desktop keeps the full page.
+ * tabbed app: Home, Boys (vision board), Chat, Book. Desktop keeps the full page.
  * Without JavaScript, phones simply get the full page too.
  */
 (function () {
-  const TABS = ['home', 'boys', 'chat', 'play', 'book'];
+  const TABS = ['home', 'boys', 'chat', 'book'];
   // Old in-page links (#companions, #consultation, ...) open the matching tab.
   const ALIAS = {
-    companions: 'boys', consultation: 'book', reviews: 'chat', 'idea-generator': 'play',
-    'quiz-section': 'play', 'how-it-works': 'home', 'our-story': 'home',
+    companions: 'boys', consultation: 'book', reviews: 'chat', 'idea-generator': 'home',
+    'quiz-section': 'home', play: 'home', 'how-it-works': 'home', 'our-story': 'home',
     'friendship-stories': 'home'
   };
   const body = document.body;

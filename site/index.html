@@ -57,7 +57,13 @@
       <img src="images/art/sailboat-flyer.jpg" alt="" width="900" height="721">
     </figure>
     <div class="hero-content">
-      <h1>Rent a Boy Friend for the day.</h1>
+      <div class="idea-scene hero-scene" id="hero-scene">
+        <div class="scene-decor" aria-hidden="true">
+          <span class="cloud cloud-1"></span><span class="cloud cloud-2"></span><span class="cloud cloud-3"></span>
+          <span class="bird bird-1"></span><span class="bird bird-2"></span><span class="bird bird-3"></span>
+        </div>
+        <h1 id="hero-title" class="idea-output-box">Rent a Boy Friend for the day.</h1>
+      </div>
       <p>Fun, verified, always platonic. Cal &amp; Stanford students only.</p>
       <div class="hero-actions">
         <a href="#companions" class="btn">Browse Companions</a>
@@ -193,49 +199,6 @@
         </div>
     </section>
 
-    <section id="idea-generator" class="idea-generator-section" data-tab="play">
-        <div class="container">
-            <h2>Need an Idea for Our Hangout?</h2>
-            <p>Click the button for a random, fun, Berkeley-themed idea!</p>
-            <button id="idea-button" class="btn">Generate a Fun Idea!</button>
-            <div class="idea-scene">
-                <div class="scene-decor" aria-hidden="true">
-                    <span class="cloud cloud-1"></span><span class="cloud cloud-2"></span><span class="cloud cloud-3"></span>
-                    <span class="bird bird-1"></span><span class="bird bird-2"></span><span class="bird bird-3"></span>
-                </div>
-                <div id="idea-output" class="idea-output-box" aria-live="polite">
-                    <p>Your next adventure awaits...</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section id="quiz-section" class="quiz-section" data-tab="play">
-        <div class="container">
-            <h2>What's Your Perfect Berkeley Hangout?</h2>
-            <div id="quiz-container">
-                <div class="quiz-question" id="question1">
-                    <h3>What's your ideal vibe?</h3>
-                    <button class="quiz-option" data-score="A">Chill & Relaxed</button>
-                    <button class="quiz-option" data-score="B">Adventurous & Outdoorsy</button>
-                    <button class="quiz-option" data-score="C">Intellectual & Artsy</button>
-                </div>
-                <div class="quiz-question" id="question2" style="display: none;">
-                    <h3>Pick a snack:</h3>
-                    <button class="quiz-option" data-score="A">Pastries & Coffee</button>
-                    <button class="quiz-option" data-score="B">Something from Berkeley Bowl</button>
-                    <button class="quiz-option" data-score="C">Boba Tea</button>
-                </div>
-                <div class="quiz-question" id="question3" style="display: none;">
-                    <h3>What's your favorite time of day?</h3>
-                    <button class="quiz-option" data-score="C">Morning Light</button>
-                    <button class="quiz-option" data-score="A">Lazy Afternoon</button>
-                    <button class="quiz-option" data-score="B">Golden Hour Sunset</button>
-                </div>
-            </div>
-            <div id="quiz-results" class="quiz-results-box" style="display: none;">
-                </div>
-        </div>
-    </section>
     
     <section id="consultation" class="idea-generator-section" data-tab="book">
         <div class="container">
@@ -383,7 +346,6 @@
     <a href="#home" class="tab" data-tab-link="home"><img src="images/art/sailboat.svg" alt="" class="tab-icon tab-icon-img" width="28" height="27"><span>Home</span></a>
     <a href="#boys" class="tab" data-tab-link="boys"><span class="tab-icon" aria-hidden="true">💘</span><span>Boys</span></a>
     <a href="#chat" class="tab" data-tab-link="chat"><span class="tab-icon" aria-hidden="true">💬</span><span>Chat</span><span id="chat-badge" class="tab-badge" hidden></span></a>
-    <a href="#play" class="tab" data-tab-link="play"><span class="tab-icon" aria-hidden="true">🎲</span><span>Play</span></a>
     <a href="#book" class="tab" data-tab-link="book"><span class="tab-icon" aria-hidden="true">📅</span><span>Book</span></a>
   </nav>
   <div id="app-toast" class="app-toast" role="status" aria-live="polite" hidden></div>

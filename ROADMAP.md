@@ -22,6 +22,8 @@ Decisions for Billy (see the experience audit in chat, Dec 5):
 - [x] Nice-message popups slowed down (first after 90s, then every 3 min).
 - [x] Cut "Need a Friend For..." cards (now occasion chips in the booking form), Pilot Program block
       (now one fee line at the top of Book), and the light-blue social-proof strip.
+- [x] Play tab removed (idea generator + quiz). The pixel sky moved to Home with the wavy
+      "Rent a Boy Friend for the day." headline; tap the sky fast for the Twinkle Twinkle easter egg.
 - [ ] Booking flow: school from email, student ID only the first time. (Occasion chips done.)
 
 - [ ] Check iPhone vibration on Billy's phone (uses the iOS 18 switch-haptic trick; older iOS

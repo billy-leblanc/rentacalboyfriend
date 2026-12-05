@@ -244,15 +244,13 @@ if (chatForm) {
   });
 }
 
-const ideaButton = document.getElementById('idea-button');
-const ideaOutput = document.getElementById('idea-output');
-const dateIdeas = ["Climb to the top of the Campanile for a panoramic view.", "Have a classic picnic on Memorial Glade.", "Hike up to the Big C at sunset.", "Explore all the unique snacks at Berkeley Bowl.", "Catch a show at the Greek Theatre.", "Try bouldering at Mosaic Climbing.", "Go for a scenic walk through the Fire Trails.", "Find a new favorite book at Moe's Books.", "Grab a coffee at Caffe Strada and people-watch."];
+// ---------- Home: the headline ripples over the pixel sky ----------
 // Renders text as letters that ripple like a traveling sine wave.
 // Screen readers get the plain sentence; the animated letters are hidden from them.
 const WAVE_STEP = 0.06; // seconds of phase offset between neighboring letters
 function renderWave(container, text) {
-    const p = document.createElement('p');
-    p.className = 'wave-text';
+    const wrap = document.createElement('span');
+    wrap.className = 'wave-text';
     const readable = document.createElement('span');
     readable.className = 'sr-only';
     readable.textContent = text;
@@ -276,78 +274,33 @@ function renderWave(container, text) {
         i++; // account for the space
         visual.appendChild(wordSpan);
     });
-    p.append(readable, visual);
-    container.replaceChildren(p);
+    wrap.append(readable, visual);
+    container.replaceChildren(wrap);
 }
 
-renderWave(ideaOutput, 'Your next adventure awaits...');
+const heroTitle = document.getElementById('hero-title');
+const heroScene = document.getElementById('hero-scene');
+if (heroTitle) renderWave(heroTitle, heroTitle.textContent.trim());
 
-// Easter egg: click fast and the button starts playing "Twinkle Twinkle Little Star",
-// one note per click. Finish the whole song for a surprise.
-const SONG_START_GAP = 450;  // ms between clicks that counts as spam-clicking
+// Easter egg: tap the sky fast and it plays "Twinkle Twinkle Little Star", one note per tap.
+// Finish the whole song for a surprise.
+const SONG_START_GAP = 450;  // ms between taps that counts as spam-tapping
 const SONG_KEEP_GAP = 1500;  // once playing, pauses shorter than this keep the song going
-let lastIdea = -1;
-let lastClickAt = 0;
+let lastTapAt = 0;
 let songMode = false;
-ideaButton.addEventListener('click', () => {
+heroScene?.addEventListener('click', () => {
     const now = performance.now();
-    const gap = now - lastClickAt;
-    lastClickAt = now;
+    const gap = now - lastTapAt;
+    lastTapAt = now;
     if (gap > SONG_KEEP_GAP) { songMode = false; Sounds.resetSong(); }
     if (gap < SONG_START_GAP) songMode = true;
-
-    if (songMode) {
-        const finished = Sounds.songStep();
-        if (finished) {
-            songMode = false;
-            Sounds.play('finale');
-            for (let i = 0; i < 40; i++) setTimeout(createHeart, i * 40);
-            renderWave(ideaOutput, '🎵 You played Twinkle Twinkle Little Star! 🎵');
-            return;
-        }
-    } else {
-        Sounds.play('twinkle');
-    }
-
-    let next;
-    do { next = Math.floor(Math.random() * dateIdeas.length); } while (next === lastIdea && dateIdeas.length > 1);
-    lastIdea = next;
-    renderWave(ideaOutput, dateIdeas[next]);
-});
-
-const quizContainer = document.getElementById('quiz-container');
-const quizResults = document.getElementById('quiz-results');
-const questions = document.querySelectorAll('.quiz-question');
-let currentQuestion = 0;
-let scores = { A: 0, B: 0, C: 0 };
-quizContainer.addEventListener('click', (e) => {
-    if (e.target.classList.contains('quiz-option')) {
-        const score = e.target.dataset.score;
-        scores[score]++;
-        questions[currentQuestion].style.display = 'none';
-        currentQuestion++;
-        if (currentQuestion < questions.length) {
-            questions[currentQuestion].style.display = 'block';
-        } else {
-            showResults();
-        }
+    if (!songMode) { Sounds.play('twinkle'); return; }
+    if (Sounds.songStep()) {
+        songMode = false;
+        Sounds.play('finale');
+        for (let i = 0; i < 40; i++) setTimeout(createHeart, i * 40);
     }
 });
-function showResults() {
-    let resultType = 'A'; 
-    if (scores.B > scores.A && scores.B > scores.C) resultType = 'B';
-    if (scores.C > scores.A && scores.C > scores.B) resultType = 'C';
-    let resultHTML = '';
-    if (resultType === 'A') {
-        resultHTML = `<h3>Your Perfect Hangout: The Professional Chiller</h3><p>Your ideal hangout involves maximum comfort and zero stress. We're talking about finding the perfect pastry at a local cafe and then sitting on a bench for an hour, rating every dog that walks by. It's a tough job, but someone's gotta do it.</p>`;
-    } else if (resultType === 'B') {
-        resultHTML = `<h3>Your Perfect Hangout: The "Did You Bring Snacks?" Adventurer</h3><p>You need to be moving! Your perfect hangout is a hike up the Fire Trails where we can pretend we're training for a marathon, followed by a trip to Berkeley Bowl to undo all our hard work. It's called balance.</p>`;
-    } else {
-        resultHTML = `<h3>Your Perfect Hangout: The "Actually..." Intellectual</h3><p>Your brain is your favorite muscle. The perfect hangout for you is getting lost in Moe's Books, followed by a trip to the art museum where we can thoughtfully stare at a blank canvas and say things like, "fascinating."</p>`;
-    }
-    quizResults.innerHTML = resultHTML;
-    quizResults.style.display = 'block';
-}
 
 const logo = document.querySelector('.logo');
 logo.addEventListener('click', () => {

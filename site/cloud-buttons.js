@@ -1,7 +1,7 @@
 // Gives each button the doodle cloud that fits its shape: short, medium, or long.
 // (A cloud stretched to the wrong width looks squished.)
 (function () {
-  const SELECTOR = '.btn:not(.icon-btn), .quiz-option';
+  const SELECTOR = '.btn:not(.icon-btn)';
   function fit(button) {
     const { width, height } = button.getBoundingClientRect();
     if (!width || !height) return; // hidden right now; refit when it shows

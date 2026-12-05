@@ -265,7 +265,6 @@ a { color: var(--girly-pink-darker); }
 .idea-generator-section {
     background-color: var(--white);
 }
-#idea-generator.idea-generator-section { background-color: var(--stone); }
 .idea-generator-section h2 {
     font-size: 2.8rem;
     font-family: var(--heading-font);
@@ -276,14 +275,6 @@ a { color: var(--girly-pink-darker); }
     font-family: var(--heading-font);
     font-size: 1.3rem;
     color: #555;
-}
-#idea-button {
-    animation: bounce 2s infinite;
-}
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-10px); }
-    60% { transform: translateY(-5px); }
 }
 .idea-scene {
     position: relative; overflow: hidden;
@@ -335,36 +326,6 @@ a { color: var(--girly-pink-darker); }
     .bird-1 { left: 20%; } .bird-2 { left: 26%; } .bird-3 { left: 70%; }
 }
 
-.quiz-section { background-color: var(--stone); }
-.quiz-question { text-align: center; }
-.quiz-question h3 { font-size: 1.8rem; }
-.quiz-option {
-    display: block;
-    width: 100%;
-    max-width: 400px;
-    margin: 1rem auto;
-    background: var(--white);
-    color: var(--girly-pink);
-    font-family: var(--button-font);
-    font-size: 1.5rem;
-    padding: 8px 25px;
-    border-radius: 50px;
-    border: 3px solid var(--girly-pink);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-.quiz-option:hover {
-    background: var(--girly-pink);
-    color: var(--white);
-}
-.quiz-results-box {
-    text-align: center;
-    background: var(--sky);
-    padding: 2rem;
-    border-radius: 15px;
-}
-.quiz-results-box h3 { font-size: 2rem; }
-.quiz-results-box p { font-size: 1.2rem; }
 
 
 #consultation {
@@ -520,7 +481,7 @@ body.app-mode .bee { font-size: 1.4rem; }
 }
 @media(max-width: 768px) {
     h1 { font-size: 2.5rem; }
-        
+    
     .dialog-body { grid-template-columns: 1fr; }
     .dialog-avatar { min-height: 0; aspect-ratio: 4 / 3; }
     .dialog-info { padding: 1.5rem; }
@@ -622,7 +583,7 @@ body.app-mode .bee { font-size: 1.4rem; }
 .chip-option input:focus-visible + span { outline: 3px solid var(--berkeley-blue); outline-offset: 2px; }
 #rate-options .chip-option span { min-width: 84px; text-align: center; font-family: var(--heading-font); }
 
-/* ---------- Idea generator: wave text ---------- */
+/* ---------- Wave text (the Home headline) ---------- */
 .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
@@ -661,7 +622,7 @@ body.app-mode .bee { font-size: 1.4rem; }
 .logo:hover .logo-mark { transform: rotate(-8deg) translateY(-2px); }
 
 /* Buttons look hand-drawn, like a marker outline */
-.btn, .quiz-option { border-radius: var(--wobble); }
+.btn { border-radius: var(--wobble); }
 .icon-btn { border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%; }
 
 /* Hero: the cardboard ad board at Sather Gate */
@@ -720,7 +681,6 @@ body.app-mode .bee { font-size: 1.4rem; }
     .pinned-right { transform: rotate(3.5deg); margin-top: 10px; }
 }
 
-/* The water under the boat: the bar below the hero */
 
 /* Section titles get a pink marker squiggle */
 h2::after {
@@ -957,7 +917,6 @@ body.app-mode .section-intro { font-size: 0.98rem; margin-bottom: 1rem; }
 body.app-mode[data-tab="home"] [data-tab]:not([data-tab="home"]),
 body.app-mode[data-tab="boys"] [data-tab]:not([data-tab="boys"]),
 body.app-mode[data-tab="chat"] [data-tab]:not([data-tab="chat"]),
-body.app-mode[data-tab="play"] [data-tab]:not([data-tab="play"]),
 body.app-mode[data-tab="book"] [data-tab]:not([data-tab="book"]) { display: none !important; }
 
 /* Compact header: just the logo, centered */
@@ -1020,11 +979,21 @@ body.app-mode .hero-content {
 body.app-mode .hero-content p { font-size: 1rem; margin: 0.6rem auto 1.1rem; }
 body.app-mode .hero-actions { gap: 0.5rem; }
 body.app-mode .hero-actions .btn { font-size: 1.3rem; padding: 0.8em 1.6em 0.85em; }
-body.app-mode body.app-mode body.app-mode .stories-grid, body.app-mode .process-grid, body.app-mode body.app-mode .story-card { padding: 1rem 1.1rem; }
+body.app-mode .stories-grid, body.app-mode .process-grid {
+    grid-template-columns: 1fr; gap: 0.9rem; max-width: none;
+}
+body.app-mode .story-card { padding: 1rem 1.1rem; }
 body.app-mode .story-card blockquote { font-size: 1.02rem; }
 body.app-mode .story-card figcaption { margin-top: 0.4rem; font-size: 1.05rem; }
 /* How it works: icon on the left, text on the right, so each step is one short row */
-body.app-mode .process-step, body.app-mode body.app-mode .process-step i, body.app-mode body.app-mode .process-step h3, body.app-mode body.app-mode .process-step p, body.app-mode body.app-mode .story-layout { gap: 1.5rem; }
+body.app-mode .process-step {
+    display: grid; grid-template-columns: 2.4rem 1fr; column-gap: 0.75rem; align-items: start;
+    text-align: left; padding: 1rem;
+}
+body.app-mode .process-step i { grid-row: span 2; font-size: 1.7rem; margin: 0.2rem 0 0; text-align: center; }
+body.app-mode .process-step h3 { font-size: 1.3rem; margin: 0 0 0.15rem; }
+body.app-mode .process-step p { font-size: 0.95rem; margin: 0; }
+body.app-mode .story-layout { gap: 1.5rem; }
 body.app-mode .polaroid { max-width: 300px; }
 body.app-mode .story-text p { font-size: 1rem; }
 body.app-mode .main-footer { padding: 2.75rem 1rem 1.5rem; }
@@ -1142,15 +1111,12 @@ body.app-mode .chat-log { height: calc(100dvh - 345px - env(safe-area-inset-bott
 body.app-mode .composer-bottom textarea { font-size: 16px; } /* 16px stops iPhone from zooming in */
 body.app-mode .composer-top input[type="text"] { font-size: 16px; }
 
-/* ---------- Play ---------- */
+/* ---------- Booking form section ---------- */
 body.app-mode .idea-generator-section h2 { font-size: 1.75rem; }
 body.app-mode .idea-generator-section p { font-size: 1.05rem; }
-body.app-mode .idea-scene { min-height: 200px; margin-top: 1.25rem; }
-body.app-mode .quiz-question h3 { font-size: 1.4rem; }
-body.app-mode .quiz-option { font-size: 1.25rem; margin: 0.6rem auto; }
 
 /* ---------- Book ---------- */
-body.app-mode body.app-mode body.app-mode body.app-mode body.app-mode #consultation { padding-top: 0; }
+body.app-mode #consultation { padding-top: 0; }
 body.app-mode #booking-form { margin: 0.5rem auto 1rem; padding: 1.25rem 1rem; border-radius: 18px; }
 body.app-mode #booking-form h3 { font-size: 1.6rem; }
 body.app-mode #booking-form input, body.app-mode #booking-form select, body.app-mode #booking-form textarea { font-size: 16px; }
@@ -1169,7 +1135,7 @@ body.app-mode #booking-form input, body.app-mode #booking-form select, body.app-
    Cloud buttons: hand-drawn doodle clouds (tools/cloud-buttons.js draws them).
    cloud-buttons.js picks the short, medium, or long cloud to fit each button.
    ===================================================================== */
-.btn:not(.icon-btn), .quiz-option {
+.btn:not(.icon-btn) {
     border: none; border-radius: 0; box-shadow: none;
     background: url('images/art/cloud-m.svg') center / 100% 100% no-repeat;
     padding: 0.8em 1.7em 0.85em; line-height: 1.2; color: #C93D7A;
@@ -1177,14 +1143,13 @@ body.app-mode #booking-form input, body.app-mode #booking-form select, body.app-
 }
 .btn-filled:not(.icon-btn) { color: #fff; }
 .btn.cloud-s { background-image: url('images/art/cloud-s.svg'); }
-.btn.cloud-l, .quiz-option.cloud-l { background-image: url('images/art/cloud-l.svg'); }
-.quiz-option.cloud-s { background-image: url('images/art/cloud-s.svg'); }
+.btn.cloud-l { background-image: url('images/art/cloud-l.svg'); }
 /* Hover, and filled buttons: the pink cloud */
-.btn:not(.icon-btn):hover, .btn-filled, .quiz-option:hover {
+.btn:not(.icon-btn):hover, .btn-filled {
     background-color: transparent; background-image: url('images/art/cloud-m-pink.svg'); color: #fff; box-shadow: none;
 }
-.btn.cloud-s:hover, .btn-filled.cloud-s, .quiz-option.cloud-s:hover { background-image: url('images/art/cloud-s-pink.svg'); }
-.btn.cloud-l:hover, .btn-filled.cloud-l, .quiz-option.cloud-l:hover { background-image: url('images/art/cloud-l-pink.svg'); }
+.btn.cloud-s:hover, .btn-filled.cloud-s { background-image: url('images/art/cloud-s-pink.svg'); }
+.btn.cloud-l:hover, .btn-filled.cloud-l { background-image: url('images/art/cloud-l-pink.svg'); }
 .btn:not(.icon-btn):disabled { opacity: 0.55; filter: grayscale(0.3); }
 .btn-small:not(.icon-btn) { padding: 0.75em 1.5em 0.8em; }
 .hero-actions { row-gap: 0.75rem; }
@@ -1209,3 +1174,10 @@ body.app-mode #booking-form input, body.app-mode #booking-form select, body.app-
 .occasion-chips label:active { transform: scale(0.94); }
 .occasion-chips input:checked + label { background: var(--crayon-pink); color: #fff; }
 .occasion-chips input:focus-visible + label { outline: 3px solid var(--berkeley-blue); outline-offset: 2px; }
+
+/* Home: the pixel sky with the wavy headline floating over it */
+.hero-scene { margin: 0 0 1.4rem; max-width: none; min-height: 230px; padding: 1.25rem 1rem 4rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hero-scene h1.idea-output-box { margin: 0; font-size: 2.5rem; line-height: 1.25; padding: 0.6rem 1.25rem; max-width: 12em; }
+.hero-scene .wave-text { display: block; text-align: center; line-height: 1.3; }
+body.app-mode .hero-scene { min-height: 190px; padding: 1rem 0.75rem 3.5rem; border-radius: 16px; margin-bottom: 1.1rem; }
+body.app-mode .hero-scene h1.idea-output-box { font-size: 1.85rem; padding: 0.5rem 0.9rem; max-width: 100%; }
