@@ -29,6 +29,9 @@ Decisions for Billy (see the experience audit in chat, Dec 5):
 - [ ] Check iPhone vibration on Billy's phone (uses the iOS 18 switch-haptic trick; older iOS
       can't vibrate from a website). Fuller haptics come with the App Store app.
 
+- [ ] Ask the Boy Friends whether they're OK putting their numbers online, then decide who does
+      vibe checks and how (site copy only promises "we reach out within 24 hours").
+
 ## Now (Billy)
 
 - [ ] Buy back **rentacalboyfriend.com** (next paycheck). Use a yearly registrar (Cloudflare,
