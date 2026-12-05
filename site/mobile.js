@@ -149,8 +149,9 @@
     if (!board || !api) return;
 
     const SAVED_KEY = 'cbf-saved-boys';
-    // Staggered heights give the board its Pinterest look.
-    const SHAPES = ['3 / 4', '1 / 1', '4 / 5', '5 / 6', '3 / 4', '1 / 1'];
+    // Staggered heights give the board its Pinterest look: golden rectangles (1 : φ) and squares.
+    // Pins are dealt left, right, left, right, so this order staggers both columns.
+    const SHAPES = ['1 / 1.618', '1 / 1', '1 / 1', '1 / 1.618'];
     let saved = new Set();
     try { saved = new Set(JSON.parse(store.get(SAVED_KEY)) || []); } catch { /* start fresh */ }
     let onlySaved = false;

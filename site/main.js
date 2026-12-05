@@ -409,7 +409,9 @@ function createHeart() {
     }
 
     // Three waves per axis: big and slow, medium, small and quicker. Weights add up to 1.
-    const waves = () => [[0.6, rand(34, 50)], [0.3, rand(17, 26)], [0.1, rand(9, 13)]]
+    // The wave lengths are Fibonacci seconds (13, 21, 34, 55), the golden ratio's own numbers.
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+    const waves = () => [[0.6, pick([34, 55])], [0.3, 21], [0.1, 13]]
         .map(([weight, seconds]) => ({ weight, speed: TAU / (seconds * 1000), phase: rand(0, TAU) }));
     const wave = (list, t) => list.reduce((sum, w) => sum + w.weight * Math.sin(w.phase + w.speed * t), 0);
 
