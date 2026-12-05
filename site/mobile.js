@@ -1,6 +1,6 @@
 /*
  * Phone app mode. Most visitors are on a phone, so on small screens the homepage becomes a
- * tabbed app: Home, Boys (swipe deck), Chat, Play, Book. Desktop keeps the full page.
+ * tabbed app: Home, Boys (vision board), Chat, Play, Book. Desktop keeps the full page.
  * Without JavaScript, phones simply get the full page too.
  */
 (function () {
@@ -139,16 +139,22 @@
     }
   })();
 
-  // ---------- Swipe deck (Boys tab) ----------
-  (function swipeDeck() {
-    const deck = document.getElementById('swipe-deck');
+  // ---------- Vision board (Boys tab): a Pinterest-style board of pins ----------
+  (function visionBoard() {
+    const board = document.getElementById('pin-board');
+    const empty = document.getElementById('pin-empty');
+    const savedBtn = document.getElementById('filter-saved');
+    const savedCount = document.getElementById('saved-count');
     const api = window.CBFCompanions;
-    if (!deck || !api) return;
-    const SWIPE_AT = 90; // px of drag that counts as a decision
+    if (!board || !api) return;
 
-    let queue = [];
-    let index = 0;
-    let busy = false;
+    const SAVED_KEY = 'cbf-saved-boys';
+    // Staggered heights give the board its Pinterest look.
+    const SHAPES = ['3 / 4', '1 / 1', '4 / 5', '5 / 6', '3 / 4', '1 / 1'];
+    let saved = new Set();
+    try { saved = new Set(JSON.parse(store.get(SAVED_KEY)) || []); } catch { /* start fresh */ }
+    let onlySaved = false;
+    let list = api.list();
 
     const el = (tag, className, text) => {
       const node = document.createElement(tag);
@@ -157,140 +163,86 @@
       return node;
     };
 
-    function cardFor(c) {
-      const card = el('article', 'swipe-card');
-      card.setAttribute('aria-label', `${c.name}, ${c.school}`);
-      const photo = api.avatar(c, 'swipe-photo');
-      photo.querySelectorAll('img').forEach((img) => { img.draggable = false; img.loading = 'eager'; });
-      card.appendChild(photo);
-      card.appendChild(el('span', 'stamp stamp-book', 'BOOK'));
-      card.appendChild(el('span', 'stamp stamp-pass', 'PASS'));
-      if (c.sample) card.appendChild(el('span', 'sample-badge swipe-sample', 'Sample'));
+    function persist() {
+      store.set(SAVED_KEY, JSON.stringify([...saved]));
+      savedCount.textContent = saved.size;
+    }
 
-      const info = el('div', 'swipe-info-panel');
-      const title = el('h3', null, c.name);
+    function pinFor(c, i) {
+      const pin = el('article', 'pin');
+      pin.style.setProperty('--tilt', `${[-0.8, 0.6, -0.4, 0.9, -0.6, 0.4][i % 6]}deg`);
+
+      const open = el('button', 'pin-open');
+      open.type = 'button';
+      open.setAttribute('aria-label', `See ${c.name}'s profile`);
+      const photo = api.avatar(c, 'pin-photo');
+      photo.style.aspectRatio = SHAPES[i % SHAPES.length];
+      open.appendChild(photo);
+      if (c.sample) open.appendChild(el('span', 'sample-badge pin-sample', 'Sample'));
+
+      const caption = el('span', 'pin-caption');
+      const name = el('strong', null, c.name);
       const height = api.formatHeight(c.heightIn);
-      if (height) title.appendChild(el('span', 'swipe-height', ` ${height}`));
-      info.appendChild(title);
-      info.appendChild(el('p', 'swipe-meta', [c.school, c.year, c.major].filter(Boolean).join(' · ')));
-      const chips = el('ul', 'chip-list swipe-chips');
-      (c.activities || []).slice(0, 3).forEach((a) => chips.appendChild(el('li', 'chip', a)));
-      info.appendChild(chips);
-      info.appendChild(el('p', 'swipe-rate', c.rate || 'Rate set by companion'));
-      card.appendChild(info);
-      return card;
-    }
+      caption.appendChild(name);
+      caption.appendChild(el('span', 'pin-meta', [height, c.school].filter(Boolean).join(' · ')));
+      const vibe = (c.activities || [])[0];
+      if (vibe) caption.appendChild(el('span', 'pin-tag', vibe));
+      open.appendChild(caption);
+      open.addEventListener('click', () => { play('tick'); api.openProfile(c); });
 
-    function draw() {
-      deck.replaceChildren();
-      busy = false;
-      if (!queue.length) {
-        deck.appendChild(emptyState('No Boy Friends match those filters.', 'Clear filters', () => {
-          document.getElementById('filter-clear')?.click();
-        }));
-        return;
-      }
-      if (index >= queue.length) {
-        deck.appendChild(emptyState("That's everyone for now 👀", 'Run it back', () => {
-          index = 0; play('twinkle'); draw();
-        }));
-        return;
-      }
-      const next = queue[index + 1];
-      if (next) {
-        const behind = cardFor(next);
-        behind.classList.add('behind');
-        behind.setAttribute('aria-hidden', 'true');
-        deck.appendChild(behind);
-      }
-      const top = cardFor(queue[index]);
-      top.classList.add('top');
-      deck.appendChild(top);
-      attachDrag(top, queue[index]);
-    }
-
-    function emptyState(text, buttonText, onClick) {
-      const box = el('div', 'swipe-empty');
-      box.appendChild(el('p', null, text));
-      const again = el('button', 'btn btn-small btn-filled', buttonText);
-      again.type = 'button';
-      again.addEventListener('click', onClick);
-      const join = el('a', 'btn btn-small', 'Become a Boy Friend');
-      join.href = 'apply.html';
-      box.append(again, join);
-      return box;
-    }
-
-    function decide(dir) {
-      const card = deck.querySelector('.swipe-card.top');
-      const c = queue[index];
-      if (!card || !c || busy) return;
-      busy = true;
-      card.style.transition = 'transform 0.32s ease-in, opacity 0.32s ease-in';
-      card.style.transform = `translate(${dir === 'right' ? 150 : -150}%, -4%) rotate(${dir === 'right' ? 24 : -24}deg)`;
-      card.style.opacity = '0';
-      card.querySelector(dir === 'right' ? '.stamp-book' : '.stamp-pass').style.opacity = '1';
-      buzz(dir === 'right' ? [10, 40, 18] : 10);
-      play(dir === 'right' ? 'twinkle' : 'tick');
-      setTimeout(() => {
-        index += 1;
-        draw();
-        if (dir === 'right') {
-          if (c.sample) toast(`${c.name} is a sample profile. Real Boy Friends drop soon 👀`);
-          else api.book(c);
-        }
-      }, 300);
-    }
-
-    function attachDrag(card, c) {
-      let startX = 0, startY = 0, dx = 0, dy = 0, dragging = false, moved = false;
-      const bookStamp = card.querySelector('.stamp-book');
-      const passStamp = card.querySelector('.stamp-pass');
-
-      card.addEventListener('pointerdown', (e) => {
-        if (busy || (e.pointerType === 'mouse' && e.button !== 0)) return;
-        dragging = true; moved = false;
-        startX = e.clientX; startY = e.clientY; dx = dy = 0;
-        card.setPointerCapture(e.pointerId);
-        card.style.transition = 'none';
-      });
-      card.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        dx = e.clientX - startX;
-        dy = e.clientY - startY;
-        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
-        card.style.transform = `translate(${dx}px, ${dy * 0.15}px) rotate(${dx / 16}deg)`;
-        bookStamp.style.opacity = Math.max(0, Math.min(1, dx / SWIPE_AT));
-        passStamp.style.opacity = Math.max(0, Math.min(1, -dx / SWIPE_AT));
-      });
-      const end = () => {
-        if (!dragging) return;
-        dragging = false;
-        if (dx > SWIPE_AT) return decide('right');
-        if (dx < -SWIPE_AT) return decide('left');
-        card.style.transition = 'transform 0.35s cubic-bezier(.2, 1.4, .4, 1)';
-        card.style.transform = '';
-        bookStamp.style.opacity = passStamp.style.opacity = '0';
-        if (!moved) api.openProfile(c); // a tap opens the full profile
+      const heart = el('button', 'pin-save');
+      heart.type = 'button';
+      const setHeart = () => {
+        const on = saved.has(c.id);
+        heart.classList.toggle('on', on);
+        heart.setAttribute('aria-pressed', String(on));
+        heart.setAttribute('aria-label', on ? `Unsave ${c.name}` : `Save ${c.name}`);
+        heart.textContent = on ? '♥' : '♡';
       };
-      card.addEventListener('pointerup', end);
-      card.addEventListener('pointercancel', end);
+      setHeart();
+      heart.addEventListener('click', () => {
+        const on = !saved.has(c.id);
+        if (on) saved.add(c.id); else saved.delete(c.id);
+        persist();
+        setHeart();
+        heart.classList.remove('pop'); void heart.offsetWidth; heart.classList.add('pop');
+        buzz(on ? [8, 30, 12] : 8);
+        play(on ? 'twinkle' : 'tick');
+        if (on && saved.size === 1) toast(`Saved ${c.name} ♥ Tap "Saved" to see your board.`);
+        if (onlySaved && !on) render();
+      });
+
+      pin.append(open, heart);
+      return pin;
     }
 
-    document.getElementById('swipe-pass')?.addEventListener('click', () => decide('left'));
-    document.getElementById('swipe-like')?.addEventListener('click', () => decide('right'));
-    document.getElementById('swipe-info')?.addEventListener('click', () => {
-      if (queue[index]) api.openProfile(queue[index]);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (!isOn() || current !== 'boys' || document.querySelector('dialog[open]')) return;
-      if (e.target.closest('input, textarea, select')) return;
-      if (e.key === 'ArrowRight') decide('right');
-      if (e.key === 'ArrowLeft') decide('left');
-    });
-    document.addEventListener('companions:update', (e) => { queue = e.detail || []; index = 0; draw(); });
+    function render() {
+      const shown = onlySaved ? list.filter((c) => saved.has(c.id)) : list;
+      board.replaceChildren(...shown.map(pinFor));
+      empty.hidden = shown.length > 0;
+      if (!shown.length) {
+        empty.replaceChildren(el('p', null, onlySaved
+          ? 'Nothing saved yet. Tap ♡ on a pin to save it here.'
+          : 'No Boy Friends match those filters.'));
+        const back = el('button', 'btn btn-small', onlySaved ? 'See everyone' : 'Clear filters');
+        back.type = 'button';
+        back.addEventListener('click', () => {
+          if (onlySaved) { onlySaved = false; savedBtn.setAttribute('aria-pressed', 'false'); render(); }
+          else document.getElementById('filter-clear')?.click();
+        });
+        empty.appendChild(back);
+      }
+    }
 
-    queue = api.list();
-    draw();
+    savedBtn?.addEventListener('click', () => {
+      onlySaved = !onlySaved;
+      savedBtn.setAttribute('aria-pressed', String(onlySaved));
+      play('tick');
+      render();
+    });
+    document.addEventListener('companions:update', (e) => { list = e.detail || []; render(); });
+
+    persist();
+    render();
   })();
 })();

@@ -117,21 +117,15 @@
                     <label for="filter-eyes">Eye color</label>
                     <select id="filter-eyes"><option value="">Any eye color</option></select>
                 </div>
+                <button type="button" id="filter-saved" class="saved-chip app-only" aria-pressed="false">♥ Saved <span id="saved-count">0</span></button>
                 <button type="button" id="filter-clear" class="btn btn-small">Clear</button>
             </div>
             <p id="filter-count" class="filter-count" aria-live="polite"></p>
 
             <div id="companion-grid" class="companion-grid"></div>
 
-            <div class="swipe-area app-only">
-                <div id="swipe-deck" class="swipe-deck" aria-live="polite"></div>
-                <div class="swipe-actions">
-                    <button type="button" class="swipe-btn swipe-pass" id="swipe-pass" aria-label="Pass"><span aria-hidden="true">✕</span></button>
-                    <button type="button" class="swipe-btn swipe-info" id="swipe-info" aria-label="See full profile"><span aria-hidden="true">i</span></button>
-                    <button type="button" class="swipe-btn swipe-like" id="swipe-like" aria-label="Book this Boy Friend"><span aria-hidden="true">♥</span></button>
-                </div>
-                <p class="swipe-hint">Swipe right to book · left to pass · tap for more</p>
-            </div>
+            <div id="pin-board" class="pin-board app-only" aria-label="Boy Friends board"></div>
+            <div id="pin-empty" class="pin-empty app-only" hidden></div>
             <div id="companion-empty" class="companion-empty" hidden>
                 <p>No companions match those filters yet.</p>
                 <button type="button" class="btn btn-small" data-clear-filters>Clear filters</button>
