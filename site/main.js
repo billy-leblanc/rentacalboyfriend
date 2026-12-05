@@ -1,7 +1,6 @@
-const SANITY_PROJECT_ID = 'am1rg9uq';
-const SANITY_DATASET = 'production';
-const query = encodeURIComponent('*[_type == "review" && approved == true] | order(_createdAt desc)');
-const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v2021-10-21/data/query/${SANITY_DATASET}?query=${query}`;
+// Approved reviews come from our own Netlify function (netlify/functions/reviews.js),
+// so the browser never needs Sanity's CORS allowlist.
+const REVIEWS_URL = '/.netlify/functions/reviews';
 const reviewsContainer = document.getElementById('reviews-container');
 const reviewsSummary = document.getElementById('reviews-summary');
 const reviewsMoreBtn = document.getElementById('reviews-more');
@@ -63,7 +62,8 @@ function reviewCardFor(review) {
 
 async function fetchReviews() {
   try {
-    const response = await fetch(url);
+    const response = await fetch(REVIEWS_URL);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { result } = await response.json();
     if (!result || result.length === 0) {
       reviewsContainer.innerHTML = '<p class="reviews-empty">No approved reviews yet. Be the first to leave one below!</p>';

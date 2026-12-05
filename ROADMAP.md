@@ -5,11 +5,8 @@ platonic Boy Friend rental, with the least possible friction and Steve Jobs-leve
 
 ## Now (Billy)
 
-- [ ] **Reviews not showing:** add the site's real address in Sanity → sanity.io/manage → project →
-      API → CORS origins → Add (no credentials). Add any future custom domain too.
 - [ ] Buy back **rentacalboyfriend.com** (next paycheck). Use a yearly registrar (Cloudflare,
       Porkbun, or Netlify; about $10-15 a year), connect it to Netlify, and add it to Sanity CORS.
-- [ ] Un-approve the "green card" and "Rebecca" reviews in Sanity Studio.
 - [ ] Create the $5 Stripe Payment Link ("Cal Boy Friend booking fee").
 - [ ] Turn on two-factor login for Netlify, GitHub, Sanity, Stripe, and Instagram. Netlify holds
       applicants' legal names, phones, and photos.
