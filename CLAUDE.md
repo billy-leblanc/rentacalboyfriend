@@ -30,6 +30,7 @@ Note the space: it's **Cal Boy Friend**, never "Cal Boyfriend", in all text.
 - `site/companions.js`: the one file to edit to add or remove companions.
 - `netlify/functions/submission-created.js`: sends review-form submissions to Sanity (unapproved).
 - `tools/pixel-avatars.js`: regenerates sample avatars into `site/images/samples/`.
+- `tools/cloud-buttons.js`: draws the hand-drawn cloud buttons (`site/images/art/cloud-*.svg`).
 - `ROADMAP.md`: what's next and the backlog.
 
 ## Rules for code changes
