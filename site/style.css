@@ -516,25 +516,6 @@ form button {
 }
 @keyframes spin-sun { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-.game-counters { display: flex; gap: 0.5rem; align-items: center; }
-.pollen-counter {
-    font-family: var(--heading-font);
-    font-size: 1.2rem;
-    background: var(--sky);
-    padding: 5px 15px;
-    border-radius: 20px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-.pollen-counter .pollen-icon { font-size: 1.5rem; vertical-align: middle; }
-.pollen-counter.shake { animation: shake 0.5s; }
-@keyframes shake {
-    10%, 90% { transform: translateX(-1px); }
-    20%, 80% { transform: translateX(2px); }
-    30%, 50%, 70% { transform: translateX(-4px); }
-    40%, 60% { transform: translateX(4px); }
-}
 #bee-container {
     position: fixed;
     top: 0;
@@ -545,48 +526,13 @@ form button {
     z-index: 9999;
 }
 .bee {
-    position: absolute;
-    font-size: 2rem;
-    pointer-events: all;
-    cursor: pointer;
-    animation-name: fly;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    transition: all 2s ease;
+    position: absolute; top: 0; left: 0;
+    font-size: 1.75rem; line-height: 1; padding: 6px; margin: -6px;
+    background: none; border: 0; cursor: pointer;
+    pointer-events: auto; will-change: transform;
+    -webkit-tap-highlight-color: transparent;
 }
-.bee.love-mode {
-    animation: none;
-    left: 50vw !important;
-    top: 50vh !important;
-    transform: scale(1.5);
-}
-.reward-particle-pollen, .reward-particle-heart {
-    position: fixed;
-    font-size: 2rem;
-    top: 50%;
-    left: 50%;
-    pointer-events: none;
-    animation: reward-burst 2s ease-out forwards;
-}
-.pollen-particle {
-    position: fixed;
-    width: 8px;
-    height: 8px;
-    background-color: var(--sunshine-gold);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 10000;
-    animation: burst 0.8s ease-out forwards;
-}
-@keyframes burst { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; } }
-@keyframes reward-burst { from { transform: translate(-50%, -50%) scale(1); opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; } }
-@keyframes fly {
-    0% { transform: translateX(0vw) translateY(0vh); }
-    25% { transform: translateX(25vw) translateY(-20vh); }
-    50% { transform: translateX(-15vw) translateY(20vh); }
-    75% { transform: translateX(15vw) translateY(-10vh); }
-    100% { transform: translateX(0vw) translateY(0vh); }
-}
+body.app-mode .bee { font-size: 1.4rem; }
 
 @media(max-width: 1050px) {
     .main-header .container {
@@ -1036,17 +982,12 @@ body.app-mode[data-tab="chat"] [data-tab]:not([data-tab="chat"]),
 body.app-mode[data-tab="play"] [data-tab]:not([data-tab="play"]),
 body.app-mode[data-tab="book"] [data-tab]:not([data-tab="book"]) { display: none !important; }
 
-/* Compact header: logo + game counters in one row */
+/* Compact header: just the logo, centered */
 body.app-mode .seasonal-banner, body.app-mode .main-nav, body.app-mode .social-icons { display: none; }
 body.app-mode .main-header { padding: 0.35rem 0; padding-top: calc(0.35rem + env(safe-area-inset-top)); }
-body.app-mode .main-header .container { flex-direction: row; justify-content: space-between; gap: 0.5rem; }
-body.app-mode .logo { font-size: 1.15rem; gap: 0.3rem; white-space: nowrap; }
+body.app-mode .main-header .container { flex-direction: row; justify-content: center; gap: 0.5rem; }
+body.app-mode .logo { font-size: 1.3rem; gap: 0.3rem; white-space: nowrap; }
 body.app-mode .logo-mark { width: 30px; }
-body.app-mode .game-counters { gap: 0.3rem; }
-body.app-mode .pollen-counter { font-size: 0.85rem; padding: 2px 8px; gap: 2px; }
-body.app-mode .pollen-counter .pollen-icon { font-size: 1rem; }
-.streak-chip.streak-up { animation: streak-pop 0.9s ease 0.3s 2; }
-@keyframes streak-pop { 50% { transform: scale(1.3) rotate(-6deg); background: #FFE3EF; } }
 
 /* ---------- Bottom tab bar ---------- */
 body.app-mode .tabbar {
@@ -1095,7 +1036,7 @@ body.app-mode .hero { padding: 1.25rem 0.75rem 4.25rem; }
 body.app-mode .hero-content { padding: 1.6rem 1.1rem 1.3rem; }
 body.app-mode .hero-content p { font-size: 1rem; margin: 0.6rem auto 1.1rem; }
 body.app-mode .hero-actions { gap: 0.5rem; }
-body.app-mode .hero-actions .btn { font-size: 1.3rem; padding: 0.95em 1.5em 0.7em; }
+body.app-mode .hero-actions .btn { font-size: 1.3rem; padding: 0.8em 1.6em 0.85em; }
 body.app-mode .social-proof-bar { padding: 0.6rem 0; }
 body.app-mode .social-proof-bar .container {
     flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.2rem 0.6rem;
@@ -1126,22 +1067,50 @@ body.app-mode #companion-grid, body.app-mode #companion-empty, body.app-mode #fi
 body.app-mode #companions { padding-top: 0.75rem; background-color: var(--kraft); background-image: url('images/art/stars.svg'); background-size: 220px 220px; }
 body.app-mode #companions h2 { display: none; }
 body.app-mode #companions .section-intro { display: none; }
+/* Filter clouds: Saved · Height · Hair · Eyes · Poof, one row, no scrolling.
+   Each cloud is Billy's small cloud at its own golden shape (φ : 1), so it never stretches. */
 body.app-mode .filter-bar {
-    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; align-items: center;
-    gap: 0.5rem; padding: 0.5rem; border-radius: 16px; margin-bottom: 0.9rem; scrollbar-width: none;
-    background: rgba(255, 253, 248, 0.92);
+    flex-wrap: nowrap; justify-content: space-between; align-items: center;
+    gap: 3px; padding: 0.15rem 0 0.35rem; margin-bottom: 0.6rem; background: none; box-shadow: none;
 }
-body.app-mode .filter-bar::-webkit-scrollbar { display: none; }
-body.app-mode .filter-field { flex: 0 0 auto; min-width: 0; }
+body.app-mode .filter-field, body.app-mode .saved-chip, body.app-mode #filter-clear {
+    position: relative; flex: 1 1 0; min-width: 0; aspect-ratio: 1.618;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; transform: none;
+    background: url('images/art/cloud-s.svg') center / 100% 100% no-repeat;
+    filter: drop-shadow(0 3px 2px rgba(80, 50, 20, 0.22));
+    font-family: var(--heading-font); font-size: 0.8rem; line-height: 1; color: #C93D7A;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease;
+}
+body.app-mode .filter-field:active, body.app-mode .saved-chip:active, body.app-mode #filter-clear:active { transform: scale(0.92); }
+body.app-mode .filter-field.on, body.app-mode .saved-chip[aria-pressed="true"] {
+    background-image: url('images/art/cloud-s-pink.svg'); color: #fff;
+}
+body.app-mode .saved-chip { order: -1; }
+body.app-mode .cloud-label {
+    display: block; max-width: 78%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    text-align: center; pointer-events: none;
+}
+/* The real dropdown sits invisibly over the cloud, so a tap opens the phone's own picker. */
+body.app-mode .filter-field select {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
+    font-size: 16px; padding: 0; border: 0; cursor: pointer; appearance: none; -webkit-appearance: none;
+}
 body.app-mode .filter-field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-body.app-mode .filter-field select { padding: 6px 2rem 6px 10px; font-size: 0.9rem; border-radius: 999px; }
-body.app-mode #filter-clear { flex: 0 0 auto; font-size: 1rem; padding: 0.85em 1.2em 0.6em; transform: none; }
-body.app-mode .saved-chip {
-    display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; order: -1;
-    padding: 6px 12px; border-radius: 999px; border: 2px solid var(--crayon-pink);
-    background: #fff; color: var(--crayon-pink); font-family: var(--heading-font); font-size: 0.9rem; cursor: pointer;
+body.app-mode .saved-count {
+    position: absolute; top: 2%; right: 4%; min-width: 17px; height: 17px; padding: 0 4px;
+    border-radius: 999px; background: var(--berkeley-blue); color: #fff;
+    font-size: 0.68rem; line-height: 17px; text-align: center;
 }
-.saved-chip[aria-pressed="true"] { background: var(--crayon-pink); color: #fff; }
+body.app-mode .saved-count[hidden] { display: none; }
+body.app-mode #filter-clear.poofing { animation: poof 0.55s ease; }
+@keyframes poof {
+    40% { transform: scale(1.3); opacity: 0; filter: blur(2px); }
+    41% { transform: scale(0.6); }
+    100% { transform: scale(1); opacity: 1; }
+}
+.cloud-label { display: none; }
 
 .pin-board { columns: 2; column-gap: 0.75rem; }
 .pin {
@@ -1223,14 +1192,11 @@ body.app-mode #booking-form input, body.app-mode #booking-form select, body.app-
 @media (max-width: 389px) {
     body.app-mode .logo { font-size: 1rem; }
     body.app-mode .logo-mark { width: 26px; }
-    body.app-mode .pollen-counter { font-size: 0.78rem; padding: 1px 6px; }
-    body.app-mode .pollen-counter .pollen-icon { font-size: 0.9rem; }
-    body.app-mode .tab span:not(.tab-icon):not(.tab-badge) { font-size: 0.66rem; }
+            body.app-mode .tab span:not(.tab-icon):not(.tab-badge) { font-size: 0.66rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .tab-icon, .tab-badge, .app-toast.show, .streak-chip.streak-up { animation: none; transition: none; }
-}
+    .tab-icon, .tab-badge, .app-toast.show, }
 
 /* =====================================================================
    Cloud buttons: hand-drawn doodle clouds (tools/cloud-buttons.js draws them).
@@ -1239,9 +1205,10 @@ body.app-mode #booking-form input, body.app-mode #booking-form select, body.app-
 .btn:not(.icon-btn), .quiz-option {
     border: none; border-radius: 0; box-shadow: none;
     background: url('images/art/cloud-m.svg') center / 100% 100% no-repeat;
-    padding: 0.95em 1.6em 0.7em; line-height: 1.2;
+    padding: 0.8em 1.7em 0.85em; line-height: 1.2; color: #C93D7A;
     filter: drop-shadow(0 4px 3px rgba(120, 60, 30, 0.16));
 }
+.btn-filled:not(.icon-btn) { color: #fff; }
 .btn.cloud-s { background-image: url('images/art/cloud-s.svg'); }
 .btn.cloud-l, .quiz-option.cloud-l { background-image: url('images/art/cloud-l.svg'); }
 .quiz-option.cloud-s { background-image: url('images/art/cloud-s.svg'); }
@@ -1252,10 +1219,10 @@ body.app-mode #booking-form input, body.app-mode #booking-form select, body.app-
 .btn.cloud-s:hover, .btn-filled.cloud-s, .quiz-option.cloud-s:hover { background-image: url('images/art/cloud-s-pink.svg'); }
 .btn.cloud-l:hover, .btn-filled.cloud-l, .quiz-option.cloud-l:hover { background-image: url('images/art/cloud-l-pink.svg'); }
 .btn:not(.icon-btn):disabled { opacity: 0.55; filter: grayscale(0.3); }
-.btn-small:not(.icon-btn) { padding: 0.9em 1.4em 0.65em; }
+.btn-small:not(.icon-btn) { padding: 0.75em 1.5em 0.8em; }
 .hero-actions { row-gap: 0.75rem; }
 .logo span { white-space: nowrap; }
 .main-nav { gap: 0.25rem 0.5rem; flex-wrap: wrap; justify-content: center; padding-top: 0.6rem; }
 .main-nav { flex-wrap: nowrap; }
-.main-nav .btn:not(.icon-btn) { padding: 0.85em 1.15em 0.6em; font-size: 1.1rem; transform: none; }
+.main-nav .btn:not(.icon-btn) { padding: 0.85em 1.35em 0.9em; font-size: 1.1rem; transform: none; }
 .main-nav .btn:not(.icon-btn):hover { transform: translateY(-2px); }

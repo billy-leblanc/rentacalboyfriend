@@ -13,12 +13,17 @@ Blockers (can't launch without):
 - [ ] One full test booking on an iPhone, start to finish, by someone who isn't Billy.
 
 Decisions for Billy (see the experience audit in chat, Dec 5):
-- [ ] Cloud buttons: trace Billy's own hand-drawn cloud (photo → SVG), like the sailboat.
+- [x] Cloud buttons: Billy's own cloud style (bumps all around, inward hooks), golden-ratio
+      shapes. Boys tab filters are a row of five clouds: Saved · Height · Hair · Eyes · Poof.
 - [ ] Hero headline and first line (say "rent a Boy Friend", platonic, students-only in 5 seconds).
-- [ ] Bee/pollen/crown game: tie it to the experience or cut it.
-- [ ] Cut or fold in: "Need a Friend For..." cards, Pilot Program block, compliment popup,
-      social-proof strip.
+- [x] Bees: counters (🔥 🌸 🐝 👑) removed; bees kept. They fly like bees, hang around the Boys
+      tab, buzz when tapped (sound everywhere, vibration on Android) and lead to the Boy Friends.
+- [x] Nice-message popups slowed down (first after 90s, then every 3 min).
+- [ ] Cut or fold in: "Need a Friend For..." cards, Pilot Program block, social-proof strip.
 - [ ] Booking flow: occasion chips, school from email, student ID only the first time.
+
+- [ ] Real phone haptics for the bees (iPhone Safari blocks website vibration): comes with the
+      App Store app (Capacitor Haptics).
 
 ## Now (Billy)
 
@@ -66,7 +71,7 @@ Boy Friends:
 
 - [x] **App mode on phones** (Dec 4): bottom tab bar (Home, Boys, Chat, Play, Book), one short
       screen per tab, Pinterest-style vision board of Boy Friends
-      (tap a pin for his profile, ♡ to save, "Saved" board), chat unread badge, daily streak, tap sounds/haptics.
+      (tap a pin for his profile, ♡ to save, "Saved" board), chat unread badge, tap sounds/haptics. (Daily streak removed Dec 5.)
 - [x] **Installable:** "Add to Home Screen" opens full-screen with the sailboat icon.
 - [ ] Show an "Add Cal Boy Friend to your Home Screen" tip to iPhone visitors on their 2nd visit.
 - [ ] Real App Store / Play Store app: wrap this site with Capacitor (fastest) or rebuild in

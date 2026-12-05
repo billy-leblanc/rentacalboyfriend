@@ -43,6 +43,15 @@ Study real rental-companion markets to learn what works, what fails, and what's 
 - [ ] Update the Dec 1 risk review with the market findings
 - [ ] Each risk: likelihood, impact, plan to reduce it, owner
 
+## Team (Billy's notes, Dec 5)
+The founding team Billy wants:
+- **CEO**: Billy
+- **Psychologist**: kindness and safety, vetting Boy Friends, what makes a hangout feel good
+- **Software engineer (SWE)**: the site now, the App Store app next
+- **Research, for R&D**: what people want next (new hangout types, new campuses, Girl Friends)
+
+(Roles only so far; the notes about what each one does are a first guess for Billy to correct.)
+
 ## Step 7: Pitch deck, intro deck, and one-pager
 - [ ] **Pitch deck** (~12 slides) for investor meetings
 - [ ] **Intro deck** (~5 slides) to send before a meeting

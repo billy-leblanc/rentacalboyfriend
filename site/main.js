@@ -362,142 +362,134 @@ function createHeart() {
     setTimeout(() => { heart.remove(); }, 5000);
 }
 
-const socialProofPopup = document.getElementById('social-proof-popup');
-const popupCompliment = document.getElementById('popup-compliment');
-const compliments = ["You're doing great!", "You have a wonderful smile.", "Hope you're having a lovely day!", "You're awesome!", "Just a reminder that you're amazing."];
-function showCompliment() {
-    const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
-    popupCompliment.textContent = randomCompliment;
-    socialProofPopup.classList.add('show');
-    setTimeout(() => { socialProofPopup.classList.remove('show'); }, 4000);
-}
-setInterval(showCompliment, 30000);
-
-const beeContainer = document.getElementById('bee-container');
-const pollenCountElement = document.getElementById('pollen-count');
-const pollenContainer = document.getElementById('pollen-counter-container');
-const beeCountElement = document.getElementById('bee-count');
-const crownCountElement = document.getElementById('crown-count');
-let user;
-let bees = [];
-const STARTING_BEES = 2;
-const MAX_BEES = 5;
-
-function initializeUser() {
-    const storedUser = localStorage.getItem('calBoyfriendUserV4');
-    if (storedUser) {
-        user = JSON.parse(storedUser);
-    } else {
-        user = { pollen: 0, bees: STARTING_BEES, crowns: 0 };
-        saveUser();
+// ---------- Nice messages: a little one now and then (slow, so it stays a surprise) ----------
+(function niceMessages() {
+    const popup = document.getElementById('social-proof-popup');
+    const text = document.getElementById('popup-compliment');
+    if (!popup || !text) return;
+    const messages = ["You're doing great!", "Hope you're having a lovely day!", "You're awesome!", "Just a reminder that you're amazing."];
+    let last = -1;
+    function show() {
+        if (document.hidden) return;
+        let i;
+        do { i = Math.floor(Math.random() * messages.length); } while (i === last && messages.length > 1);
+        last = i;
+        text.textContent = messages[i];
+        popup.classList.add('show');
+        setTimeout(() => popup.classList.remove('show'), 6000);
     }
-    updateUI();
-    startPollenGeneration();
-    createInitialBees();
-}
-function saveUser() {
-    localStorage.setItem('calBoyfriendUserV4', JSON.stringify(user));
-}
-function updateUI() {
-    pollenCountElement.textContent = user.pollen;
-    beeCountElement.textContent = user.bees;
-    crownCountElement.textContent = user.crowns;
-}
-function startPollenGeneration() {
-    setInterval(() => {
-        user.pollen += user.bees;
-        pollenCountElement.textContent = user.pollen;
-        saveUser();
-    }, 1000);
-}
-function createInitialBees() {
-    bees.forEach(b => b.remove());
-    bees = [];
-    for (let i = 0; i < user.bees; i++) {
-        createBeeElement();
+    setTimeout(() => { show(); setInterval(show, 3 * 60 * 1000); }, 90 * 1000);
+})();
+
+// ---------- Bees: they wander, hover, and keep drifting back to the Boys ----------
+// Tap one and it buzzes (and on phones that allow it, vibrates) and leads you to the Boy Friends.
+(function bees() {
+    const box = document.getElementById('bee-container');
+    if (!box) return;
+    const COUNT = 2;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const W = () => window.innerWidth;
+    const H = () => window.innerHeight;
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    // The Boys tab on phones; the Companions link on bigger screens.
+    function home() {
+        const el = document.body.classList.contains('app-mode')
+            ? document.querySelector('[data-tab-link="boys"] .tab-icon')
+            : document.querySelector('.main-nav a[href="#companions"]');
+        const r = el && el.getBoundingClientRect();
+        if (!r || !r.width) return { x: W() * 0.5, y: H() * 0.4 };
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     }
-}
-function createBeeElement() {
-    let bee = document.createElement('div');
-    bee.classList.add('bee');
-    bee.innerText = '🐝';
-    beeContainer.appendChild(bee);
-    animateBee(bee);
-    bees.push(bee);
-    bee.addEventListener('click', (e) => {
-        if (user.pollen >= 10 && user.bees < MAX_BEES && bees.length >= 2 && !bee.classList.contains('love-mode')) {
-            user.pollen -= 10;
-            createPollenBurst(e.clientX, e.clientY);
-            let partner = bees.find(b => b !== bee && !b.classList.contains('love-mode'));
-            if (partner) {
-                bee.classList.add('love-mode');
-                partner.classList.add('love-mode');
-                setTimeout(() => {
-                    user.bees++;
-                    createBeeElement();
-                    bee.classList.remove('love-mode');
-                    partner.classList.remove('love-mode');
-                    if (user.bees === MAX_BEES) {
-                        triggerCrownReward();
-                    } else {
-                        saveUser();
-                        updateUI();
-                    }
-                }, 2000);
-            }
-        } else {
-            pollenContainer.classList.add('shake');
-            setTimeout(() => pollenContainer.classList.remove('shake'), 500);
+
+    const swarm = [];
+    for (let i = 0; i < COUNT; i++) {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'bee';
+        el.textContent = '🐝';
+        el.setAttribute('aria-label', 'A bee. Tap it to meet the Boy Friends');
+        box.appendChild(el);
+        const bee = {
+            el, x: rand(0.1, 0.9) * W(), y: rand(0.15, 0.7) * H(), vx: 0, vy: 0,
+            heading: rand(0, Math.PI * 2), orbit: rand(0, Math.PI * 2),
+            exploring: true, until: performance.now() + rand(2500, 6000), dash: 0,
+            spot: { x: rand(0.1, 0.9) * W(), y: rand(0.15, 0.7) * H() }
+        };
+        el.addEventListener('click', () => tap(bee));
+        swarm.push(bee);
+    }
+
+    function tap(bee) {
+        if (window.Sounds) window.Sounds.play('buzz');
+        // A low, fluttery buzz: short pulses, like wings. (iPhones don't let websites vibrate.)
+        if (navigator.vibrate) navigator.vibrate([18, 22, 18, 22, 18, 22, 30]);
+        bee.dash = performance.now() + 700;
+        bee.exploring = false;
+        setTimeout(() => {
+            if (window.CBFApp && window.CBFApp.isOn()) window.CBFApp.show('boys', { push: true });
+            else document.getElementById('companions')?.scrollIntoView({ behavior: 'smooth' });
+        }, 650);
+    }
+
+    function step(bee, now, dt) {
+        const target = home();
+        if (now > bee.until && !bee.dash) {
+            // Mostly hang around the Boys; now and then wander off to explore.
+            bee.exploring = !bee.exploring && Math.random() < 0.6;
+            bee.until = now + (bee.exploring ? rand(2500, 5000) : rand(4000, 9000));
+            bee.spot = { x: rand(0.08, 0.92) * W(), y: rand(0.12, 0.75) * H() };
         }
-    });
-}
-function animateBee(bee) {
-    bee.style.left = Math.random() * 90 + 'vw';
-    bee.style.top = Math.random() * 90 + 'vh';
-    bee.style.animationDuration = (Math.random() * 10 + 10) + 's';
-    bee.style.animationDelay = Math.random() * 2 + 's';
-}
-function createPollenBurst(x, y) {
-    for (let i = 0; i < 8; i++) {
-        let particle = document.createElement('div');
-        particle.classList.add('pollen-particle');
-        document.body.appendChild(particle);
-        particle.style.left = x + 'px';
-        particle.style.top = y + 'px';
-        const angle = Math.random() * 360;
-        const distance = Math.random() * 60 + 30;
-        const endX = Math.cos(angle * (Math.PI / 180)) * distance;
-        const endY = Math.sin(angle * (Math.PI / 180)) * distance;
-        particle.style.setProperty('--x', endX + 'px');
-        particle.style.setProperty('--y', endY + 'px');
-        setTimeout(() => particle.remove(), 800);
+        let gx, gy, pull;
+        if (bee.dash > now) {
+            gx = target.x; gy = target.y; pull = 0.012;
+        } else {
+            if (bee.dash) bee.dash = 0;
+            bee.orbit += dt * 0.0017;
+            const r = 34 + 10 * Math.sin(now / 900 + bee.heading);
+            gx = bee.exploring ? bee.spot.x : target.x + Math.cos(bee.orbit) * r;
+            gy = bee.exploring ? bee.spot.y : target.y - 26 + Math.sin(bee.orbit) * r * 0.6;
+            pull = bee.exploring ? 0.0016 : 0.0028;
+        }
+        // Wander: the heading drifts randomly, which gives the loopy bee flight.
+        bee.heading += rand(-0.5, 0.5);
+        const wander = bee.dash > now ? 0 : 0.045;
+        bee.vx += ((gx - bee.x) * pull + Math.cos(bee.heading) * wander) * dt * 0.06;
+        bee.vy += ((gy - bee.y) * pull + Math.sin(bee.heading) * wander) * dt * 0.06;
+        const drag = bee.dash > now ? 0.86 : 0.93;
+        bee.vx *= drag; bee.vy *= drag;
+        bee.x += bee.vx * dt * 0.06;
+        bee.y += bee.vy * dt * 0.06;
+        bee.x = Math.max(4, Math.min(W() - 28, bee.x));
+        bee.y = Math.max(4, Math.min(H() - 28, bee.y));
+        // Tiny fast jitter on top: wings.
+        const jx = rand(-0.7, 0.7), jy = rand(-0.9, 0.9);
+        // The bee emoji faces left; flip it when flying right.
+        const face = bee.vx > 0.15 ? -1 : 1;
+        bee.el.style.transform = `translate(${(bee.x + jx).toFixed(1)}px, ${(bee.y + jy).toFixed(1)}px) scaleX(${face})`;
     }
-}
-function triggerCrownReward() {
-    user.crowns++;
-    for (let i = 0; i < 50; i++) {
-        let particleType = Math.random() > 0.5 ? 'reward-particle-pollen' : 'reward-particle-heart';
-        let particle = document.createElement('div');
-        particle.classList.add(particleType);
-        particle.innerHTML = particleType === 'reward-particle-heart' ? '❤️' : '🌸';
-        document.body.appendChild(particle);
-        const angle = Math.random() * 360;
-        const distance = Math.random() * 150 + 50;
-        const endX = Math.cos(angle * (Math.PI / 180)) * distance;
-        const endY = Math.sin(angle * (Math.PI / 180)) * distance;
-        particle.style.setProperty('--x', endX + 'px');
-        particle.style.setProperty('--y', endY + 'px');
-        setTimeout(() => particle.remove(), 2000);
+
+    if (still) {
+        // Reduced motion: the bees just sit by the Boys, no flying.
+        const place = () => swarm.forEach((b, i) => {
+            const t = home();
+            b.el.style.transform = `translate(${t.x - 40 + i * 30}px, ${t.y - 44}px)`;
+        });
+        place();
+        window.addEventListener('resize', place);
+        document.addEventListener('tab:shown', place);
+        return;
     }
-    if (user.crowns === 5) {
-        setTimeout(() => { alert("Thank you for supporting!"); }, 1000);
+
+    let last = performance.now();
+    function frame(now) {
+        const dt = Math.min(50, now - last);
+        last = now;
+        swarm.forEach((b) => step(b, now, dt));
+        requestAnimationFrame(frame);
     }
-    user.bees = STARTING_BEES;
-    createInitialBees();
-    saveUser();
-    updateUI();
-}
-initializeUser();
+    requestAnimationFrame(frame);
+})();
 
 // ---------- Companion browser: grid, filters, profile popup ----------
 (function companionBrowser() {

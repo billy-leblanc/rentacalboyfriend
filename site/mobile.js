@@ -113,30 +113,30 @@
     if (log) requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
   });
 
-  // ---------- Daily streak (come back tomorrow to keep it) ----------
-  (function streak() {
-    const chip = document.getElementById('streak-chip');
-    const countEl = document.getElementById('streak-count');
-    if (!chip || !countEl) return;
-    const KEY = 'cbf-streak';
-    const day = (d) => d.toLocaleDateString('en-CA'); // YYYY-MM-DD in local time
-    const today = day(new Date());
-    const yesterday = day(new Date(Date.now() - 86400000));
-    let data = { last: null, days: 0 };
-    try { data = JSON.parse(store.get(KEY)) || data; } catch { /* start fresh */ }
-    let grew = false;
-    if (data.last !== today) {
-      data.days = data.last === yesterday ? data.days + 1 : 1;
-      data.last = today;
-      grew = data.days > 1;
-      store.set(KEY, JSON.stringify(data));
+  // ---------- Filter clouds: each shows what's picked; Poof clears them with a puff ----------
+  (function filterClouds() {
+    const fields = document.querySelectorAll('.filter-field');
+    const poof = document.getElementById('filter-clear');
+    function sync() {
+      fields.forEach((field) => {
+        const select = field.querySelector('select');
+        const label = field.querySelector('.cloud-label');
+        if (!select || !label) return;
+        const picked = select.selectedOptions[0];
+        const on = Boolean(select.value);
+        label.textContent = on ? (picked.dataset.short || picked.textContent) : label.dataset.default;
+        field.classList.toggle('on', on);
+      });
     }
-    countEl.textContent = data.days;
-    chip.hidden = false;
-    if (grew) {
-      chip.classList.add('streak-up');
-      setTimeout(() => toast(`🔥 ${data.days}-day streak! See you tomorrow.`), 900);
-    }
+    fields.forEach((field) => field.querySelector('select')?.addEventListener('change', () => {
+      sync(); play('tick'); buzz(8);
+    }));
+    poof?.addEventListener('click', () => {
+      poof.classList.remove('poofing'); void poof.offsetWidth; poof.classList.add('poofing');
+      play('tick'); buzz([6, 30, 6]);
+    });
+    document.addEventListener('companions:update', sync);
+    sync();
   })();
 
   // ---------- Vision board (Boys tab): a Pinterest-style board of pins ----------
@@ -166,6 +166,7 @@
     function persist() {
       store.set(SAVED_KEY, JSON.stringify([...saved]));
       savedCount.textContent = saved.size;
+      savedCount.hidden = saved.size === 0;
     }
 
     function pinFor(c, i) {

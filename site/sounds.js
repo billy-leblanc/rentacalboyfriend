@@ -99,6 +99,32 @@ window.Sounds = (function () {
     bell(ac, note(-13), t + 0.6, 0.7, 0.45);
   };
 
+  // Buzz: a bee. A low sawtooth hum, fluttered by a fast wobble like wings, bending as it flies off.
+  SOUNDS.buzz = function (ac) {
+    const t = ac.currentTime + 0.01;
+    const hum = ac.createOscillator();
+    const wings = ac.createOscillator();
+    const wingDepth = ac.createGain();
+    const soften = ac.createBiquadFilter();
+    const env = ac.createGain();
+    hum.type = 'sawtooth';
+    hum.frequency.setValueAtTime(175, t);
+    hum.frequency.linearRampToValueAtTime(215, t + 0.25);
+    hum.frequency.linearRampToValueAtTime(160, t + 0.7);
+    wings.frequency.value = 38;
+    wingDepth.gain.value = 0.35;
+    soften.type = 'lowpass';
+    soften.frequency.value = 900;
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(0.5, t + 0.05);
+    env.gain.setValueAtTime(0.5, t + 0.45);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+    wings.connect(wingDepth).connect(env.gain);
+    hum.connect(soften).connect(env).connect(master);
+    hum.start(t); wings.start(t);
+    hum.stop(t + 0.8); wings.stop(t + 0.8);
+  };
+
   SOUNDS.finale = function (ac) {
     const t = ac.currentTime + 0.05;
     [0, 4, 7, 12, 16, 19, 24].forEach((st, i) => bell(ac, note(st), t + i * 0.055, 0.5, 0.6));

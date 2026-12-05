@@ -40,25 +40,6 @@
         </div>
       </div>
       
-      <div class="game-counters">
-          <div id="streak-chip" class="pollen-counter streak-chip" title="Day streak: come back tomorrow to keep it going" hidden>
-            <span id="streak-count">1</span>
-            <span class="pollen-icon" aria-hidden="true">🔥</span>
-          </div>
-          <div id="pollen-counter-container" class="pollen-counter">
-            <span id="pollen-count">0</span>
-            <span class="pollen-icon">🌸</span>
-          </div>
-          <div id="bee-counter-container" class="pollen-counter">
-            <span id="bee-count">2</span>
-            <span class="pollen-icon">🐝</span>
-          </div>
-          <div id="crown-inventory" class="pollen-counter">
-            <span id="crown-count">0</span>
-            <span class="pollen-icon">👑</span>
-          </div>
-      </div>
-      
       <nav class="main-nav">
         <a href="#companions" class="btn">Companions</a>
         <a href="#services" class="btn">Services</a>
@@ -102,23 +83,26 @@
             <div class="filter-bar" role="search" aria-label="Filter companions">
                 <div class="filter-field">
                     <label for="filter-height">Height</label>
+                    <span class="cloud-label" aria-hidden="true" data-default="Height">Height</span>
                     <select id="filter-height">
                         <option value="">Any height</option>
-                        <option value="short">Under 5'8"</option>
-                        <option value="mid">5'8" – 5'11"</option>
-                        <option value="tall">6'0" and up</option>
+                        <option value="short" data-short="&lt; 5'8&quot;">Under 5'8"</option>
+                        <option value="mid" data-short="5'8&quot;–5'11&quot;">5'8" – 5'11"</option>
+                        <option value="tall" data-short="6'+">6'0" and up</option>
                     </select>
                 </div>
                 <div class="filter-field">
                     <label for="filter-hair">Hair color</label>
+                    <span class="cloud-label" aria-hidden="true" data-default="Hair">Hair</span>
                     <select id="filter-hair"><option value="">Any hair color</option></select>
                 </div>
                 <div class="filter-field">
                     <label for="filter-eyes">Eye color</label>
+                    <span class="cloud-label" aria-hidden="true" data-default="Eyes">Eyes</span>
                     <select id="filter-eyes"><option value="">Any eye color</option></select>
                 </div>
-                <button type="button" id="filter-saved" class="saved-chip app-only" aria-pressed="false">♥ Saved <span id="saved-count">0</span></button>
-                <button type="button" id="filter-clear" class="btn btn-small">Clear</button>
+                <button type="button" id="filter-saved" class="saved-chip app-only" aria-pressed="false" aria-label="Saved Boy Friends">Saved <span id="saved-count" class="saved-count">0</span></button>
+                <button type="button" id="filter-clear" class="btn btn-small" aria-label="Clear filters">Poof</button>
             </div>
             <p id="filter-count" class="filter-count" aria-live="polite"></p>
 
