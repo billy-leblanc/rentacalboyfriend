@@ -8,7 +8,7 @@
   // Old in-page links (#companions, #consultation, ...) open the matching tab.
   const ALIAS = {
     companions: 'boys', consultation: 'book', reviews: 'chat', 'idea-generator': 'play',
-    'quiz-section': 'play', services: 'play', 'how-it-works': 'home', 'our-story': 'home',
+    'quiz-section': 'play', 'how-it-works': 'home', 'our-story': 'home',
     'friendship-stories': 'home'
   };
   const body = document.body;

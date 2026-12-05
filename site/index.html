@@ -42,7 +42,7 @@
       
       <nav class="main-nav">
         <a href="#companions" class="btn">Companions</a>
-        <a href="#services" class="btn">Services</a>
+        <a href="#consultation" class="btn">Book</a>
         <a href="#reviews" class="btn">Reviews</a>
         <a href="safety.html" class="btn">Safety</a>
         <a href="apply.html" class="btn">Join Us</a>
@@ -57,22 +57,13 @@
       <img src="images/art/sailboat-flyer.jpg" alt="" width="900" height="721">
     </figure>
     <div class="hero-content">
-      <h1>Break Out of the Berkeley Bubble.</h1>
-      <p>A student-run startup connecting Cal students for fun, platonic hangouts. Step outside your social circle and explore campus with a new friend.</p>
+      <h1>Rent a Boy Friend for the day.</h1>
+      <p>Fun, verified, always platonic. Cal &amp; Stanford students only.</p>
       <div class="hero-actions">
         <a href="#companions" class="btn">Browse Companions</a>
         <a href="#consultation" class="btn">Plan a Hangout</a>
       </div>
     </div>
-  </section>
-  <section class="social-proof-bar" data-tab="home">
-      <div class="container">
-          <span>For Cal Students, By Cal Students</span>
-          <i class="fas fa-heart"></i>
-          <span>100% Platonic & Professional</span>
-          <i class="fas fa-heart"></i>
-          <span>A New Way to Meet People</span>
-      </div>
   </section>
   <main>
     <section id="companions" data-tab="boys">
@@ -202,15 +193,6 @@
         </div>
     </section>
 
-    <section id="services" data-tab="play">
-      <div class="container">
-        <h2>Need a Friend For...</h2>
-        <div class="services-grid">
-          <div class="service-card"><i class="fas fa-user-tie"></i><h3>Formal Events</h3><p>A reliable and fun plus-one for a university gala, wedding, or fancy dinner.</p></div>
-          <div class="service-card"><i class="fas fa-coffee"></i><h3>Casual Hangouts</h3><p>Want to grab a coffee, see a movie, or just explore the city with someone new?</p></div>
-        </div>
-      </div>
-    </section>
     <section id="idea-generator" class="idea-generator-section" data-tab="play">
         <div class="container">
             <h2>Need an Idea for Our Hangout?</h2>
@@ -254,13 +236,6 @@
                 </div>
         </div>
     </section>
-    <section class="pilot-program-cta" data-tab="book">
-        <div class="container">
-            <h2>Pilot Program</h2>
-            <p>A flat <strong>$5 booking fee</strong> locks in your hangout once your companion confirms. Companions keep <strong>100% of their rate and tips</strong>, which you pay them directly. You also cover activity costs like coffee, food, or tickets.</p>
-            <a href="#consultation" class="btn">Book a Hangout</a>
-        </div>
-    </section>
     
     <section id="consultation" class="idea-generator-section" data-tab="book">
         <div class="container">
@@ -269,6 +244,7 @@
                 <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
                 <h3>Let's Plan Something Fun!</h3>
+                <p class="fee-line"><i class="fas fa-tag"></i> A flat <strong>$5 booking fee</strong> once your Boy Friend confirms. He keeps 100% of his rate and tips; you cover the coffee, food, or tickets.</p>
                 <p class="form-intro">We'll get back to you within 24 hours to verify your student status and confirm the details. No pressure at all!</p>
 
                 <div class="form-group">
@@ -321,14 +297,13 @@
                 </fieldset>
       
                 <div class="form-group">
-                    <label for="occasion">What's the Occasion?</label>
-                    <select name="occasion" id="occasion" required>
-                        <option value="" disabled selected>Select an option...</option>
-                        <option value="Casual Hangout">☕ A Casual Hangout</option>
-                        <option value="Social Event">🎉 A Social Event</option>
-                        <option value="Formal Event">🤵 A Formal Event</option>
-                        <option value="Something Else">🤔 Something Else!</option>
-                    </select>
+                    <fieldset class="occasion-chips">
+                        <legend>What's the occasion?</legend>
+                        <input type="radio" name="occasion" id="occ-casual" value="Casual Hangout" required><label for="occ-casual">☕ Casual hangout</label>
+                        <input type="radio" name="occasion" id="occ-social" value="Social Event"><label for="occ-social">🎉 Party or event</label>
+                        <input type="radio" name="occasion" id="occ-formal" value="Formal Event"><label for="occ-formal">🤵 Formal plus-one</label>
+                        <input type="radio" name="occasion" id="occ-other" value="Something Else"><label for="occ-other">🤔 Something else</label>
+                    </fieldset>
                 </div>
                 
                 <div class="form-group">

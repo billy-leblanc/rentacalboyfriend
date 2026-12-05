@@ -12,7 +12,8 @@ Claude asks questions in small groups; Billy answers in his own words (typing or
 - [x] Session 1: why entertainment, what customers should feel, what it must never become
 - [x] Session 2: the Boy Friends: who they are, how they're treated, what they get out of it
 - [x] Session 3: the 5-year picture: scale, cities, culture, what success and failure look like
-- [ ] Claude writes a **Vision & Values** summary; Billy edits until it sounds like him
+- [x] Claude writes a **Vision & Values** summary; Billy edits until it sounds like him
+      (approved by Billy, Dec 5, 2026: see VISION.md)
 
 ## Step 2: Market analysis
 Study real rental-companion markets to learn what works, what fails, and what's legal.

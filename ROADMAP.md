@@ -15,13 +15,14 @@ Blockers (can't launch without):
 Decisions for Billy (see the experience audit in chat, Dec 5):
 - [x] Cloud buttons: Billy's own cloud style (bumps all around, inward hooks), golden-ratio
       shapes. Boys tab filters are a row of five clouds: Saved · Height · Hair · Eyes · Poof.
-- [ ] Hero headline and first line (say "rent a Boy Friend", platonic, students-only in 5 seconds).
+- [x] Hero headline: "Rent a Boy Friend for the day." / "Fun, verified, always platonic. Cal & Stanford students only."
 - [x] Bees: counters (🔥 🌸 🐝 👑) removed; bees kept. They float lazily on slow overlapping
       waves; the middle of their drift leans a little toward the Boys button (about 2× chance
       nearby, never on it, never over the tab bar). Tap one: buzz sound + real vibration.
 - [x] Nice-message popups slowed down (first after 90s, then every 3 min).
-- [ ] Cut or fold in: "Need a Friend For..." cards, Pilot Program block, social-proof strip.
-- [ ] Booking flow: occasion chips, school from email, student ID only the first time.
+- [x] Cut "Need a Friend For..." cards (now occasion chips in the booking form), Pilot Program block
+      (now one fee line at the top of Book), and the light-blue social-proof strip.
+- [ ] Booking flow: school from email, student ID only the first time. (Occasion chips done.)
 
 - [ ] Check iPhone vibration on Billy's phone (uses the iOS 18 switch-haptic trick; older iOS
       can't vibrate from a website). Fuller haptics come with the App Store app.

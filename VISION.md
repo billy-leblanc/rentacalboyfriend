@@ -1,6 +1,6 @@
 # Cal Boy Friend: Vision & Values
 
-*Draft 2, December 3, 2026. Written in Billy's voice. Billy edits until it sounds exactly like him.*
+*Approved by Billy, December 5, 2026. Written in Billy's voice.*
 
 ## What this is
 
