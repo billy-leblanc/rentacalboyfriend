@@ -76,6 +76,24 @@ window.Sounds = (function () {
   }
 
   // Ta-da: a quick sparkly run up two octaves and a final shimmer.
+  // Bonk: a sad little slide down, for "nice try bozo".
+  SOUNDS.bonk = function (ac) {
+    const t = ac.currentTime + 0.01;
+    const osc = ac.createOscillator();
+    const env = ac.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(420, t);
+    osc.frequency.exponentialRampToValueAtTime(90, t + 0.35);
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(0.35, t + 0.01);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    osc.connect(env).connect(master);
+    osc.start(t);
+    osc.stop(t + 0.45);
+    bell(ac, note(-12), t + 0.42, 0.5, 0.5);
+    bell(ac, note(-13), t + 0.6, 0.7, 0.45);
+  };
+
   SOUNDS.finale = function (ac) {
     const t = ac.currentTime + 0.05;
     [0, 4, 7, 12, 16, 19, 24].forEach((st, i) => bell(ac, note(st), t + i * 0.055, 0.5, 0.6));

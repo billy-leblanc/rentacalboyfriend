@@ -20,6 +20,23 @@ function cleanText(value, maxLength) {
     .slice(0, maxLength);
 }
 
+// Obvious code-injection attempts. Messages are always shown as plain text, so these could
+// never run anyway; this just keeps junk out of the chat if someone bypasses the website.
+// Keep in sync with INJECTION_PATTERNS in site/main.js (which shows the "nice try bozo" popup).
+const INJECTION_PATTERNS = [
+  /<\/?[a-z][a-z0-9-]*(\s[^<>]*)?>/i,
+  /<\s*(script|iframe|img|svg|object|embed|style)\b/i,
+  /javascript\s*:/i,
+  /\bon(error|load|click|dblclick|mouse\w*|pointer\w*|focus\w*|blur|key\w*|submit|change|input|toggle|begin|end|animation\w*|transition\w*|scroll|wheel|drag\w*|copy|paste|touch\w*)\s*=/i,
+  /\b(document\.cookie|alert\s*\(|eval\s*\(|fetch\s*\()/i,
+  /\$\{[^}]*\}|\{\{[^}]*\}\}/,
+  /['"]\s*(or|and)\s+['"]?\w+['"]?\s*=\s*['"]?\w+/i,
+  /;\s*(drop|delete|truncate|insert|update)\s+(table|from|into)\b/i,
+  /\bunion\s+(all\s+)?select\b/i,
+  /['"]\s*(--|#)\s*$|\/\*.*\*\//
+];
+const looksLikeInjection = (text) => INJECTION_PATTERNS.some((re) => re.test(text));
+
 // Whole number from 1 to 5, whatever was submitted.
 function cleanRating(value) {
   const n = Math.round(Number(value));
@@ -57,6 +74,9 @@ exports.handler = async (event) => {
     const comment = cleanText(data.comment, MAX_COMMENT);
     if (!comment) {
       return { statusCode: 200, body: JSON.stringify({ message: 'Empty review, skipped.' }) };
+    }
+    if (looksLikeInjection(author) || looksLikeInjection(comment)) {
+      return { statusCode: 200, body: JSON.stringify({ message: 'Nice try. Skipped.' }) };
     }
 
     const mutations = [

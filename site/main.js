@@ -123,6 +123,62 @@ async function fetchReviews() {
 }
 fetchReviews();
 
+// Obvious code-injection attempts (HTML tags, scripts, event handlers, SQL, template tricks).
+// Purely for fun: the chat is already safe because messages are shown as plain text.
+// Careful not to catch normal chat like "<3" or "a < b".
+const INJECTION_PATTERNS = [
+  /<\/?[a-z][a-z0-9-]*(\s[^<>]*)?>/i,                 // <b>, <img src=x>, </div>
+  /<\s*(script|iframe|img|svg|object|embed|style)\b/i, // unclosed dangerous tags
+  /javascript\s*:/i,
+  /\bon(error|load|click|dblclick|mouse\w*|pointer\w*|focus\w*|blur|key\w*|submit|change|input|toggle|begin|end|animation\w*|transition\w*|scroll|wheel|drag\w*|copy|paste|touch\w*)\s*=/i, // onerror=, onclick=
+  /\b(document\.cookie|alert\s*\(|eval\s*\(|fetch\s*\()/i,
+  /\$\{[^}]*\}|\{\{[^}]*\}\}/,                       // ${...} or {{...}}
+  /['"]\s*(or|and)\s+['"]?\w+['"]?\s*=\s*['"]?\w+/i,   // ' OR 1=1
+  /;\s*(drop|delete|truncate|insert|update)\s+(table|from|into)\b/i,
+  /\bunion\s+(all\s+)?select\b/i,
+  /['"]\s*(--|#)\s*$|\/\*.*\*\//                    // admin'-- and /* */
+];
+const looksLikeInjection = (text) => INJECTION_PATTERNS.some(re => re.test(text));
+
+function niceTryBozo() {
+  if (window.Sounds) window.Sounds.play('bonk');
+  document.querySelector('.bozo-popup')?.remove();
+  const overlay = document.createElement('div');
+  overlay.className = 'bozo-popup';
+  overlay.setAttribute('role', 'alertdialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'bozo-title');
+  const card = document.createElement('div');
+  card.className = 'bozo-card';
+  const emoji = document.createElement('div');
+  emoji.className = 'bozo-emoji';
+  emoji.textContent = '\u{1F921}';
+  emoji.setAttribute('aria-hidden', 'true');
+  const title = document.createElement('h3');
+  title.id = 'bozo-title';
+  title.textContent = 'nice try bozo';
+  const small = document.createElement('p');
+  small.textContent = 'This chat only speaks plain text.';
+  const ok = document.createElement('button');
+  ok.type = 'button';
+  ok.className = 'btn btn-small';
+  ok.textContent = 'ok fine';
+  card.append(emoji, title, small, ok);
+  overlay.appendChild(card);
+  document.body.appendChild(overlay);
+
+  const close = () => {
+    overlay.remove();
+    document.removeEventListener('keydown', onKey);
+    document.getElementById('comment')?.focus();
+  };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  ok.addEventListener('click', close);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', onKey);
+  ok.focus();
+}
+
 if (chatForm) {
   const nameInput = chatForm.querySelector('#author');
   const textInput = chatForm.querySelector('#comment');
@@ -152,6 +208,7 @@ if (chatForm) {
     const comment = textInput.value.trim();
     if (!name) { nameInput.focus(); chatError.textContent = 'Add your name first.'; chatError.hidden = false; return; }
     if (!comment) { textInput.focus(); return; }
+    if (looksLikeInjection(name) || looksLikeInjection(comment)) { niceTryBozo(); return; }
 
     chatSend.disabled = true;
     try {
