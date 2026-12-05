@@ -38,7 +38,7 @@ Renters:
 - [ ] **Show the full price on every card:** "$20/hr + $5 booking fee". No surprises.
 - [ ] **Sticky "Book" button on mobile** that follows you down the page.
 - [ ] **Tap stars to rate** instead of typing a number; a one-tap review link texted after each hangout.
-- [ ] **Swap the three "Friendship Stories" for real quotes** from the interviews (with permission).
+- [x] **Swap the three "Friendship Stories" for real quotes** from the interviews (done Dec 4: "Heard on Campus").
 - [ ] Homepage says "platonic, fun, students only" within five seconds (interviews: people hear "dating").
 
 Boy Friends:
