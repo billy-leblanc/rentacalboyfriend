@@ -162,3 +162,38 @@ window.Sounds = (function () {
     isMuted
   };
 })();
+
+/*
+ * Real phone vibration. Use: Haptics.buzz(20) or Haptics.buzz([18, 22, 18, 22, 30])
+ * Android: the normal vibrate API, pattern and all.
+ * iPhone: Safari ignores vibrate(), but flipping a hidden on/off switch makes the phone do its own
+ * haptic tap (iOS 18 and up). We tap once per "on" pulse of the pattern. Only works right after
+ * the person touches the screen, which is when we use it anyway.
+ */
+window.Haptics = (function () {
+  function iosTap() {
+    const label = document.createElement('label');
+    label.setAttribute('aria-hidden', 'true');
+    label.style.display = 'none';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.setAttribute('switch', '');
+    label.appendChild(input);
+    document.head.appendChild(label);
+    label.click();
+    label.remove();
+  }
+  return {
+    buzz(pattern) {
+      try {
+        if (typeof navigator.vibrate === 'function') { navigator.vibrate(pattern); return; }
+        const steps = Array.isArray(pattern) ? pattern : [pattern];
+        let at = 0;
+        steps.forEach((ms, i) => {
+          if (i % 2 === 0) setTimeout(iosTap, at); // even steps vibrate, odd steps are pauses
+          at += ms;
+        });
+      } catch { /* vibration is a nice-to-have */ }
+    }
+  };
+})();

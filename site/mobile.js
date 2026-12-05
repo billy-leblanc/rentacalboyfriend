@@ -13,7 +13,7 @@
   };
   const body = document.body;
   const mq = window.matchMedia('(max-width: 768px)');
-  const buzz = (ms) => { if (navigator.vibrate) navigator.vibrate(ms); };
+  const buzz = (ms) => { if (window.Haptics) window.Haptics.buzz(ms); };
   const play = (name) => { if (window.Sounds) window.Sounds.play(name); };
   const store = {
     get(key) { try { return localStorage.getItem(key); } catch { return null; } },

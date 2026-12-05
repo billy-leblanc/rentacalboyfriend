@@ -16,15 +16,15 @@ Decisions for Billy (see the experience audit in chat, Dec 5):
 - [x] Cloud buttons: Billy's own cloud style (bumps all around, inward hooks), golden-ratio
       shapes. Boys tab filters are a row of five clouds: Saved · Height · Hair · Eyes · Poof.
 - [ ] Hero headline and first line (say "rent a Boy Friend", platonic, students-only in 5 seconds).
-- [x] Bees: counters (🔥 🌸 🐝 👑) removed; bees kept. They wander like bees and, without making
-      it obvious, end up near the Boys button about twice as often as chance (a quiet eye-draw).
-      Tap one: it buzzes (sound everywhere, vibration on Android) and zips off. No navigation.
+- [x] Bees: counters (🔥 🌸 🐝 👑) removed; bees kept. They float lazily on slow overlapping
+      waves; the middle of their drift leans a little toward the Boys button (about 2× chance
+      nearby, never on it, never over the tab bar). Tap one: buzz sound + real vibration.
 - [x] Nice-message popups slowed down (first after 90s, then every 3 min).
 - [ ] Cut or fold in: "Need a Friend For..." cards, Pilot Program block, social-proof strip.
 - [ ] Booking flow: occasion chips, school from email, student ID only the first time.
 
-- [ ] Real phone haptics for the bees (iPhone Safari blocks website vibration): comes with the
-      App Store app (Capacitor Haptics).
+- [ ] Check iPhone vibration on Billy's phone (uses the iOS 18 switch-haptic trick; older iOS
+      can't vibrate from a website). Fuller haptics come with the App Store app.
 
 ## Now (Billy)
 
