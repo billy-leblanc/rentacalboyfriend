@@ -391,7 +391,7 @@ function createHeart() {
     const box = document.getElementById('bee-container');
     if (!box) return;
     const COUNT = 2;
-    const LEAN = 0.3; // how far the drifting area leans toward the button (0 = none, 1 = on it)
+    const LEAN = 0.35; // how far the drifting area leans toward the button (0 = none, 1 = on it)
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const W = () => window.innerWidth;
     const H = () => window.innerHeight;
