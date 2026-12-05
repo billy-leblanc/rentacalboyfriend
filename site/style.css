@@ -853,3 +853,11 @@ h2::after {
     .hero::after { animation: none; }
     .logo:hover .logo-mark { transform: none; }
 }
+
+/* Heard on Campus: real quotes from Billy's street interviews */
+.story-card { margin: 0; }
+.story-card figcaption {
+    margin-top: 0.9rem; padding-left: 1rem;
+    font-family: var(--button-font); font-size: 1.15rem; color: var(--crayon-pink);
+}
+.story-card figcaption::before { content: '\2014\00a0'; }
