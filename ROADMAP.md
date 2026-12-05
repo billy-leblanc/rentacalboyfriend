@@ -3,6 +3,23 @@
 Mission and principles: see `CLAUDE.md`. Short version: an entertainment company selling a fun,
 platonic Boy Friend rental, with the least possible friction and Steve Jobs-level detail.
 
+## Go-live checklist (Dec 5, 2026: "almost done")
+
+Blockers (can't launch without):
+- [ ] At least 3 real, verified Boy Friends on the board; set `SHOW_SAMPLE_PROFILES = false`.
+- [ ] $5 Stripe Payment Link created and tested end to end (book → confirm → pay).
+- [ ] rentacalboyfriend.com bought and connected.
+- [ ] Two-factor login on Netlify, GitHub, Sanity, Stripe, Instagram.
+- [ ] One full test booking on an iPhone, start to finish, by someone who isn't Billy.
+
+Decisions for Billy (see the experience audit in chat, Dec 5):
+- [ ] Cloud buttons: trace Billy's own hand-drawn cloud (photo → SVG), like the sailboat.
+- [ ] Hero headline and first line (say "rent a Boy Friend", platonic, students-only in 5 seconds).
+- [ ] Bee/pollen/crown game: tie it to the experience or cut it.
+- [ ] Cut or fold in: "Need a Friend For..." cards, Pilot Program block, compliment popup,
+      social-proof strip.
+- [ ] Booking flow: occasion chips, school from email, student ID only the first time.
+
 ## Now (Billy)
 
 - [ ] Buy back **rentacalboyfriend.com** (next paycheck). Use a yearly registrar (Cloudflare,

@@ -8,7 +8,9 @@ a party, a formal, or an afternoon around the Bay. People book us the way they'd
 escape room: because it's fun and it makes a great story.
 
 It's a fun Berkeley project: do things that don't scale while we're small, and never let it get
-corporate or boring. Kindness is the first thing we look for in a Boy Friend.
+corporate or boring. Kindness is the first thing we look for in a Boy Friend. Every piece of the
+site must contribute to the experience: if something isn't fun or doesn't move someone toward a
+hangout, make it fun or cut it.
 
 Note the space: it's **Cal Boy Friend**, never "Cal Boyfriend", in all text.
 
