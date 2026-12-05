@@ -30,8 +30,8 @@ exports.handler = async () => {
       statusCode: 200,
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
-        // Browsers and Netlify's CDN may reuse the list for a minute.
-        'Cache-Control': 'public, max-age=60',
+        // Short cache so new chat messages show up within seconds.
+        'Cache-Control': 'public, max-age=10',
       },
       body: JSON.stringify({ result: Array.isArray(result) ? result : [] }),
     };

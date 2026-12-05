@@ -66,7 +66,7 @@ exports.handler = async (event) => {
           author,
           rating: cleanRating(data.rating),
           comment,
-          approved: false // never trust the form for this; only you approve in Sanity Studio
+          approved: true // the chat auto-approves; Billy moderates by deleting in Sanity Studio
         }
       }
     ];

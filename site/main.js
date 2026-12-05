@@ -1,15 +1,22 @@
-// Approved reviews come from our own Netlify function (netlify/functions/reviews.js),
-// so the browser never needs Sanity's CORS allowlist.
+// ---------- The Group Chat (reviews) ----------
+// Messages come from our own Netlify function (netlify/functions/reviews.js), so the browser
+// never needs Sanity's CORS allowlist. New messages post through the Netlify review-form and
+// are auto-approved; Billy moderates by deleting in Sanity Studio.
+// Everything people type is rendered with textContent, never innerHTML.
 const REVIEWS_URL = '/.netlify/functions/reviews';
+const NAME_KEY = 'cbf-chat-name';
 const reviewsContainer = document.getElementById('reviews-container');
 const reviewsSummary = document.getElementById('reviews-summary');
-const reviewsMoreBtn = document.getElementById('reviews-more');
-const REVIEWS_PAGE = 6;
+const chatForm = document.getElementById('chat-form');
+const chatError = document.getElementById('chat-error');
+const chatSend = document.getElementById('chat-send');
+const BUBBLE_TINTS = ['tint-pink', 'tint-blue', 'tint-green', 'tint-purple', 'tint-orange'];
 
 function heartsFor(rating) {
   const wrap = document.createElement('span');
   wrap.className = 'review-hearts';
-  wrap.setAttribute('aria-label', `${rating} out of 5`);
+  wrap.setAttribute('role', 'img');
+  wrap.setAttribute('aria-label', `${rating} out of 5 hearts`);
   for (let i = 0; i < 5; i++) {
     const heart = document.createElement('i');
     heart.className = i < rating ? 'fas fa-heart' : 'far fa-heart';
@@ -18,83 +25,166 @@ function heartsFor(rating) {
   return wrap;
 }
 
-function reviewCardFor(review) {
-  const name = (review.author || review.name || 'Anonymous').trim();
-  const rating = Math.max(0, Math.min(5, Math.round(Number(review.rating) || 0)));
-  const card = document.createElement('article');
-  card.className = 'review-card';
-
-  const header = document.createElement('div');
-  header.className = 'review-header';
-  const initial = document.createElement('span');
-  initial.className = 'review-avatar';
-  initial.textContent = name.charAt(0).toUpperCase();
-  const who = document.createElement('div');
-  who.className = 'review-who';
-  const author = document.createElement('strong');
-  author.textContent = name;
-  const date = document.createElement('small');
-  if (review._createdAt) {
-    date.textContent = new Date(review._createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-  }
-  who.append(author, date);
-  header.append(initial, who, heartsFor(rating));
-
-  const comment = document.createElement('p');
-  comment.className = 'review-comment';
-  comment.textContent = review.comment || '';
-  card.append(header, comment);
-
-  if ((review.comment || '').length > 160) {
-    comment.classList.add('clamped');
-    const more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'review-readmore';
-    more.textContent = 'Read more';
-    more.addEventListener('click', () => {
-      const open = comment.classList.toggle('clamped');
-      more.textContent = open ? 'Read more' : 'Show less';
-    });
-    card.appendChild(more);
-  }
-  return card;
+// Same name, same bubble color, every time.
+function tintFor(name) {
+  let h = 0;
+  for (const ch of name) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return BUBBLE_TINTS[h % BUBBLE_TINTS.length];
 }
+
+function timeAgo(iso) {
+  if (!iso) return '';
+  const then = new Date(iso);
+  const mins = Math.round((Date.now() - then.getTime()) / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.round(hours / 24);
+  if (days < 7) return `${days}d ago`;
+  const sameYear = then.getFullYear() === new Date().getFullYear();
+  return then.toLocaleDateString('en-US', sameYear ? { month: 'short', day: 'numeric' } : { month: 'short', year: 'numeric' });
+}
+
+function clampRating(value) {
+  return Math.max(1, Math.min(5, Math.round(Number(value)) || 5));
+}
+
+function messageFor(review, mine) {
+  const name = String(review.author || 'Anonymous').trim() || 'Anonymous';
+  const row = document.createElement('div');
+  row.className = 'chat-row' + (mine ? ' mine' : '');
+
+  const avatar = document.createElement('span');
+  avatar.className = `chat-avatar ${tintFor(name)}`;
+  avatar.textContent = name.charAt(0).toUpperCase();
+  avatar.setAttribute('aria-hidden', 'true');
+
+  const bubble = document.createElement('div');
+  bubble.className = `chat-bubble ${mine ? 'tint-mine' : tintFor(name)}`;
+  const meta = document.createElement('div');
+  meta.className = 'chat-meta';
+  const who = document.createElement('strong');
+  who.textContent = mine ? `${name} (you)` : name;
+  meta.append(who, heartsFor(clampRating(review.rating)));
+  const text = document.createElement('p');
+  text.className = 'chat-text';
+  text.textContent = review.comment || '';
+  const time = document.createElement('time');
+  time.className = 'chat-time';
+  if (review._createdAt) time.dateTime = review._createdAt;
+  time.textContent = timeAgo(review._createdAt);
+  bubble.append(meta, text, time);
+
+  row.append(avatar, bubble);
+  return row;
+}
+
+function setStatus(message) {
+  const p = document.createElement('p');
+  p.className = 'chat-status';
+  p.textContent = message;
+  reviewsContainer.replaceChildren(p);
+}
+
+function renderSummary(messages) {
+  if (!messages.length) { reviewsSummary.hidden = true; return; }
+  const avg = messages.reduce((sum, r) => sum + clampRating(r.rating), 0) / messages.length;
+  const big = document.createElement('span');
+  big.className = 'reviews-avg';
+  big.textContent = avg.toFixed(1);
+  const label = document.createElement('span');
+  label.textContent = `${messages.length} message${messages.length === 1 ? '' : 's'}`;
+  reviewsSummary.replaceChildren(big, heartsFor(Math.round(avg)), label);
+  reviewsSummary.hidden = false;
+}
+
+const scrollChatToBottom = () => { reviewsContainer.scrollTop = reviewsContainer.scrollHeight; };
+let chatMessages = [];
 
 async function fetchReviews() {
   try {
     const response = await fetch(REVIEWS_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { result } = await response.json();
-    if (!result || result.length === 0) {
-      reviewsContainer.innerHTML = '<p class="reviews-empty">No approved reviews yet. Be the first to leave one below!</p>';
+    // The function sends newest first; a chat reads oldest at the top, newest at the bottom.
+    chatMessages = (Array.isArray(result) ? result : []).slice().reverse();
+    renderSummary(chatMessages);
+    if (!chatMessages.length) {
+      setStatus('No messages yet. Say hi and be the first!');
       return;
     }
-    const clampRating = r => Math.max(1, Math.min(5, Math.round(Number(r.rating)) || 1));
-    const avg = result.reduce((sum, r) => sum + clampRating(r), 0) / result.length;
-    reviewsSummary.replaceChildren();
-    const big = document.createElement('span');
-    big.className = 'reviews-avg';
-    big.textContent = avg.toFixed(1);
-    const label = document.createElement('span');
-    label.textContent = `from ${result.length} review${result.length === 1 ? '' : 's'}`;
-    reviewsSummary.append(big, heartsFor(Math.round(avg)), label);
-    reviewsSummary.hidden = false;
-
-    let shown = 0;
-    reviewsContainer.replaceChildren();
-    function showMore() {
-      result.slice(shown, shown + REVIEWS_PAGE).forEach(r => reviewsContainer.appendChild(reviewCardFor(r)));
-      shown = Math.min(shown + REVIEWS_PAGE, result.length);
-      reviewsMoreBtn.hidden = shown >= result.length;
-    }
-    reviewsMoreBtn.onclick = showMore;
-    showMore();
+    reviewsContainer.replaceChildren(...chatMessages.map(r => messageFor(r, false)));
+    scrollChatToBottom();
   } catch (error) {
-    console.error("Error fetching reviews:", error);
-    reviewsContainer.innerHTML = '<p class="reviews-empty">Unable to load reviews right now.</p>';
+    console.error('Error loading the chat:', error);
+    setStatus("Couldn't load the chat right now. Try refreshing in a minute.");
   }
 }
 fetchReviews();
+
+if (chatForm) {
+  const nameInput = chatForm.querySelector('#author');
+  const textInput = chatForm.querySelector('#comment');
+
+  // Remember your name on this device so next time you just type and send.
+  try { nameInput.value = localStorage.getItem(NAME_KEY) || ''; } catch { /* private mode */ }
+
+  // The message box grows as you type, up to a few lines.
+  const autoGrow = () => {
+    textInput.style.height = 'auto';
+    textInput.style.height = `${Math.min(textInput.scrollHeight, 140)}px`;
+  };
+  textInput.addEventListener('input', autoGrow);
+
+  // Enter sends; Shift+Enter makes a new line.
+  textInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      chatForm.requestSubmit();
+    }
+  });
+
+  chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    chatError.hidden = true;
+    const name = nameInput.value.trim();
+    const comment = textInput.value.trim();
+    if (!name) { nameInput.focus(); chatError.textContent = 'Add your name first.'; chatError.hidden = false; return; }
+    if (!comment) { textInput.focus(); return; }
+
+    chatSend.disabled = true;
+    try {
+      const body = new URLSearchParams(new FormData(chatForm)).toString();
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      try { localStorage.setItem(NAME_KEY, name); } catch { /* private mode */ }
+      const rating = clampRating(new FormData(chatForm).get('rating'));
+      const posted = { author: name, rating, comment, _createdAt: new Date().toISOString() };
+      if (!chatMessages.length) reviewsContainer.replaceChildren();
+      chatMessages.push(posted);
+      reviewsContainer.appendChild(messageFor(posted, true));
+      renderSummary(chatMessages);
+      scrollChatToBottom();
+      if (window.Sounds) window.Sounds.play('twinkle');
+
+      textInput.value = '';
+      autoGrow();
+      textInput.focus();
+    } catch (error) {
+      console.error('Chat send failed:', error);
+      chatError.textContent = "That didn't send. Check your connection and try again.";
+      chatError.hidden = false;
+    } finally {
+      chatSend.disabled = false;
+    }
+  });
+}
 
 const ideaButton = document.getElementById('idea-button');
 const ideaOutput = document.getElementById('idea-output');

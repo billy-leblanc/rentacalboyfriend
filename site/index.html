@@ -351,28 +351,48 @@
 
     <section id="reviews">
       <div class="container">
-        <h2>What Other Students Are Saying</h2>
-        <div id="reviews-summary" class="reviews-summary" hidden></div>
-        <div id="reviews-container" class="reviews-grid"><p>Loading reviews...</p></div>
-        <div class="reviews-more"><button type="button" id="reviews-more" class="btn btn-small" hidden>Show more reviews</button></div>
-        <form name="review-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
-            <input type="hidden" name="form-name" value="review-form" />
-            <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-            <h3>Leave a Review</h3>
-            <div class="form-group">
-                <label for="author">Your Name:</label>
-                <input type="text" name="author" id="author" required maxlength="50" />
+        <h2>The Group Chat</h2>
+        <p class="section-intro">Rate your hangout, say hi, or say something nice. It posts right away.</p>
+
+        <div class="chat-window">
+            <div class="chat-header">
+                <img src="images/art/sailboat.svg" alt="" class="chat-header-mark" width="36" height="35">
+                <div class="chat-title">
+                    <strong>Cal Boy Friend Group Chat</strong>
+                    <div id="reviews-summary" class="reviews-summary" hidden></div>
+                </div>
             </div>
-            <div class="form-group">
-                <label for="rating">Rating (1-5):</label>
-                <input type="number" name="rating" id="rating" min="1" max="5" required />
+
+            <div id="reviews-container" class="chat-log" role="log" aria-label="Group chat messages" tabindex="0">
+                <p class="chat-status">Loading the chat...</p>
             </div>
-            <div class="form-group">
-                <label for="comment">Your Review:</label>
-                <textarea name="comment" id="comment" required maxlength="300"></textarea>
-            </div>
-            <button type="submit" class="btn">Submit Your Review</button>
-          </form>
+
+            <form name="review-form" id="chat-form" class="chat-composer" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
+                <input type="hidden" name="form-name" value="review-form" />
+                <p class="hidden-field"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+                <div class="composer-top">
+                    <label class="sr-only" for="author">Your name</label>
+                    <input type="text" name="author" id="author" required maxlength="50" placeholder="Your name" autocomplete="given-name" />
+                    <fieldset class="heart-picker">
+                        <legend class="sr-only">Your rating, in hearts</legend>
+                        <input type="radio" name="rating" id="rate-5" value="5" checked><label for="rate-5" title="5 hearts"><span class="sr-only">5 hearts</span></label>
+                        <input type="radio" name="rating" id="rate-4" value="4"><label for="rate-4" title="4 hearts"><span class="sr-only">4 hearts</span></label>
+                        <input type="radio" name="rating" id="rate-3" value="3"><label for="rate-3" title="3 hearts"><span class="sr-only">3 hearts</span></label>
+                        <input type="radio" name="rating" id="rate-2" value="2"><label for="rate-2" title="2 hearts"><span class="sr-only">2 hearts</span></label>
+                        <input type="radio" name="rating" id="rate-1" value="1"><label for="rate-1" title="1 heart"><span class="sr-only">1 heart</span></label>
+                    </fieldset>
+                </div>
+                <div class="composer-bottom">
+                    <label class="sr-only" for="comment">Message</label>
+                    <textarea name="comment" id="comment" required maxlength="300" rows="1" placeholder="Say something..."></textarea>
+                    <button type="submit" class="send-btn" id="chat-send" aria-label="Send">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <p id="chat-error" class="form-error" role="alert" hidden></p>
+            </form>
+        </div>
       </div>
     </section>
   </main>

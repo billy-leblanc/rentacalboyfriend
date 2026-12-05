@@ -15,10 +15,9 @@ platonic Boy Friend rental, with the least possible friction and Steve Jobs-leve
 
 ## Next (build)
 
-- [ ] **Unmoderated chat board** at the bottom of the homepage: messages post instantly (auto-approved).
-      Billy moderates by deleting. Needs a Sanity "message" type, a small Netlify function, and basic
-      automatic guards: length limit, rate limit per visitor, honeypot, and Billy's delete control.
-      Decide whether to auto-block phone numbers and links (keeps deals and spam off the board).
+- [x] **Group chat** (Dec 4): reviews became a chat. Messages post instantly (auto-approved) with
+      5-heart ratings; Billy moderates by deleting in Sanity Studio. Netlify's spam filter, a
+      honeypot, and length limits are the automatic guards.
 - [ ] Homepage copy pass for the entertainment mission (the hero currently pitches "breaking the bubble").
 - [ ] Tap-to-add interest chips on the companion application (less typing).
 - [ ] Full detail pass on every page and on mobile: copy, spacing, empty, loading, and error states.
