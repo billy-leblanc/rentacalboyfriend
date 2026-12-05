@@ -1,17 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 62" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <g stroke="#2F7BD0" stroke-width="2.2">
+  <style>
+    /* Billy's sailboat, riding the waves in place: the boat rocks and bobs (no travel),
+       the waves roll underneath, the wind lines breathe. Timings are Fibonacci-ish. */
+    .boat { transform-origin: 32px 55px; animation: rock 3.4s ease-in-out infinite; }
+    .sea { animation: roll 2.1s linear infinite; }
+    .wind { animation: breathe 3.4s ease-in-out infinite; }
+    @keyframes rock {
+      0%, 100% { transform: rotate(-3deg) translateY(0); }
+      25% { transform: rotate(0deg) translateY(-0.8px); }
+      50% { transform: rotate(3deg) translateY(0); }
+      75% { transform: rotate(0deg) translateY(0.6px); }
+    }
+    @keyframes roll { to { transform: translateX(-9px); } }
+    @keyframes breathe { 50% { transform: translateX(1.5px); } }
+    @media (prefers-reduced-motion: reduce) { .boat, .sea, .wind { animation: none; } }
+  </style>
+  <g class="wind" stroke="#2F7BD0" stroke-width="2.2">
     <path d="M3 16 H15 C19 16 19 10.5 15 10.5"/>
     <path d="M6 22 H20"/>
     <path d="M3 28 H14 C18 28 18 33.5 14 33.5"/>
   </g>
-  <path d="M30 6 C51 10 55 31 33 40 C43 28 42 15 30 6 Z" fill="#E8423B" stroke="#F7941D" stroke-width="1.6"/>
-  <path d="M30 5 V42" stroke="#7A4A22" stroke-width="2"/>
-  <path d="M12 42 H52 C47 53 37 55 31 55 C24 55 15 51 12 42 Z" fill="#FFFFFF" stroke="#7A4A22" stroke-width="2.2"/>
-  <g stroke="#2F7BD0" stroke-width="1.8">
-    <circle cx="47" cy="30" r="3.2"/>
-    <path d="M45.6 30.8 Q47 32.4 48.4 30.8" stroke-width="1.2"/>
-    <path d="M47 33.2 L45.5 39.5 L50 39.5 L51.5 43"/>
-    <path d="M46.4 35.5 L43.2 40"/>
+  <g class="boat">
+    <path d="M30 6 C51 10 55 31 33 40 C43 28 42 15 30 6 Z" fill="#E8423B" stroke="#F7941D" stroke-width="1.6"/>
+    <path d="M30 5 V42" stroke="#7A4A22" stroke-width="2"/>
+    <path d="M12 42 H52 C47 53 37 55 31 55 C24 55 15 51 12 42 Z" fill="#FFFFFF" stroke="#7A4A22" stroke-width="2.2"/>
+    <g stroke="#2F7BD0" stroke-width="1.8">
+      <circle cx="47" cy="30" r="3.2"/>
+      <path d="M45.6 30.8 Q47 32.4 48.4 30.8" stroke-width="1.2"/>
+      <path d="M47 33.2 L45.5 39.5 L50 39.5 L51.5 43"/>
+      <path d="M46.4 35.5 L43.2 40"/>
+    </g>
   </g>
-  <path d="M1 59 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5" stroke="#2F7BD0" stroke-width="3"/>
+  <!-- Same zigzag (6 down, 3 up = one 9-unit wave), one extra wave past each edge so it loops seamlessly -->
+  <path class="sea" d="M-8 59 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5 l6 -5 l3 5" stroke="#2F7BD0" stroke-width="3"/>
 </svg>
