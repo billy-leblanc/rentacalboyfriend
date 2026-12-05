@@ -1215,7 +1215,7 @@ body.app-mode .pilot-program-cta h2 { display: none; }
 body.app-mode .pilot-program-cta p { font-size: 0.95rem; margin: 0 auto 0.5rem; }
 body.app-mode .pilot-program-cta .btn { display: none; }
 body.app-mode #consultation { padding-top: 0; }
-body.app-mode #booking-form { margin: 2.25rem auto 1rem; padding: 1.5rem 1.1rem; }
+body.app-mode #booking-form { margin: 0.5rem auto 1rem; padding: 1.25rem 1rem; border-radius: 18px; }
 body.app-mode #booking-form h3 { font-size: 1.6rem; }
 body.app-mode #booking-form input, body.app-mode #booking-form select, body.app-mode #booking-form textarea { font-size: 16px; }
 
@@ -1231,54 +1231,3 @@ body.app-mode #booking-form input, body.app-mode #booking-form select, body.app-
 @media (prefers-reduced-motion: reduce) {
     .tab-icon, .tab-badge, .app-toast.show, .streak-chip.streak-up { animation: none; transition: none; }
 }
-
-/* =====================================================================
-   Clouds: every content box is a fluffy cloud (two puffs on top, soft
-   blobby corners, one drop shadow around the whole shape).
-   ===================================================================== */
-.hero-content, .story-card, .process-step, .service-card, .idea-output-box, .quiz-results-box,
-.join-cta, #booking-form, .apply-step, .policy-card {
-    position: relative; isolation: isolate;
-    background: #fff; border: none; box-shadow: none;
-    border-radius: 46px 54px 44px 50px / 40px 46px 50px 42px;
-    filter: drop-shadow(0 8px 14px rgba(0, 49, 98, 0.13));
-    margin-top: 34px;
-}
-.hero-content::before, .story-card::before, .process-step::before, .service-card::before,
-.idea-output-box::before, .quiz-results-box::before, .join-cta::before, #booking-form::before,
-.apply-step::before, .policy-card::before,
-.hero-content::after, .story-card::after, .process-step::after, .service-card::after,
-.idea-output-box::after, .quiz-results-box::after, .join-cta::after, #booking-form::after,
-.apply-step::after, .policy-card::after {
-    content: ''; position: absolute; z-index: -1;
-    background: inherit; border-radius: 50%; aspect-ratio: 1; height: auto;
-    transform: none; box-shadow: none; margin: 0;
-}
-.hero-content::before, .story-card::before, .process-step::before, .service-card::before,
-.idea-output-box::before, .quiz-results-box::before, .join-cta::before, #booking-form::before,
-.apply-step::before, .policy-card::before {
-    width: 32%; min-width: 58px; max-width: 120px; top: -28px; left: 11%; right: auto;
-}
-.hero-content::after, .story-card::after, .process-step::after, .service-card::after,
-.idea-output-box::after, .quiz-results-box::after, .join-cta::after, #booking-form::after,
-.apply-step::after, .policy-card::after {
-    width: 42%; min-width: 74px; max-width: 150px; top: -42px; right: 13%; left: auto;
-}
-/* Light-blue sky behind the clouds so white clouds read clearly */
-#friendship-stories, #how-it-works, #consultation { background: var(--sky); }
-.process-step { background: #fff; }
-.report-card { background: #fff; }
-.idea-output-box { background: #fff; padding: 1rem 2rem; }
-.idea-scene { padding-top: 3rem; }
-.join-cta { background: #fff; }
-.policy-card { scroll-margin-top: 120px; }
-@media (max-width: 768px) {
-    .hero-content, .story-card, .process-step, .service-card, .quiz-results-box,
-    .join-cta, #booking-form, .apply-step, .policy-card {
-        border-radius: 36px 42px 34px 40px / 30px 36px 40px 32px; margin-top: 30px;
-    }
-}
-#idea-generator, #idea-generator .container { text-align: center; }
-/* Play tab: the games come first, the static "Need a Friend For..." info last */
-body.app-mode main { display: flex; flex-direction: column; }
-body.app-mode #services { order: 10; }
