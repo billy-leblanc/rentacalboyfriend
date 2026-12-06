@@ -33,7 +33,7 @@ def n(x):
     return int(x.replace(',', ''))
 
 
-def main():
+def compute():
     h1, t1, total1 = hesa('dt051-table-1.csv')
     assert h1 == ['UKPRN', 'HE provider', 'Female', 'Male', 'Unknown', 'Total'], h1
     h63, t63, _ = hesa('dt051-table-63.csv')
@@ -58,6 +58,11 @@ def main():
             c['students'] += total - online
             c['online'] += online
 
+    return cities, national
+
+
+def main():
+    cities, national = compute()
     a = ASSUMPTIONS
     students = sum(c['students'] for c in cities.values())
     print(f'UK 2024/25 (national total {national:,}); 14 big university cities, minus distance learners:')

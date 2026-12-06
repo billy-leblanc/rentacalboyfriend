@@ -148,6 +148,34 @@ Brazil, so a flat $5 fee would be more than the whole hangout; a scaled fee is a
 Billy: "Brazil probably isn't worth it then." Lesson for expansion: aim at college cities in
 high-income countries, where a booking is worth enough to earn on.
 
+### Result 6: world, prices scaled to local income (run `python3 research/market/tam_world.py`)
+
+Billy, Dec 5: scale prices to average income; add Paris, Amsterdam, Dublin, Munich, Zurich, Copenhagen.
+- Europe: Eurostat `educ_uoe_enrt06`, bachelor + master + doctoral by region, latest year (Paris
+  684,225 in 2024; Amsterdam 144,526 in 2025, bachelor + master only; Dublin 130,626; Zurich 94,871
+  in 2024; Copenhagen 113,761). Munich: Germany only reports all of Bavaria, so LMU 52,658 + TUM
+  51,954 (winter 2025/26, the universities' own pages; TUM's figure read via a summary of its page,
+  worth a 10-second check on tum.de).
+- Prices: $40 booking and $5 fee × (country GNI per capita ÷ US), World Bank 2025, capped at the US.
+
+| Place | Students | Booking | Our fee | Ceiling: our revenue | Base: our revenue |
+|---|---:|---:|---:|---:|---:|
+| US (25 metros) | 4,308,453 | $40.00 | $5.00 | $21,542,265 | $430,845 |
+| UK (14 cities) | 1,209,815 | $24.57 | $3.07 | $3,715,539 | $74,311 |
+| Australia (6 cities) | 1,061,724 | $28.88 | $3.61 | $3,832,775 | $76,655 |
+| Paris | 684,225 | $21.90 | $2.74 | $1,873,317 | $37,466 |
+| Amsterdam | 144,526 | $30.87 | $3.86 | $557,616 | $11,152 |
+| Dublin | 130,626 | $39.35 | $4.92 | $642,466 | $12,849 |
+| Copenhagen | 113,761 | $34.77 | $4.35 | $494,382 | $9,888 |
+| Munich | 104,612 | $27.11 | $3.39 | $354,557 | $7,091 |
+| Zurich | 94,871 | $40.00 | $5.00 | $474,355 | $9,487 |
+| **Total** | **7,852,613** | | | **$33,487,272** | **$669,745** |
+
+Spend on hangouts at the ceiling: $267,898,176. Upside (2% book twice): $1,339,491 revenue.
+Verified: Eurostat levels add up to its published totals; UK/Australia checks rerun; by hand:
+total students 7,852,613; Paris 334,700 + 322,979 + 26,546 = 684,225, fee $5 × 48,630 ÷ 88,810 =
+$2.74, ceiling $1,873,317; Munich 52,658 + 51,954 = 104,612.
+
 ## Customer segments (Billy's list, in our words)
 
 Used later for SAM/SOM (who we can actually reach and win), not for TAM. Segments describe what

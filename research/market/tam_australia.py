@@ -45,7 +45,7 @@ def table_27():
     return data, total_row
 
 
-def main():
+def compute():
     data, total_row = table_27()
     # Check 1: every row adds up, and all rows add to the table's own national total.
     for r in data:
@@ -64,6 +64,11 @@ def main():
             c['students'] += in_person
             c['online'] += int(r['D'])
 
+    return cities, int(total_row['G'])
+
+
+def main():
+    cities, national = compute()
     a = ASSUMPTIONS
     students = sum(c['students'] for c in cities.values())
     print('Australia, 2025 (universities in the six big cities; on campus + multi-modal):')
@@ -78,7 +83,7 @@ def main():
         print(f"{lab} (2% book, {k}x/yr): {b:,.0f} bookings -> spend {money(b * SPEND_PER_BOOKING)}, "
               f"our revenue {money(b * a['fee'])}")
     print('Checks passed: every row adds up; rows add to the national total '
-          f"({int(total_row['G']):,}); all {sum(c['unis'] for c in cities.values())} mapped names found.")
+          f"({national:,}); all {sum(c['unis'] for c in cities.values())} mapped names found.")
 
 
 if __name__ == '__main__':
