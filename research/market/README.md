@@ -140,6 +140,14 @@ Caveats: data years differ (US fall 2023, UK 2024/25, Australia 2025); UK and Au
 everyone enrolled during the year (a bit higher than the US one-day count); all prices kept in US
 dollars ($40 a booking, $5 to us) for a rough comparison.
 
+### Brazil: looked at, set aside (Billy, Dec 5)
+
+Scaled by income (World Bank GNI per capita, Atlas method, 2025: Brazil $10,550, US $88,810,
+ratio 0.119; api.worldbank.org indicator NY.GNP.PCAP.CD), a $40 US booking is about **$4.75** in
+Brazil, so a flat $5 fee would be more than the whole hangout; a scaled fee is about **$0.59**.
+Billy: "Brazil probably isn't worth it then." Lesson for expansion: aim at college cities in
+high-income countries, where a booking is worth enough to earn on.
+
 ## Customer segments (Billy's list, in our words)
 
 Used later for SAM/SOM (who we can actually reach and win), not for TAM. Segments describe what
