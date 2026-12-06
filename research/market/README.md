@@ -176,6 +176,27 @@ Verified: Eurostat levels add up to its published totals; UK/Australia checks re
 total students 7,852,613; Paris 334,700 + 322,979 + 26,546 = 684,225, fee $5 × 48,630 ÷ 88,810 =
 $2.74, ceiling $1,873,317; Munich 52,658 + 51,954 = 104,612.
 
+## Step 2b: SAM and SOM, UC Berkeley (run `python3 research/market/sam_berkeley.py`)
+
+SAM = what today's product can serve: Berkeley students, 18+, taking classes in person.
+SOM = what we can realistically win soon: Billy's 2%, once (base) or twice (upside) a year.
+Data: IPEDS fall 2023 (4 files, which agree on Berkeley's 45,699 total).
+
+| | Students / bookings | Spend (to Boy Friends) | Our revenue |
+|---|---:|---:|---:|
+| Berkeley students | 45,699 (33,078 undergrad + 12,621 grad) | | |
+| − online-only | 1,745 | | |
+| − under 18 | 786 | | |
+| **SAM** (everyone books once a year) | **43,168** | $1,726,720 | **$215,840** |
+| **SOM base** (2% book once) | 863 bookings, **16.6 a week** | $34,534 | **$4,317** |
+| SOM upside (2% book twice) | 1,727 bookings, 33.2 a week | $69,069 | $8,634 |
+
+Segments measurable from the data (overlapping): **New in town**: 6,641 first-year + 2,822 transfer
+undergrads = 9,463 new each fall, and 7,812 international students. Women 24,669 (54%), men 21,030.
+The other segments (thrill-seekers, for the bit, LGBTQ+ guys, plus-one needers, treat-yourself)
+need a survey or Billy's estimates.
+Verified by hand: 45,699 − 1,745 − 786 = 43,168; × $5 = $215,840; × 2% = 863.36 bookings × $5 = $4,316.80.
+
 ## Customer segments (Billy's list, in our words)
 
 Used later for SAM/SOM (who we can actually reach and win), not for TAM. Segments describe what
