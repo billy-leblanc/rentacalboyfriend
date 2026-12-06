@@ -107,6 +107,39 @@ Miami 190K, Bay Area 174K, Washington DC 174K. #25 is College Station, TX (Texas
 4,308,453 × $5 = $21,542,265 and × 2% × $5 = $430,845. One flagged college (Southern University,
 Baton Rouge: the two files disagree) uses the smaller number.
 
+### Result 4: Australia (run `python3 research/market/tam_australia.py`)
+
+Official 2025 data (Dept. of Education, Section 2 Table 2.7). 27 universities in Sydney, Melbourne,
+Brisbane, Perth, Adelaide, Canberra (`australia_cities.csv`); on campus + multi-modal, online-only
+left out. **1,061,724 students**: Melbourne 376,267; Sydney 293,448; Brisbane 136,213; Perth 132,513;
+Adelaide 85,339; Canberra 37,944. Ceiling revenue $5,308,620; base **$106,172**; upside $212,345.
+Verified: every row adds up; rows sum to the national total 1,754,164; Sydney by hand = 293,448.
+
+### Result 5: UK (run `python3 research/market/tam_uk.py`)
+
+HESA 2024/25 (Tables 1 and 63; counts rounded to nearest 5). 48 universities (8,000+ students) in 14
+cities incl. London (LSE, UCL, King's, Imperial...), Oxford, Cambridge (`uk_cities.csv`), minus
+distance learners; online/multi-site providers left out. **1,209,815 students**: London 385,805;
+Manchester 109,095; Birmingham 85,885; Glasgow 79,260; Nottingham 71,035; Leeds 69,110; Bristol
+68,315; Edinburgh 60,060; Sheffield 56,545; Newcastle 55,030; Liverpool 54,815; Oxford 49,795;
+Cardiff 42,875; Cambridge 22,190. Ceiling revenue $6,049,075; base **$120,982**; upside $241,963.
+Verified: provider rows add up within HESA rounding; providers sum to the national 2,863,180;
+Oxford by hand 26,225 + 26,095 − 2,525 = 49,795.
+
+### Rough TAM, all big college cities (US 25 metros + Australia 6 + UK 14)
+
+| | Students | Ceiling: our revenue | Base: our revenue (2% once) | Upside (2% twice) |
+|---|---:|---:|---:|---:|
+| US (25 metros) | 4,308,453 | $21,542,265 | $430,845 | $861,691 |
+| UK (14 cities) | 1,209,815 | $6,049,075 | $120,982 | $241,963 |
+| Australia (6 cities) | 1,061,724 | $5,308,620 | $106,172 | $212,345 |
+| **Total** | **6,579,992** | **$32,899,960** | **$657,999** | **$1,315,998** |
+
+Spend on hangouts (to Boy Friends): ceiling $263,199,680; base $5,263,994.
+Caveats: data years differ (US fall 2023, UK 2024/25, Australia 2025); UK and Australia count
+everyone enrolled during the year (a bit higher than the US one-day count); all prices kept in US
+dollars ($40 a booking, $5 to us) for a rough comparison.
+
 ## Customer segments (Billy's list, in our words)
 
 Used later for SAM/SOM (who we can actually reach and win), not for TAM. Segments describe what
