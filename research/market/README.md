@@ -1,0 +1,106 @@
+# Market analysis: working notes
+
+Started Dec 5, 2026. Billy is driving this step; every number needs a source, and every
+calculation is done by a script (so anyone can rerun it) and checked a second way by hand.
+
+## Step 2a: TAM (total addressable market)
+
+**Question:** if every student who could book us did, how much would be spent?
+
+Two numbers, kept separate, because we only earn the booking fee:
+- **Spend (GMV):** everything customers pay for hangouts (the Boy Friend's rate + tips).
+- **Our revenue:** $5 per booking. Boy Friends keep 100% of their rate and tips.
+
+```
+students            = sum of enrollment at the schools in scope        (sourced, per school)
+bookings per year   = students × share who'd ever book × bookings per booker per year
+GMV                 = bookings per year × (hours per booking × hourly rate + tip)
+our revenue         = bookings per year × $5
+```
+
+Two lenses:
+1. **US News top 100 national universities:** every student at those schools.
+2. **College-city scenarios:** every college in one big college city or town (e.g. the Bay
+   Area, Boston, NYC, LA), not just the top-100 ones.
+
+### Decisions (Billy)
+- [x] Which ranking: US News Best National Universities, 2026 edition? (Ties mean "top 100" can
+      be a few more than 100 schools.)
+- [x] Who counts: **undergrads + grad students** (Billy, Dec 5).
+- [x] Cities for lens 2: **Bay Area, Boston, NYC, LA, Chicago** (Billy, Dec 5: "all cities").
+- [ ] Usage assumptions: share who'd ever book, bookings per year, typical hours, rate, tip.
+  - [x] Share who'd book at least once a year: **2%** (Billy, Dec 5: "2 / 100 if I am being very
+        modest"). Used for the realistic case; the TAM ceiling assumes everyone could book.
+  - [x] Typical hangout: **2 hours** (Billy, Dec 5).
+  - [x] Typical tip: **$10** (Billy, Dec 5).
+  - [x] Bookings per year per booker: **1** base case, **2** upside (Billy, Dec 5: "maybe 1 ...
+        2 at most ... I want very modest numbers").
+  - [x] Hourly rate: **$15** (lowest sample rate; Billy asked for very modest numbers). Only
+        affects GMV, not our $5 revenue.
+
+### Verification rule
+Each school's enrollment comes with a source link. The script adds them up; a second,
+independent tally (spot checks against the source + a hand total) must match before a number
+goes in the report.
+
+### Result 1: college cities (run `python3 research/market/tam.py`)
+
+Data: IPEDS fall 2023 (newest bulk data; College Navigator already shows fall 2024 and it is ~1%
+higher, e.g. Berkeley 45,882 vs 45,699, Stanford 18,625 vs 18,446, so 2023 is slightly modest).
+Counted: 4-year public + private nonprofit colleges, undergrads + grads, **minus students taking
+only online classes** (they can't meet in person; e.g. University of the People, 42,867 students
+worldwide, registered in Pasadena). Community colleges listed separately, not counted.
+"City" = the official metro area (NYC includes Long Island and north NJ; LA includes Orange County).
+Spend per booking = 2 h × $15 + $10 tip = **$40**. Our revenue = **$5** per booking.
+
+| City | Colleges | On-campus students | Ceiling: our revenue (everyone books once) | Base: 2% book once | Upside: 2% book twice |
+|---|---:|---:|---:|---:|---:|
+| Bay Area | 41 | 174,120 | $870,600 | $17,412 | $34,824 |
+| Boston | 59 | 266,328 | $1,331,640 | $26,633 | $53,266 |
+| New York City | 182 | 640,082 | $3,200,410 | $64,008 | $128,016 |
+| Los Angeles | 87 | 452,170 | $2,260,850 | $45,217 | $90,434 |
+| Chicago | 62 | 215,228 | $1,076,140 | $21,523 | $43,046 |
+| **All five** | **431** | **1,747,928** | **$8,739,640** | **$174,793** | **$349,586** |
+
+Total spend on hangouts (GMV, goes to Boy Friends): ceiling $69,917,120; base $1,398,342.
+
+**Verified:** the script checks that every college's total = undergrad + grad, that the two
+government files agree, that undergrad + grad online-only counts add up, and recounts its own CSV.
+By hand: 174,120 × $5 = $870,600; 174,120 × 2% = 3,482.4 bookings × $40 = $139,296 spend,
+× $5 = $17,412; five-city total 174,120 + 266,328 + 640,082 + 452,170 + 215,228 = 1,747,928.
+Per-college list with a source link for each: `research/market/city_colleges.csv`.
+
+### Result 2: US News top 100: waiting on the list
+usnews.com doesn't answer automated requests, so the ranked list must come from a browser.
+
+## Customer segments (Billy's list, in our words)
+
+Used later for SAM/SOM (who we can actually reach and win), not for TAM. Segments describe what
+people want from a hangout, not who they are. We never segment by looks, and we never pitch
+it as a cure for loneliness (see VISION.md).
+
+| Billy's words | Segment | Why they book |
+|---|---|---|
+| risky girls | **Thrill-seekers** | Want the story: "I rented a Boy Friend." |
+| lonely girls | **New in town** | New school or city, want someone fun to explore with. |
+| not attractive girls with a lot of money | **Treat-yourself spenders** | Have a budget and want a great night. Defined by budget, not looks. |
+| girls who are memeing / guys who are memeing | **For the bit** | Booking as a joke, a dare, or for content. Any gender. |
+| gay guys | **LGBTQ+ guys** | Want a fun, safe, platonic plus-one or friend. |
+| (from VISION.md) | **Plus-one needers** | Formals, weddings, parties, revenge plus-ones. |
+
+## Competitors and reference points (read Dec 5, 2026)
+
+**Boyfriend Agency** (boyfriendagency.com)
+- Global and women-first, "strictly platonic". Claims "600+ ID-checked boyfriends" and "40+ cities". Its own footer lists ~100 cities, so the claims conflict.
+- US price shown: "$432 / day · everything included". 30% advance; the rest is paid to him directly. Bookings start at 2 hours.
+- Profiles show a "Looks score" out of 10. We never rank people; that's a difference to call out.
+- Runs no criminal background checks (it says so itself).
+
+**Yes! Oppa** (yesoppa.com)
+- Korea, for foreign travelers to spend a day with a local "Crew" member.
+- Its terms say it is "not a dating, escort, or companionship service."
+- 33 crew (Seoul 25), 67 reviews, guests from 24 countries.
+- Price "from $25/hour, 4-hour minimum, typical day $120–$160". Not verified: this came from a summary of the page, not a direct quote.
+
+**YouTube: "I RENTED MY DREAM KOREAN GUY FOR $70"** (youtube.com/watch?v=fX445khRXH0)
+- Only the title could be read. The content needs to be watched by a person.
