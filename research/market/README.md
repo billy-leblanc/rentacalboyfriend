@@ -24,7 +24,7 @@ Two lenses:
    Area, Boston, NYC, LA), not just the top-100 ones.
 
 ### Decisions (Billy)
-- [x] Which ranking: US News Best National Universities, 2026 edition? (Ties mean "top 100" can
+- [x] Which ranking: US News Best National Universities, **2027 edition** (newest, Sept 2026), **top 50 for now** (Billy, Dec 5). (Ties mean "top 100" can
       be a few more than 100 schools.)
 - [x] Who counts: **undergrads + grad students** (Billy, Dec 5).
 - [x] Cities for lens 2: **Bay Area, Boston, NYC, LA, Chicago** (Billy, Dec 5: "all cities").
@@ -70,8 +70,22 @@ By hand: 174,120 × $5 = $870,600; 174,120 × 2% = 3,482.4 bookings × $40 = $13
 × $5 = $17,412; five-city total 174,120 + 266,328 + 640,082 + 452,170 + 215,228 = 1,747,928.
 Per-college list with a source link for each: `research/market/city_colleges.csv`.
 
-### Result 2: US News top 100: waiting on the list
-usnews.com doesn't answer automated requests, so the ranked list must come from a browser.
+### Result 2: US News 2027 top 50 (run `python3 research/market/tam_top50.py`)
+
+51 schools (ties at #5, #9, #12, #14, #16, #20, #23, #27, #29, #31, #34, #42, #44, #49), list from
+College Kickstart's copy of the U.S. News 2027 table. Same data, rules and assumptions as Result 1.
+
+| | Students | Bookings | Spend (to Boy Friends) | Our revenue |
+|---|---:|---:|---:|---:|
+| On-campus students | **1,342,056** (864,619 undergrad + 477,437 grad; 113,920 online-only left out) | | | |
+| Ceiling: everyone books once | | 1,342,056 | $53,682,240 | **$6,710,280** |
+| Base: 2% book once | | 26,841 | $1,073,645 | **$134,206** |
+| Upside: 2% book twice | | 53,682 | $2,147,290 | **$268,411** |
+
+**Verified:** all 51 names matched exactly one college in IPEDS; same per-college checks as
+Result 1; CSV recount matches. By hand: 1,342,056 × $5 = $6,710,280; × 2% = 26,841.12 bookings
+× $5 = $134,205.60; × $40 = $1,073,644.80. Per-school list with sources: `top50_colleges.csv`.
+Next: extend to the top 100 when we have the full list.
 
 ## Customer segments (Billy's list, in our words)
 
