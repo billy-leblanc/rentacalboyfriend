@@ -87,6 +87,26 @@ Result 1; CSV recount matches. By hand: 1,342,056 × $5 = $6,710,280; × 2% = 26
 × $5 = $134,205.60; × $40 = $1,073,644.80. Per-school list with sources: `top50_colleges.csv`.
 Next: extend to the top 100 when we have the full list.
 
+### Result 3: every big college city, rough (run `python3 research/market/tam_bigcities.py`)
+
+Billy, Dec 5: "just pick the schools in every big city ... a rough estimate for now."
+Big college city = the **25 metros with the most on-campus students** at 4-year public + nonprofit
+colleges (same data and rules as Result 1; Bay Area = SF-Oakland + San Jose). List: `big_cities.csv`.
+
+| | |
+|---|---:|
+| Metros / colleges | 25 / 861 |
+| On-campus students | **4,308,453** |
+| Ceiling (everyone books once): spend / **our revenue** | $172,338,120 / **$21,542,265** |
+| Base (2% book once): bookings / spend / **our revenue** | 86,169 / $3,446,762 / **$430,845** |
+| Upside (2% book twice): **our revenue** | **$861,691** |
+
+Top 10: NYC 640K, LA 452K, Boston 266K, Dallas 242K, Chicago 215K, Houston 213K, Philadelphia 206K,
+Miami 190K, Bay Area 174K, Washington DC 174K. #25 is College Station, TX (Texas A&M alone, 73K).
+**Verified:** the five cities from Result 1 come out identical here; CSV recount matches; by hand
+4,308,453 × $5 = $21,542,265 and × 2% × $5 = $430,845. One flagged college (Southern University,
+Baton Rouge: the two files disagree) uses the smaller number.
+
 ## Customer segments (Billy's list, in our words)
 
 Used later for SAM/SOM (who we can actually reach and win), not for TAM. Segments describe what
